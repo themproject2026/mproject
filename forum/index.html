@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fórum · MProject</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noite:#0a1222; --painel:#111c33; --painel2:#0f1a31; --linha:#22314f; --linha2:#2e4268;
+    --texto:#e6edf7; --suave:#93a3bb; --apagado:#5d6b82;
+    --azul:#3b82f6; --azul2:#2563eb; --ambar:#fbbf24;
+    --erro:#f87171; --erro-bg:#3b1d22; --erro-brd:#7f2a33;
+    --titulo:"Chakra Petch", "Segoe UI", system-ui, sans-serif;
+    --corpo:"Figtree", "Segoe UI", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; font-family:var(--corpo); color:var(--texto); background:var(--noite); -webkit-font-smoothing:antialiased;
+    min-height:100vh; display:flex; flex-direction:column;}
+  a{color:inherit; text-decoration:none;}
+  svg{width:18px; height:18px; flex:none;}
+  :focus-visible{outline:2px solid var(--ambar); outline-offset:2px;}
+  [hidden]{display:none !important;}
+
+  .nav{position:sticky; top:0; z-index:5; background:rgba(10,18,34,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--linha);}
+  .nav-in{max-width:1120px; margin:0 auto; padding:0 24px; height:64px; display:flex; align-items:center; gap:28px;}
+  .marca{display:flex; align-items:center; gap:10px;}
+  .marca .m{width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(145deg, #60a5fa 0%, var(--azul) 45%, var(--azul2) 100%); font:700 20px var(--titulo); color:#fff;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.35);}
+  .marca b{font:600 17px var(--titulo); letter-spacing:.3px;}
+  .links{display:flex; gap:4px;}
+  .links a{padding:8px 12px; border-radius:8px; font-size:14.5px; font-weight:500; color:var(--suave);}
+  .links a:hover{color:var(--texto); background:#13213c;}
+  .links a.on{color:#fff; background:#13213c;}
+  .user{margin-left:auto; display:flex; align-items:center; gap:10px;}
+  .chip{display:flex; align-items:center; gap:8px; padding:5px 12px 5px 5px; border-radius:999px; background:var(--painel);
+    border:1px solid var(--linha); font-size:14px; font-weight:600;}
+  .chip i{width:26px; height:26px; border-radius:50%; background:#1d3a72; display:flex; align-items:center; justify-content:center;
+    font:700 13px var(--titulo); font-style:normal; color:#cfe0ff;}
+  .sair{font-size:14px; color:var(--suave); padding:8px 10px; border-radius:8px; background:none; border:none; cursor:pointer;
+    font-family:inherit;}
+  .sair:hover{color:#fff; background:#13213c;}
+
+  main{flex:1;}
+  .wrap{max-width:1120px; margin:0 auto; padding:34px 24px 60px;}
+  .cab{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:22px;}
+  .cab h1{margin:0; font:700 34px var(--titulo);}
+  .cab p{margin:6px 0 0; color:var(--suave);}
+
+  .bt{display:inline-flex; align-items:center; justify-content:center; gap:8px; height:44px; padding:0 18px; border-radius:11px;
+    font-weight:700; font-size:14.5px; border:1px solid transparent; cursor:pointer; font-family:inherit;
+    transition:background .15s, border-color .15s, filter .15s;}
+  .bt-pri{background:var(--azul2); color:#fff; box-shadow:0 8px 20px rgba(37,99,235,.35);}
+  .bt-pri:hover{background:#2f6ff0;}
+  .bt-pri:disabled{filter:grayscale(.4) brightness(.85); cursor:default;}
+  .bt-sec{background:var(--painel); border-color:var(--linha2); color:var(--texto);}
+  .bt-sec:hover{border-color:#4a6aa3;}
+  .spin{width:15px; height:15px; border:2px solid rgba(255,255,255,.4); border-top-color:#fff; border-radius:50%;
+    display:inline-block; animation:gira .7s linear infinite;}
+  @keyframes gira{to{transform:rotate(360deg);}}
+
+  /* início: áreas e categorias */
+  .grupo{margin-bottom:22px; border:1px solid var(--linha); border-radius:16px; overflow:hidden; background:var(--painel);}
+  .grupo-cab{display:flex; align-items:baseline; gap:10px; padding:14px 20px; background:var(--painel2); border-bottom:1px solid var(--linha);}
+  .grupo-cab h2{margin:0; font:600 18px var(--titulo);}
+  .grupo-cab span{color:var(--suave); font-size:13.5px;}
+  .cat{display:grid; grid-template-columns:52px 1fr 110px 270px; align-items:center; gap:14px; padding:16px 20px;
+    border-top:1px solid var(--linha); transition:background .15s;}
+  .grupo-cab + .cat{border-top:none;}
+  .cat:hover{background:#13213c;}
+  .ic{width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center;}
+  .ic svg{width:22px; height:22px;}
+  .cat b{font-size:16px;}
+  .cat small{display:block; color:var(--suave); font-size:13.5px; margin-top:2px;}
+  .num{text-align:center; color:var(--suave); font-size:13px;}
+  .num strong{display:block; font:700 20px var(--titulo); color:var(--texto);}
+  .ult{display:flex; gap:10px; align-items:center; font-size:13px; color:var(--suave); min-width:0;}
+  .ult div{min-width:0;}
+  .ult b{display:block; color:var(--texto); font-size:13.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .av{width:34px; height:34px; border-radius:50%; background:#1d3a72; display:flex; align-items:center; justify-content:center;
+    font:700 14px var(--titulo); color:#cfe0ff; flex:none;}
+
+  /* categoria / tópico: barra lateral + conteúdo */
+  .lay{display:grid; grid-template-columns:240px 1fr; gap:24px; align-items:start;}
+  .side{position:sticky; top:88px;}
+  .side .bt{width:100%;}
+  .side .gr{font-size:13px; color:var(--apagado); margin:18px 10px 6px; font-weight:600;}
+  .side .gr small{display:block; font-weight:500;}
+  .side .ln{display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:9px; color:var(--suave); font-size:14.5px;
+    font-weight:500;}
+  .side .ln:hover{color:var(--texto); background:#111c33;}
+  .side .ln.on{background:#13213c; color:#fff;}
+  .side .ln i{width:9px; height:9px; border-radius:3px;}
+  .side .ln span{margin-left:auto; font-size:12.5px; color:var(--apagado);}
+  .side .voltar{display:flex; align-items:center; gap:6px; margin-top:16px; padding:9px 10px; color:var(--suave); font-size:14px;}
+  .side .voltar:hover{color:#fff;}
+  .tit{margin:0; font:700 28px var(--titulo);}
+  .sub{margin:6px 0 16px; color:var(--suave);}
+  .lista{border:1px solid var(--linha); border-radius:16px; background:var(--painel); overflow:hidden;}
+  .lt{display:grid; grid-template-columns:40px 1fr 90px 110px; gap:14px; align-items:center; padding:14px 18px;
+    border-top:1px solid var(--linha); transition:background .15s;}
+  .lt:first-child{border-top:none;}
+  .lt:hover{background:#13213c;}
+  .lt b{font-size:15.5px; font-weight:600;}
+  .lt small{display:flex; align-items:center; gap:8px; color:var(--suave); font-size:13px; margin-top:4px;}
+  .lt .r{text-align:center; color:var(--suave); font-size:13px;}
+  .lt .r strong{display:block; font:700 17px var(--titulo); color:var(--texto);}
+  .lt .d{text-align:right; color:var(--suave); font-size:13px;}
+  .lt.fx{background:rgba(251,191,36,.05);}
+  .pin{color:var(--ambar);}
+  .qf{display:inline-flex; align-items:center; gap:4px;}
+  .qf svg{width:14px; height:14px;}
+  .vazio{padding:46px 20px; text-align:center; color:var(--suave);}
+  .vazio strong{display:block; font:600 18px var(--titulo); color:var(--texto); margin-bottom:4px;}
+
+  /* tópico aberto */
+  .post{border:1px solid var(--linha); border-radius:16px; background:var(--painel); padding:20px 22px; margin-bottom:14px;}
+  .post.principal{border-color:var(--linha2);}
+  .post-cab{display:flex; align-items:center; gap:10px; color:var(--suave); font-size:13.5px;}
+  .post-cab b{color:var(--texto); font-size:14.5px;}
+  .post-texto{margin-top:14px; white-space:pre-wrap; line-height:1.6; font-size:15px; overflow-wrap:anywhere;}
+  .fotos{display:grid; grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); gap:10px; margin-top:14px;}
+  .fotos img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; border:1px solid var(--linha); cursor:zoom-in;
+    background:#000; display:block;}
+  .resp-tit{margin:24px 0 12px; font:600 18px var(--titulo);}
+  .tag{display:inline-block; padding:2px 8px; border-radius:6px; font-size:12px; font-weight:600;}
+  /* VIP: troféu ao lado do nome (bronze, prata, ouro; administrador = diamante) */
+  .trofeu{display:inline-flex; vertical-align:-3px; margin-left:4px;}
+  .trofeu svg{width:18px; height:18px;}
+  .chip .trofeu{margin-left:0;}
+
+  /* formulários */
+  .form{border:1px solid var(--linha2); border-radius:16px; background:var(--painel); padding:20px 22px;}
+  .form h3{margin:0 0 12px; font:600 18px var(--titulo);}
+  label{display:block; font-size:13.5px; color:var(--suave); margin:12px 0 6px;}
+  input[type=text], input[type=password], select, textarea{width:100%; padding:11px 13px; border-radius:11px; background:#0a1428;
+    border:1px solid #243454; color:var(--texto); font-size:15px; outline:none; font-family:inherit;
+    transition:border-color .15s, box-shadow .15s;}
+  textarea{min-height:140px; resize:vertical; line-height:1.5;}
+  input:focus, select:focus, textarea:focus{border-color:var(--azul); box-shadow:0 0 0 3px rgba(59,130,246,.18);}
+  .form-rod{display:flex; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap;}
+  .form-rod .cont{margin-left:auto; font-size:12.5px; color:var(--apagado);}
+  .anexos{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+  .anexo{position:relative; width:84px; height:64px; border-radius:9px; overflow:hidden; border:1px solid var(--linha);}
+  .anexo img{width:100%; height:100%; object-fit:cover; display:block;}
+  .anexo button{position:absolute; top:3px; right:3px; width:22px; height:22px; border-radius:6px; border:none;
+    background:rgba(10,18,34,.85); color:#fff; cursor:pointer; font-size:14px; line-height:1;}
+  .erro{margin-top:12px; padding:10px 12px; border-radius:10px; background:var(--erro-bg); border:1px solid var(--erro-brd);
+    color:var(--erro); font-size:13.5px;}
+
+  /* login */
+  #entrar{display:flex; align-items:center; justify-content:center; padding:64px 20px;}
+  .entrar{width:100%; max-width:400px; padding:30px; border-radius:20px; background:linear-gradient(180deg, #13213c, #0f1a31);
+    border:1px solid var(--linha2); box-shadow:0 24px 60px rgba(0,0,0,.35);}
+  .entrar h1{margin:0; font:700 28px var(--titulo);}
+  .entrar .bt{width:100%; margin-top:20px; height:50px;}
+
+  /* foto ampliada */
+  .zoom{position:fixed; inset:0; background:rgba(4,8,18,.9); display:none; align-items:center; justify-content:center; z-index:50;
+    padding:20px; cursor:zoom-out;}
+  .zoom.show{display:flex;}
+  .zoom img{max-width:100%; max-height:100%; border-radius:10px;}
+
+  footer{border-top:1px solid var(--linha); color:var(--apagado); font-size:13px;}
+  footer div{max-width:1120px; margin:0 auto; padding:22px 24px; display:flex; justify-content:space-between;}
+
+  @media (max-width:860px){
+    .links{display:none;}
+    .chip span{display:none;}
+    .chip{padding:4px;}
+    .cat{grid-template-columns:44px 1fr 70px;}
+    .ult{display:none;}
+    .lay{grid-template-columns:1fr;}
+    .side{position:static;}
+    .lt{grid-template-columns:34px 1fr 64px;}
+    .lt .d{display:none;}
+    .cab{flex-direction:column; align-items:flex-start;}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important; animation:none !important;} }
+</style>
+</head>
+<body>
+  <header class="nav"><div class="nav-in">
+    <a class="marca" href="../"><span class="m">M</span><b>MProject</b></a>
+    <nav class="links"><a href="../">Início</a><a href="../tutoriais/">Tutoriais</a><a href="../biblioteca/">Biblioteca de Hunts</a><a class="on" href="./">Fórum</a></nav>
+    <div class="user" id="user" hidden>
+      <span class="chip"><i id="inicial">M</i><span id="nome"></span></span>
+      <button class="sair" id="sair" type="button">Sair</button>
+    </div>
+  </div></header>
+
+  <main>
+    <section id="entrar" hidden>
+      <div class="entrar">
+        <h1>Fórum</h1>
+        <p style="margin:6px 0 4px;color:var(--suave)">Entre com o mesmo usuário e senha do Meira.</p>
+        <form id="formEntrar">
+          <label for="u">Usuário</label><input type="text" id="u" autocomplete="username" required>
+          <label for="s">Senha</label><input type="password" id="s" autocomplete="current-password" required>
+          <button class="bt bt-pri" id="btEntrar" type="submit">Entrar</button>
+        </form>
+        <div class="erro" id="erroEntrar" hidden></div>
+      </div>
+    </section>
+    <div class="wrap" id="app" hidden></div>
+  </main>
+
+  <div class="zoom" id="zoom"><img id="zoomImg" alt=""></div>
+  <footer><div><span>Acesso exclusivo MProject</span><span>mproject.com.br</span></div></footer>
+
+<script>
+  const SUPABASE_URL = "https://tmqmjegcqhnpyfbdeydo.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_W8gHxT9mbiniQkoB6hlYuw_2nn8sgn5";
+  const FOTO_URL = SUPABASE_URL + "/storage/v1/object/public/forum/";
+  const MAX_FOTOS = 4, MAX_LADO = 1600;
+  const $ = (id) => document.getElementById(id);
+
+  const ICONES = {
+    bot:'<rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01"/>',
+    hunt:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+    bug:'<path d="M8 8a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0zM4 13h4M16 13h4M5 7l3 2M19 7l-3 2M5 19l3-2M19 19l-3-2"/>',
+    duv:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4M12 17h.01"/>',
+    ped:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>'
+  };
+  const AREAS = [
+    {nome:"Desenvolvimento", sub:"patch notes detalhado", cats:[
+      {nome:"Novidades Bot", ic:"bot", cor:"#93c5fd", fundo:"rgba(59,130,246,.16)", marca:"#60a5fa", admin:true,
+       desc:"O que mudou em cada versão do Meira."},
+      {nome:"Novidades Hunts", ic:"hunt", cor:"#5eead4", fundo:"rgba(45,212,191,.14)", marca:"#2dd4bf", admin:true,
+       desc:"Hunts novas e atualizadas na Biblioteca."}]},
+    {nome:"Suporte", sub:"", cats:[
+      {nome:"Bugs", ic:"bug", cor:"#fca5a5", fundo:"rgba(248,113,113,.15)", marca:"#f87171",
+       desc:"Algo não funcionou? Conte o que aconteceu e mande prints."},
+      {nome:"Dúvidas e Sugestões", ic:"duv", cor:"#fcd34d", fundo:"rgba(251,191,36,.14)", marca:"#fbbf24",
+       desc:"Perguntas e ideias para o Meira."},
+      {nome:"Pedidos", ic:"ped", cor:"#c4b5fd", fundo:"rgba(167,139,250,.16)", marca:"#a78bfa",
+       desc:"Pedidos de Hunts e de funções novas."}]}
+  ];
+  const CATS = {};
+  AREAS.forEach(a => a.cats.forEach(c => CATS[c.nome] = c));
+  const MOTIVOS = {sessao:"Sua entrada venceu. Entre de novo.", categoria:"Categoria inválida.",
+    so_admin:"Só o administrador cria tópicos nas Novidades.", tamanho:"Título de 3 a 120 letras e texto de até 5.000.",
+    fotos:"No máximo 4 fotos.", nao_existe:"Esse tópico não existe mais.", usuario_ou_senha:"Usuário ou senha incorretos.",
+    bloqueado:"Seu acesso está bloqueado.", expirado:"Seu acesso expirou."};
+
+  let sessao = null, resumo = {};
+
+  function el(tag, cls, txt){
+    const e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function svg(ic){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic + '</svg>'; }
+  const ICO_FOTO = svg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/>');
+  function quando(iso){
+    const d = new Date(iso), hoje = new Date(), ontem = new Date(Date.now() - 86400000);
+    const hm = d.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+    if(d.toDateString() === hoje.toDateString()) return "hoje " + hm;
+    if(d.toDateString() === ontem.toDateString()) return "ontem " + hm;
+    return d.toLocaleDateString("pt-BR", {day:"2-digit", month:"2-digit"}) + (d.getFullYear() !== hoje.getFullYear() ? "/" + d.getFullYear() : "");
+  }
+  const VIPS = {bronze:["#e3a06a", "#a8622e", "VIP Bronze"], prata:["#eef2f7", "#9aa6b6", "VIP Prata"],
+                ouro:["#fde68a", "#e0a106", "VIP Ouro"], diamante:["#cffafe", "#22b8cf", "Administrador"]};
+  let nTrofeu = 0;
+  function trofeu(vip){
+    const v = VIPS[vip];
+    if(!v) return document.createTextNode("");
+    const id = "tg" + (nTrofeu++);
+    const s = el("span", "trofeu"); s.title = v[2];
+    s.innerHTML = '<svg viewBox="0 0 24 24" aria-label="' + v[2] + '"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="' + v[0] + '"/><stop offset="1" stop-color="' + v[1] + '"/></linearGradient></defs>' +
+      '<path fill="url(#' + id + ')" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v2H8v-2h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3Zm0 4H6v1a2 2 0 0 0 1 1.7V7Zm10 0v2.7A2 2 0 0 0 18 8V7h-1ZM7 20h10v2H7v-2Z"/>' +
+      (vip === "diamante" ? '<path fill="#ffffff" opacity=".9" d="M12 5.2l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L9 7.5l2-.3z"/>' : '') + '</svg>';
+    return s;
+  }
+  function nomeComTrofeu(pai, nome, vip){ pai.appendChild(document.createTextNode(nome)); pai.appendChild(trofeu(vip)); }
+
+  function tag(cat){
+    const c = CATS[cat] || {};
+    const t = el("span", "tag", cat);
+    t.style.background = c.fundo || "#1a2a4a"; t.style.color = c.cor || "#e6edf7";
+    return t;
+  }
+
+  async function rpc(nome, corpo){
+    const r = await fetch(SUPABASE_URL + "/rest/v1/rpc/" + nome, {method:"POST",
+      headers:{"apikey":SUPABASE_KEY, "Authorization":"Bearer " + SUPABASE_KEY, "Content-Type":"application/json"},
+      body:JSON.stringify(corpo)});
+    if(!r.ok) throw new Error("Falha de conexão (" + r.status + ").");
+    let d = await r.json();
+    if(typeof d === "string"){ try{ d = JSON.parse(d); }catch(e){} }
+    if(d && d.ok === false && d.motivo === "sessao"){ sair(); throw new Error(MOTIVOS.sessao); }
+    return d;
+  }
+
+  // ---------- entrada (a chave vem do portal ou é criada aqui; vale 12 h, só nesta aba)
+  function carregarSessao(){
+    try{ sessao = JSON.parse(sessionStorage.getItem("mp_forum") || "null"); }catch(e){ sessao = null; }
+  }
+  function sair(){
+    try{ sessionStorage.removeItem("mp_forum"); }catch(e){}
+    sessao = null;
+    $("user").hidden = true; $("app").hidden = true; $("entrar").hidden = false;
+  }
+  $("sair").addEventListener("click", sair);
+  $("formEntrar").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const b = $("btEntrar"), er = $("erroEntrar");
+    er.hidden = true; b.disabled = true; b.innerHTML = '<span class="spin"></span>Entrando...';
+    try{
+      const d = await rpc("forum_entrar", {p_user:$("u").value.trim(), p_senha:$("s").value});
+      if(!d || !d.ok){ er.textContent = MOTIVOS[d && d.motivo] || "Não foi possível entrar."; er.hidden = false; return; }
+      sessao = {token:d.token, usuario:d.usuario, admin:!!d.admin, vip:d.vip};
+      try{ sessionStorage.setItem("mp_forum", JSON.stringify(sessao)); }catch(e){}
+      $("s").value = "";
+      iniciar();
+    }catch(e){ er.textContent = e.message; er.hidden = false; }
+    finally{ b.disabled = false; b.textContent = "Entrar"; }
+  });
+
+  function iniciarChip(){
+    const ch = $("nome").parentNode.querySelector(".trofeu"); if(ch) ch.remove();
+    $("nome").parentNode.appendChild(trofeu(sessao.vip));
+  }
+  function iniciar(){
+    $("entrar").hidden = true; $("app").hidden = false; $("user").hidden = false;
+    $("nome").textContent = sessao.usuario;
+    iniciarChip();
+    $("inicial").textContent = (sessao.usuario || "?").charAt(0).toUpperCase();
+    rota();
+  }
+
+  // ---------- rotas: (vazio) início | #c=Categoria | #t=ID | #novo=Categoria
+  window.addEventListener("hashchange", () => { if(sessao) rota(); });
+  async function rota(){
+    const h = decodeURIComponent(location.hash.slice(1));
+    window.scrollTo(0, 0);
+    try{
+      const r = await rpc("forum_resumo", {p_token:sessao.token});
+      if(r && r.ok){ sessao.admin = !!r.admin; if(r.vip && r.vip !== sessao.vip){ sessao.vip = r.vip; iniciarChip(); } resumo = {}; (r.categorias || []).forEach(c => resumo[c.categoria] = c); }
+    }catch(e){ return erroTela(e.message); }
+    if(h.startsWith("c=")) return telaCategoria(h.slice(2));
+    if(h.startsWith("t=")) return telaTopico(parseInt(h.slice(2), 10));
+    if(h.startsWith("novo")) return telaNovo(h.slice(5));
+    telaInicio();
+  }
+  function erroTela(msg){
+    const app = $("app"); app.innerHTML = "";
+    const v = el("div", "vazio"); v.appendChild(el("strong", "", "Não deu para carregar")); v.appendChild(document.createTextNode(msg));
+    app.appendChild(v);
+  }
+  function podeCriar(cat){ return !CATS[cat] || !CATS[cat].admin || sessao.admin; }
+
+  // ---------- início (áreas e categorias)
+  function telaInicio(){
+    const app = $("app"); app.innerHTML = "";
+    const cab = el("div", "cab");
+    const t = el("div"); t.appendChild(el("h1", "", "Fórum")); t.appendChild(el("p", "", "Novidades do Meira, bugs, dúvidas e pedidos."));
+    cab.appendChild(t);
+    const novo = el("a", "bt bt-pri", "+ Novo tópico"); novo.href = "#novo";
+    cab.appendChild(novo);
+    app.appendChild(cab);
+    AREAS.forEach(a => {
+      const g = el("section", "grupo");
+      const gc = el("div", "grupo-cab"); gc.appendChild(el("h2", "", a.nome)); if(a.sub) gc.appendChild(el("span", "", a.sub));
+      g.appendChild(gc);
+      a.cats.forEach(c => {
+        const res = resumo[c.nome];
+        const linha = el("a", "cat"); linha.href = "#c=" + encodeURIComponent(c.nome);
+        const ic = el("span", "ic"); ic.style.background = c.fundo; ic.style.color = c.cor; ic.innerHTML = svg(ICONES[c.ic]);
+        const tx = el("div"); tx.appendChild(el("b", "", c.nome)); tx.appendChild(el("small", "", c.desc));
+        const num = el("div", "num"); num.appendChild(el("strong", "", String(res ? res.topicos : 0)));
+        num.appendChild(document.createTextNode(res && res.topicos === 1 ? "tópico" : "tópicos"));
+        const ult = el("div", "ult");
+        if(res && res.ultimo){
+          ult.appendChild(el("span", "av", (res.ultimo.autor || "?").charAt(0).toUpperCase()));
+          const u = el("div"); u.appendChild(el("b", "", res.ultimo.titulo));
+          nomeComTrofeu(u, res.ultimo.autor, res.ultimo.autor_vip);
+          u.appendChild(document.createTextNode(" · " + quando(res.ultimo.quando)));
+          ult.appendChild(u);
+        }else{ ult.appendChild(document.createTextNode("Nenhum tópico ainda")); }
+        linha.appendChild(ic); linha.appendChild(tx); linha.appendChild(num); linha.appendChild(ult);
+        g.appendChild(linha);
+      });
+      app.appendChild(g);
+    });
+  }
+
+  // ---------- barra lateral
+  function lateral(atual){
+    const s = el("aside", "side");
+    const novo = el("a", "bt bt-pri", "+ Novo tópico");
+    novo.href = "#novo" + (atual && podeCriar(atual) ? "=" + encodeURIComponent(atual) : "");
+    s.appendChild(novo);
+    AREAS.forEach(a => {
+      const gr = el("div", "gr", a.nome); if(a.sub) gr.appendChild(el("small", "", a.sub));
+      s.appendChild(gr);
+      a.cats.forEach(c => {
+        const l = el("a", "ln" + (c.nome === atual ? " on" : "")); l.href = "#c=" + encodeURIComponent(c.nome);
+        const i = el("i"); i.style.background = c.marca; l.appendChild(i);
+        l.appendChild(document.createTextNode(c.nome));
+        l.appendChild(el("span", "", String(resumo[c.nome] ? resumo[c.nome].topicos : 0)));
+        s.appendChild(l);
+      });
+    });
+    const v = el("a", "voltar"); v.href = "#";
+    v.innerHTML = svg('<path d="M15 18l-6-6 6-6"/>') + "Todas as áreas";
+    s.appendChild(v);
+    return s;
+  }
+  function layout(atual){
+    const app = $("app"); app.innerHTML = "";
+    const lay = el("div", "lay"); lay.appendChild(lateral(atual));
+    const m = el("div"); lay.appendChild(m); app.appendChild(lay);
+    return m;
+  }
+
+  // ---------- categoria (lista de tópicos)
+  async function telaCategoria(cat){
+    if(!CATS[cat]) return telaInicio();
+    const m = layout(cat);
+    m.appendChild(el("h1", "tit", cat)); m.appendChild(el("p", "sub", CATS[cat].desc));
+    const lista = el("div", "lista"); lista.appendChild(el("div", "vazio", "Carregando..."));
+    m.appendChild(lista);
+    let d;
+    try{ d = await rpc("forum_listar", {p_token:sessao.token, p_categoria:cat}); }catch(e){ lista.innerHTML = ""; lista.appendChild(el("div", "vazio", e.message)); return; }
+    lista.innerHTML = "";
+    const tops = (d && d.topicos) || [];
+    if(!tops.length){
+      const v = el("div", "vazio"); v.appendChild(el("strong", "", "Nenhum tópico ainda"));
+      v.appendChild(document.createTextNode(podeCriar(cat) ? "Seja o primeiro: clique em Novo tópico." : "As novidades aparecem aqui."));
+      lista.appendChild(v); return;
+    }
+    tops.forEach(t => {
+      const l = el("a", "lt" + (t.fixado ? " fx" : "")); l.href = "#t=" + t.id;
+      l.appendChild(el("span", "av", (t.autor || "?").charAt(0).toUpperCase()));
+      const tx = el("div"); const b = el("b");
+      if(t.fixado){ const p = el("span", "pin", "📌 "); b.appendChild(p); }
+      b.appendChild(document.createTextNode(t.titulo)); tx.appendChild(b);
+      const sm = el("small"); const por = el("span"); por.appendChild(document.createTextNode("por "));
+      nomeComTrofeu(por, t.autor, t.autor_vip); sm.appendChild(por);
+      if(t.fotos){ const q = el("span", "qf"); q.innerHTML = ICO_FOTO; q.appendChild(document.createTextNode(String(t.fotos))); sm.appendChild(q); }
+      tx.appendChild(sm); l.appendChild(tx);
+      const r = el("div", "r"); r.appendChild(el("strong", "", String(t.respostas))); r.appendChild(document.createTextNode(t.respostas === 1 ? "resposta" : "respostas"));
+      l.appendChild(r); l.appendChild(el("div", "d", quando(t.atualizado)));
+      lista.appendChild(l);
+    });
+  }
+
+  // ---------- tópico aberto
+  function blocoPost(p, principal){
+    const b = el("article", "post" + (principal ? " principal" : ""));
+    const c = el("div", "post-cab"); c.appendChild(el("span", "av", (p.autor || "?").charAt(0).toUpperCase()));
+    const n = el("div"); const nb = el("b"); nomeComTrofeu(nb, p.autor, p.autor_vip); n.appendChild(nb);
+    n.appendChild(el("div", "", quando(p.criado)));
+    c.appendChild(n); b.appendChild(c);
+    b.appendChild(el("div", "post-texto", p.texto));
+    if(p.fotos && p.fotos.length){
+      const f = el("div", "fotos");
+      p.fotos.forEach(nome => { const i = el("img"); i.src = FOTO_URL + nome; i.alt = "Foto"; i.loading = "lazy";
+        i.addEventListener("click", () => ampliar(i.src)); f.appendChild(i); });
+      b.appendChild(f);
+    }
+    return b;
+  }
+  async function telaTopico(id){
+    let d;
+    try{ d = await rpc("forum_topico", {p_token:sessao.token, p_id:id}); }catch(e){ return erroTela(e.message); }
+    if(!d || !d.ok) return erroTela(MOTIVOS[d && d.motivo] || "Tópico não encontrado.");
+    const t = d.topico;
+    const m = layout(t.categoria);
+    const topo = el("div"); topo.style.marginBottom = "12px"; topo.appendChild(tag(t.categoria));
+    m.appendChild(topo);
+    const h = el("h1", "tit"); if(t.fixado) h.appendChild(el("span", "pin", "📌 ")); h.appendChild(document.createTextNode(t.titulo));
+    h.style.marginBottom = "16px"; m.appendChild(h);
+    m.appendChild(blocoPost(t, true));
+    m.appendChild(el("h2", "resp-tit", d.respostas.length ? d.respostas.length + (d.respostas.length === 1 ? " resposta" : " respostas") : "Respostas"));
+    d.respostas.forEach(r => m.appendChild(blocoPost(r, false)));
+    m.appendChild(formulario({titulo:"Responder", botao:"Responder", enviar: async (dados) => {
+      const r = await rpc("forum_responder", {p_token:sessao.token, p_topico:id, p_texto:dados.texto, p_fotos:dados.fotos});
+      if(!r || !r.ok) throw new Error(MOTIVOS[r && r.motivo] || "Não deu para responder.");
+      rota();
+    }}));
+  }
+
+  // ---------- novo tópico
+  function telaNovo(cat){
+    const m = layout(CATS[cat] ? cat : null);
+    m.appendChild(el("h1", "tit", "Novo tópico")); m.appendChild(el("p", "sub", "Escreva com calma e mande prints se ajudar."));
+    m.appendChild(formulario({novo:true, cat:cat, botao:"Publicar", enviar: async (dados) => {
+      const r = await rpc("forum_criar_topico", {p_token:sessao.token, p_categoria:dados.categoria, p_titulo:dados.titulo,
+        p_texto:dados.texto, p_fotos:dados.fotos});
+      if(!r || !r.ok) throw new Error(MOTIVOS[r && r.motivo] || "Não deu para publicar.");
+      location.hash = "#t=" + r.id;
+    }}));
+  }
+
+  // ---------- formulário (novo tópico e resposta), com fotos reduzidas no navegador
+  function formulario(op){
+    const f = el("form", "form");
+    if(op.titulo) f.appendChild(el("h3", "", op.titulo));
+    let selCat, inTit;
+    if(op.novo){
+      f.appendChild(el("label", "", "Categoria"));
+      selCat = el("select");
+      AREAS.forEach(a => {
+        const og = document.createElement("optgroup"); og.label = a.nome;
+        a.cats.forEach(c => { if(!podeCriar(c.nome)) return; const o = el("option", "", c.nome); o.value = c.nome; og.appendChild(o); });
+        if(og.children.length) selCat.appendChild(og);
+      });
+      if(op.cat && podeCriar(op.cat)) selCat.value = op.cat;
+      f.appendChild(selCat);
+      f.appendChild(el("label", "", "Título"));
+      inTit = el("input"); inTit.type = "text"; inTit.maxLength = 120; inTit.required = true;
+      f.appendChild(inTit);
+      f.appendChild(el("label", "", "Texto"));
+    }
+    const tx = el("textarea"); tx.maxLength = 5000; tx.required = true;
+    if(!op.novo) tx.placeholder = "Escreva sua resposta...";
+    f.appendChild(tx);
+    const anexos = el("div", "anexos"); f.appendChild(anexos);
+    const arquivo = el("input"); arquivo.type = "file"; arquivo.accept = "image/*"; arquivo.multiple = true; arquivo.hidden = true;
+    f.appendChild(arquivo);
+    const rod = el("div", "form-rod");
+    const bf = el("button", "bt bt-sec"); bf.type = "button"; bf.innerHTML = ICO_FOTO + "<span>Adicionar fotos</span>";
+    const be = el("button", "bt bt-pri", op.botao); be.type = "submit";
+    const cont = el("span", "cont", "0 de " + MAX_FOTOS + " fotos");
+    rod.appendChild(bf); rod.appendChild(be); rod.appendChild(cont); f.appendChild(rod);
+    const er = el("div", "erro"); er.hidden = true; f.appendChild(er);
+    const fotos = [];  // {blob, url}
+    function desenharAnexos(){
+      anexos.innerHTML = "";
+      fotos.forEach((ft, i) => {
+        const a = el("div", "anexo"); const im = el("img"); im.src = ft.url; a.appendChild(im);
+        const x = el("button", "", "×"); x.type = "button"; x.title = "Tirar";
+        x.addEventListener("click", () => { URL.revokeObjectURL(ft.url); fotos.splice(i, 1); desenharAnexos(); });
+        a.appendChild(x); anexos.appendChild(a);
+      });
+      cont.textContent = fotos.length + " de " + MAX_FOTOS + " fotos";
+      bf.disabled = fotos.length >= MAX_FOTOS;
+    }
+    bf.addEventListener("click", () => arquivo.click());
+    arquivo.addEventListener("change", async () => {
+      er.hidden = true;
+      for(const a of Array.from(arquivo.files)){
+        if(fotos.length >= MAX_FOTOS) break;
+        try{ const blob = await reduzir(a); fotos.push({blob, url:URL.createObjectURL(blob)}); }
+        catch(e){ er.textContent = "Não consegui abrir " + a.name + "."; er.hidden = false; }
+      }
+      arquivo.value = ""; desenharAnexos();
+    });
+    f.addEventListener("submit", async (ev) => {
+      ev.preventDefault(); er.hidden = true;
+      be.disabled = true; bf.disabled = true;
+      try{
+        const nomes = [];
+        for(let i = 0; i < fotos.length; i++){
+          be.innerHTML = '<span class="spin"></span>Enviando foto ' + (i + 1) + ' de ' + fotos.length + '...';
+          nomes.push(await enviarFoto(fotos[i].blob));
+        }
+        be.innerHTML = '<span class="spin"></span>Publicando...';
+        await op.enviar({categoria:selCat ? selCat.value : null, titulo:inTit ? inTit.value.trim() : null,
+                         texto:tx.value, fotos:nomes});
+      }catch(e){ er.textContent = e.message; er.hidden = false; }
+      finally{ be.disabled = false; be.textContent = op.botao; bf.disabled = fotos.length >= MAX_FOTOS; }
+    });
+    return f;
+  }
+
+  async function reduzir(arquivo){
+    const bmp = await createImageBitmap(arquivo);
+    const esc = Math.min(1, MAX_LADO / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * esc); c.height = Math.round(bmp.height * esc);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    let q = 0.82, blob;
+    do{ blob = await new Promise(r => c.toBlob(r, "image/jpeg", q)); q -= 0.12; }while(blob && blob.size > 1900000 && q > 0.3);
+    if(!blob) throw new Error("foto");
+    return blob;
+  }
+  async function enviarFoto(blob){
+    const nome = (crypto.randomUUID ? crypto.randomUUID() : ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c =>
+      (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16))) + ".jpg";
+    const r = await fetch(SUPABASE_URL + "/storage/v1/object/forum/" + nome, {method:"POST",
+      headers:{"apikey":SUPABASE_KEY, "Authorization":"Bearer " + SUPABASE_KEY, "Content-Type":"image/jpeg", "x-upsert":"false"},
+      body:blob});
+    if(!r.ok) throw new Error("Não deu para enviar a foto (" + r.status + ").");
+    return nome;
+  }
+
+  function ampliar(src){ $("zoomImg").src = src; $("zoom").classList.add("show"); }
+  $("zoom").addEventListener("click", () => $("zoom").classList.remove("show"));
+  document.addEventListener("keydown", (ev) => { if(ev.key === "Escape") $("zoom").classList.remove("show"); });
+
+  carregarSessao();
+  if(sessao && sessao.token) iniciar(); else sair();
+</script>
+</body>
+</html>
