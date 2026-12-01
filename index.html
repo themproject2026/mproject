@@ -306,6 +306,9 @@
       if(data && data.ok){
         credU = u; credS = s;
         abrirPainel(u, data.validade, data.vip);
+        // (01/12) lembra a entrada só nesta aba (sem senha), para voltar das outras páginas sem entrar de novo
+        try{ sessionStorage.setItem("mp_portal", JSON.stringify({u:u, validade:data.validade, vip:data.vip,
+                                                                 ate:Date.now() + 12 * 3600 * 1000})); }catch(e){}
         forumChave(u, s);  // o Fórum já abre sem pedir a senha de novo (chave de 12 h, só nesta aba)
       }else{
         const m = data && data.motivo ? (MOTIVOS[data.motivo] || "Não foi possível entrar.") : "Não foi possível entrar.";
@@ -332,11 +335,18 @@
 
   $("sair").addEventListener("click", () => {
     credU = ""; credS = "";
-    try{ sessionStorage.removeItem("mp_forum"); }catch(e){}
+    try{ sessionStorage.removeItem("mp_forum"); sessionStorage.removeItem("mp_portal"); }catch(e){}
     $("senha").value = "";
     document.body.classList.remove("logado");
     window.scrollTo(0, 0);
   });
+
+  // (01/12) voltou de outra página (Biblioteca, Tutoriais, Fórum) na mesma aba: abre o painel direto
+  try{
+    const ps = JSON.parse(sessionStorage.getItem("mp_portal") || "null");
+    if(ps && ps.u && ps.ate > Date.now()) abrirPainel(ps.u, ps.validade, ps.vip);
+    else sessionStorage.removeItem("mp_portal");
+  }catch(e){}
 </script>
 </body>
 </html>

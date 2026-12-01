@@ -302,7 +302,7 @@
     try{ sessao = JSON.parse(sessionStorage.getItem("mp_forum") || "null"); }catch(e){ sessao = null; }
   }
   function sair(){
-    try{ sessionStorage.removeItem("mp_forum"); }catch(e){}
+    try{ sessionStorage.removeItem("mp_forum"); sessionStorage.removeItem("mp_portal"); }catch(e){}  // Sair vale para o site todo
     sessao = null;
     $("user").hidden = true; $("app").hidden = true; $("entrar").hidden = false;
   }
