@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutoriais · MProject</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600&family=Saira+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noite:#0a1222; --painel:#111c33; --painel2:#0d1729; --linha:#22314f; --linha2:#2e4268;
+    --texto:#e6edf7; --suave:#93a3bb; --apagado:#5d6b82;
+    --azul:#3b82f6; --azul2:#2563eb; --ambar:#f5a524;
+    --raio-g:18px; --raio-m:12px; --raio-p:8px;
+    --titulo:"Chakra Petch", "Segoe UI", system-ui, sans-serif;
+    --corpo:"Figtree", "Segoe UI", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{min-height:100%;}
+  body{
+    margin:0; font-family:var(--corpo); font-size:15px; line-height:1.5; color:var(--texto);
+    background:radial-gradient(1100px 600px at 15% -10%, #15274b 0%, #0e1830 45%, var(--noite) 100%) fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--ambar); outline-offset:2px;}
+  .pagina{max-width:1120px; margin:0 auto; padding:26px 24px 48px;}
+
+  /* barra de cima */
+  .barra{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+  .marca{display:flex; align-items:center; gap:10px; text-decoration:none;}
+  .marca-logo{width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(145deg, #60a5fa 0%, var(--azul) 45%, var(--azul2) 100%);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.35), 0 6px 16px rgba(37,99,235,.35);}
+  .marca-logo span{font-family:var(--titulo); font-weight:700; font-size:20px; color:#fff; line-height:1;}
+  .marca-nome{font-family:var(--titulo); font-weight:600; font-size:16px; letter-spacing:.3px;}
+  .voltar{display:inline-flex; align-items:center; gap:6px; padding:8px 13px 8px 10px; border-radius:var(--raio-p);
+    border:1px solid var(--linha); background:rgba(17,28,51,.6); color:var(--suave); font-size:14px; font-weight:500;
+    text-decoration:none; transition:color .15s, border-color .15s;}
+  .voltar:hover{color:var(--texto); border-color:var(--linha2);}
+  .voltar svg{width:16px; height:16px;}
+
+  /* cabeçalho: o título é a peça forte da página */
+  .cabeca{margin:44px 0 30px;}
+  /* título em arte: emblema com bússola + "Biblioteca de / Hunts" */
+  .cabeca h1{margin:0; line-height:1;}
+  .titulo-arte{display:block; width:min(460px, 100%); height:auto; margin-left:-6px;}
+  .cabeca p{margin:12px 0 0; max-width:52ch; color:var(--suave); font-size:16px;}
+
+  /* lista */
+  .grade{display:grid; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); gap:18px;}
+  .hunt{display:flex; flex-direction:column; border-radius:var(--raio-g); background:var(--painel); border:1px solid var(--linha);
+    overflow:hidden; transition:border-color .15s;}
+  .hunt:hover{border-color:var(--linha2);}
+  .hunt-mapa{position:relative; aspect-ratio:16/9; background:#000; border-bottom:1px solid var(--linha);}
+  .hunt-mapa img, .hunt-mapa video{display:block; width:100%; height:100%; object-fit:cover;}
+  .hunt-mapa{aspect-ratio:16/9; cursor:pointer;}
+  .play-sobre{position:absolute; left:50%; top:50%; width:58px; height:58px; margin:-29px 0 0 -29px; border-radius:50%;
+    background:rgba(10,18,34,.72); border:2px solid rgba(255,210,122,.85); display:flex; align-items:center; justify-content:center;
+    transition:background .15s;}
+  .hunt-mapa:hover .play-sobre{background:rgba(37,99,235,.85);}
+  .play-sobre svg{width:22px; height:22px; margin-left:3px; color:#ffd27a;}
+  .hunt-det{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .hunt-mapa .sem{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--apagado);
+    font-size:13.5px;}
+  .hunt-corpo{padding:14px 16px 16px; display:flex; flex-direction:column; gap:14px; flex:1;}
+  .hunt-nome{margin:0; font-family:var(--titulo); font-size:20px; font-weight:600; line-height:1.15;}
+  .hunt-det{margin:4px 0 0; color:var(--suave); font-size:14px;}
+  .acoes{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:auto;}
+
+  /* botões */
+  .bt{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border-radius:var(--raio-p);
+    font-family:var(--corpo); font-size:14px; font-weight:600; text-decoration:none; cursor:pointer; border:1px solid transparent;
+    transition:background .15s, border-color .15s, filter .15s;}
+  .bt svg{width:17px; height:17px; flex:none;}
+  .bt-sec{background:transparent; border-color:var(--linha2); color:var(--texto);}
+  .bt-sec:hover{background:#162540;}
+  .bt-pri{background:var(--azul2); color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.18);}
+  .bt-pri:hover{background:#2f6ff0;}
+
+  .vazio{padding:56px 20px; text-align:center; border:1px dashed var(--linha2); border-radius:var(--raio-g); color:var(--suave);}
+  .vazio strong{display:block; font-family:var(--titulo); font-size:18px; color:var(--texto); margin-bottom:4px;}
+
+  .rodape{margin-top:28px; color:var(--apagado); font-size:12.5px;}
+
+  /* quadro de informações */
+  .modal{position:fixed; inset:0; background:rgba(4,8,18,.75); display:none; align-items:center; justify-content:center;
+    padding:20px; z-index:50;}
+  .modal.show{display:flex;}
+  .modal-caixa{width:100%; max-width:760px; max-height:92vh; overflow:auto; border-radius:var(--raio-g);
+    background:var(--painel); border:1px solid var(--linha2); box-shadow:0 30px 80px rgba(0,0,0,.55);}
+  .modal-midia{background:#000; border-bottom:1px solid var(--linha);}
+  .modal-midia video, .modal-midia img{display:block; width:100%; max-height:58vh; object-fit:contain; background:#000;}
+  .modal-corpo{padding:18px 22px 22px;}
+  .modal-topo{display:flex; align-items:flex-start; justify-content:space-between; gap:12px;}
+  .modal-topo h2{margin:0; font-family:var(--titulo); font-size:24px; font-weight:600; line-height:1.15;}
+  .modal-sub{display:flex; align-items:center; gap:10px; margin-top:6px; color:var(--suave); font-size:14px;}
+  .chip{padding:2px 8px; border-radius:6px; background:#1a2a4a; color:var(--texto); font-family:var(--titulo); font-size:12.5px;
+    font-weight:600;}
+  .fechar{flex:none; width:36px; height:36px; border-radius:var(--raio-p); border:1px solid var(--linha2); background:transparent;
+    color:var(--suave); cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .fechar:hover{color:var(--texto); background:#162540;}
+  .fechar svg{width:18px; height:18px;}
+  .modal-texto{margin-top:16px; white-space:pre-wrap; line-height:1.65; font-size:15px; max-width:68ch;}
+  .modal-texto.vazio-t{color:var(--apagado);}
+  .modal-acoes{display:flex; justify-content:flex-end; margin-top:20px;}
+  .modal-acoes .bt{min-width:170px;}
+
+  @media (max-width:640px){
+    .pagina{padding:20px 16px 40px;}
+    .cabeca{margin:32px 0 24px;}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important;} }
+</style>
+</head>
+<body>
+  <div class="pagina">
+    <div class="barra">
+      <a class="marca" href="../" aria-label="MProject, voltar ao portal">
+        <span class="marca-logo"><span>M</span></span><span class="marca-nome">MProject</span>
+      </a>
+      <a class="voltar" href="../">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        Voltar ao portal
+      </a>
+    </div>
+
+    <header class="cabeca">
+      <div>
+        <h1 aria-label="Tutoriais do Meira">
+          <svg class="titulo-arte" viewBox="0 0 460 160" aria-hidden="true">
+ <defs>
+  <linearGradient id="cBadge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a72"/><stop offset="1" stop-color="#0d1a36"/></linearGradient>
+  <linearGradient id="cOuro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e08a0b"/></linearGradient>
+  <filter id="cSh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".5"/></filter>
+ </defs>
+ <g transform="translate(78 80)" filter="url(#cSh)">
+  <path d="M0 -70 L61 -35 L61 35 L0 70 L-61 35 L-61 -35 Z" fill="url(#cBadge)" stroke="url(#cOuro)" stroke-width="4"/>
+  <path d="M0 -58 L50 -29 L50 29 L0 58 L-50 29 L-50 -29 Z" fill="none" stroke="#3b5584" stroke-width="1.5"/>
+  <circle r="30" fill="none" stroke="#5d7bb0" stroke-width="2"/>
+  <path d="M-9 -15 L16 0 L-9 15 Z" fill="url(#cOuro)" stroke="#ffd27a" stroke-width="2" stroke-linejoin="round"/>
+ </g>
+ <text x="166" y="62" font-family="Saira Condensed" font-weight="600" font-size="30" fill="#93a3bb" letter-spacing="3">TUTORIAIS DO</text>
+ <text x="162" y="138" font-family="Saira Condensed" font-weight="800" font-size="92" fill="#f2f6fc" letter-spacing="1">MEIRA</text>
+</svg>
+        </h1>
+        <p>Vídeos curtos mostrando como configurar e usar o Meira. Escolha um vídeo e aperte o play.</p>
+      </div>
+    </header>
+
+    <div id="lista" role="tabpanel"><div class="vazio">Carregando os tutoriais...</div></div>
+
+    <div class="rodape">Acesso exclusivo MProject</div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modalNome">
+      <div class="modal-midia" id="modalMidia"></div>
+      <div class="modal-corpo">
+        <div class="modal-topo">
+          <div>
+            <h2 id="modalNome"></h2>
+            <div class="modal-sub" id="modalSub"></div>
+          </div>
+          <button class="fechar" id="modalFechar" type="button" aria-label="Fechar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="modal-texto" id="modalTexto"></div>
+        
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Lista publicada pelo Painel Admin (aba Tutoriais): ../tutoriais/tutoriais.json
+  const ICONE_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+  const ICONE_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>';
+  const $ = (id) => document.getElementById(id);
+  let videos = [];
+
+  function el(tag, cls, txt){
+    const e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  const url = (c) => c ? "../" + c : "";   // os caminhos da lista são a partir da raiz do site
+
+  async function carregar(){
+    try{
+      const r = await fetch("tutoriais.json?t=" + Date.now(), {cache:"no-store"});
+      const d = r.ok ? await r.json() : {};
+      videos = Array.isArray(d.videos) ? d.videos : [];
+    }catch(e){
+      videos = [];
+    }
+    desenhar();
+  }
+
+  function desenhar(){
+    const lista = $("lista");
+    lista.innerHTML = "";
+    if(!videos.length){
+      const v = el("div", "vazio");
+      v.appendChild(el("strong", "", "Nenhum tutorial publicado ainda"));
+      v.appendChild(document.createTextNode("Volte mais tarde."));
+      lista.appendChild(v);
+      return;
+    }
+    const grade = el("div", "grade");
+    videos.forEach(t => {
+      const c = el("article", "hunt");
+      const capa = el("div", "hunt-mapa");
+      if(t.capa){
+        const img = el("img");
+        img.src = url(t.capa); img.alt = ""; img.loading = "lazy";
+        capa.appendChild(img);
+      }else{
+        const v = el("video");   // sem capa: mostra um quadro do começo do vídeo
+        v.src = url(t.video) + "#t=1"; v.preload = "metadata"; v.muted = true; v.playsInline = true;
+        capa.appendChild(v);
+      }
+      const p = el("span", "play-sobre");
+      p.innerHTML = ICONE_PLAY;
+      capa.appendChild(p);
+      capa.addEventListener("click", () => abrir(t, true));
+      c.appendChild(capa);
+      const corpo = el("div", "hunt-corpo");
+      const tt = el("div");
+      tt.appendChild(el("h3", "hunt-nome", t.titulo || ""));
+      if(t.descricao) tt.appendChild(el("p", "hunt-det", t.descricao));
+      corpo.appendChild(tt);
+      const acoes = el("div", "acoes");
+      const bi = el("button", "bt bt-sec");
+      bi.type = "button";
+      bi.innerHTML = ICONE_INFO + "<span>Informações</span>";
+      bi.addEventListener("click", () => abrir(t, false));
+      const bp = el("button", "bt bt-pri");
+      bp.type = "button";
+      bp.innerHTML = ICONE_PLAY + "<span>Assistir</span>";
+      bp.addEventListener("click", () => abrir(t, true));
+      acoes.appendChild(bi); acoes.appendChild(bp);
+      corpo.appendChild(acoes);
+      c.appendChild(corpo);
+      grade.appendChild(c);
+    });
+    lista.appendChild(grade);
+  }
+
+  let focoAntes = null;
+  function abrir(t, tocar){
+    focoAntes = document.activeElement;
+    $("modalNome").textContent = t.titulo || "";
+    $("modalSub").innerHTML = "";
+    const midia = $("modalMidia");
+    midia.innerHTML = "";
+    const v = el("video");
+    v.src = url(t.video); v.controls = true; v.preload = "metadata"; v.playsInline = true;
+    if(t.capa) v.poster = url(t.capa);
+    midia.appendChild(v);
+    const tx = $("modalTexto");
+    tx.textContent = t.descricao || "Este tutorial ainda não tem informações.";
+    tx.className = "modal-texto" + (t.descricao ? "" : " vazio-t");
+    $("modal").classList.add("show");
+    if(tocar) v.play().catch(() => {});
+    $("modalFechar").focus();
+  }
+
+  function fecharInfo(){
+    const v = $("modalMidia").querySelector("video");
+    if(v) v.pause();
+    $("modalMidia").innerHTML = "";
+    $("modal").classList.remove("show");
+    if(focoAntes) focoAntes.focus();
+  }
+  $("modalFechar").addEventListener("click", fecharInfo);
+  $("modal").addEventListener("click", (ev) => { if(ev.target === $("modal")) fecharInfo(); });
+  document.addEventListener("keydown", (ev) => { if(ev.key === "Escape" && $("modal").classList.contains("show")) fecharInfo(); });
+
+  carregar();
+</script>
+</body>
+</html>
