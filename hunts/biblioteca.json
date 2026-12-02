@@ -1,0 +1,21 @@
+{
+  "versao": 1,
+  "areas": [
+    "1-100",
+    "100-150",
+    "150+"
+  ],
+  "atualizado": "2026-12-01T21:40:06",
+  "hunts": [
+    {
+      "id": "i_eletrica",
+      "nome": "(I)Elétrica",
+      "detalhes": "6 lures",
+      "area": "150+",
+      "texto": "",
+      "arquivo": "hunts/i_eletrica.json",
+      "imagem": "",
+      "video": ""
+    }
+  ]
+}
