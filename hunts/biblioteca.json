@@ -1,17 +1,48 @@
 {
   "versao": 1,
   "areas": [
-    "1-100",
+    "0-100",
     "100-150",
-    "150+"
+    "150-250",
+    "250+"
   ],
-  "atualizado": "2026-12-01T21:40:06",
+  "atualizado": "2026-12-03T11:57:47",
   "hunts": [
+    {
+      "id": "i_pikachu",
+      "nome": "(I)Pikachu",
+      "detalhes": "7 lures",
+      "area": "0-100",
+      "texto": "",
+      "arquivo": "hunts/i_pikachu.json",
+      "imagem": "hunts/i_pikachu.png",
+      "video": ""
+    },
+    {
+      "id": "i_raichu",
+      "nome": "(I)Raichu",
+      "detalhes": "5 lures",
+      "area": "100-150",
+      "texto": "",
+      "arquivo": "hunts/i_raichu.json",
+      "imagem": "hunts/i_raichu.png",
+      "video": ""
+    },
+    {
+      "id": "i_grass",
+      "nome": "(I)Grass",
+      "detalhes": "8 lures",
+      "area": "150-250",
+      "texto": "",
+      "arquivo": "hunts/i_grass.json",
+      "imagem": "hunts/i_grass.png",
+      "video": ""
+    },
     {
       "id": "i_eletrica",
       "nome": "(I)Elétrica",
       "detalhes": "6 lures",
-      "area": "150+",
+      "area": "250+",
       "texto": "",
       "arquivo": "hunts/i_eletrica.json",
       "imagem": "hunts/i_eletrica.png",
