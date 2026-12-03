@@ -19,13 +19,13 @@
       "video": ""
     },
     {
-      "id": "i_raichu",
-      "nome": "(I)Raichu",
+      "id": "raichu",
+      "nome": "Raichu",
       "detalhes": "5 lures",
       "area": "100-150",
       "texto": "",
-      "arquivo": "hunts/i_raichu.json",
-      "imagem": "hunts/i_raichu.png",
+      "arquivo": "hunts/raichu.json",
+      "imagem": "hunts/raichu.png",
       "video": ""
     },
     {
