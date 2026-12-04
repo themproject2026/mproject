@@ -1,0 +1,888 @@
+{
+  "versao": 2,
+  "passos": [
+    {
+      "tipo": "icone",
+      "icone": "",
+      "acao": "Ir até a coordenada",
+      "tecla": "",
+      "confianca": 0.85,
+      "timeout": 0.0,
+      "espera": 5.0,
+      "repetir": 0.0,
+      "batalha": 0.0,
+      "catch": 0.0,
+      "coord": null,
+      "lado": 0,
+      "regiao": null,
+      "area": null,
+      "cor": null,
+      "cor2": null,
+      "modo": "continuar",
+      "intruso": false,
+      "parar_jogador": false,
+      "parar_cor": false,
+      "tol": 40,
+      "minpx": 6,
+      "rota": [
+        [
+          3457,
+          2130
+        ],
+        [
+          3458,
+          2130
+        ],
+        [
+          3459,
+          2130
+        ],
+        [
+          3460,
+          2130
+        ],
+        [
+          3461,
+          2130
+        ],
+        [
+          3462,
+          2130
+        ],
+        [
+          3463,
+          2130
+        ],
+        [
+          3464,
+          2130
+        ],
+        [
+          3465,
+          2130
+        ],
+        [
+          3466,
+          2130
+        ],
+        [
+          3467,
+          2130
+        ],
+        [
+          3468,
+          2130
+        ],
+        [
+          3469,
+          2130
+        ],
+        [
+          3470,
+          2130
+        ],
+        [
+          3471,
+          2130
+        ],
+        [
+          3472,
+          2130
+        ],
+        [
+          3473,
+          2130
+        ],
+        [
+          3474,
+          2130
+        ],
+        [
+          3474,
+          2129
+        ],
+        [
+          3474,
+          2128
+        ],
+        [
+          3474,
+          2127
+        ],
+        [
+          3474,
+          2126
+        ],
+        [
+          3475,
+          2126
+        ],
+        [
+          3476,
+          2126
+        ],
+        [
+          3477,
+          2126
+        ],
+        [
+          3478,
+          2126
+        ],
+        [
+          3479,
+          2126
+        ],
+        [
+          3479,
+          2125
+        ]
+      ],
+      "pos": [
+        3457,
+        2130,
+        6
+      ],
+      "passagem": false,
+      "ia": false,
+      "filhos": [],
+      "uid": 13
+    },
+    {
+      "tipo": "icone",
+      "icone": "",
+      "acao": "Ir até a coordenada",
+      "tecla": "",
+      "confianca": 0.85,
+      "timeout": 0.0,
+      "espera": 5.0,
+      "repetir": 0.0,
+      "batalha": 0.0,
+      "catch": 0.0,
+      "coord": null,
+      "lado": 0,
+      "regiao": null,
+      "area": null,
+      "cor": null,
+      "cor2": null,
+      "modo": "continuar",
+      "intruso": false,
+      "parar_jogador": false,
+      "parar_cor": false,
+      "tol": 40,
+      "minpx": 6,
+      "rota": [
+        [
+          3479,
+          2125
+        ],
+        [
+          3479,
+          2124
+        ],
+        [
+          3479,
+          2123
+        ],
+        [
+          3479,
+          2122
+        ],
+        [
+          3479,
+          2121
+        ],
+        [
+          3479,
+          2120
+        ],
+        [
+          3479,
+          2119
+        ],
+        [
+          3479,
+          2118
+        ],
+        [
+          3479,
+          2117
+        ],
+        [
+          3479,
+          2116
+        ],
+        [
+          3478,
+          2116
+        ],
+        [
+          3478,
+          2115
+        ],
+        [
+          3478,
+          2114
+        ],
+        [
+          3478,
+          2113
+        ],
+        [
+          3478,
+          2112
+        ],
+        [
+          3478,
+          2111
+        ],
+        [
+          3478,
+          2110
+        ],
+        [
+          3478,
+          2109
+        ],
+        [
+          3478,
+          2108
+        ],
+        [
+          3478,
+          2107
+        ]
+      ],
+      "pos": [
+        3479,
+        2125,
+        6
+      ],
+      "passagem": false,
+      "ia": false,
+      "filhos": [],
+      "uid": 14
+    },
+    {
+      "tipo": "icone",
+      "icone": "",
+      "acao": "Ir até a coordenada",
+      "tecla": "",
+      "confianca": 0.85,
+      "timeout": 0.0,
+      "espera": 5.0,
+      "repetir": 0.0,
+      "batalha": 0.0,
+      "catch": 0.0,
+      "coord": null,
+      "lado": 0,
+      "regiao": null,
+      "area": null,
+      "cor": null,
+      "cor2": null,
+      "modo": "continuar",
+      "intruso": false,
+      "parar_jogador": false,
+      "parar_cor": false,
+      "tol": 40,
+      "minpx": 6,
+      "rota": [
+        [
+          3478,
+          2107
+        ],
+        [
+          3477,
+          2107
+        ],
+        [
+          3476,
+          2107
+        ],
+        [
+          3475,
+          2107
+        ],
+        [
+          3474,
+          2107
+        ],
+        [
+          3473,
+          2107
+        ],
+        [
+          3472,
+          2107
+        ],
+        [
+          3471,
+          2107
+        ],
+        [
+          3470,
+          2107
+        ],
+        [
+          3469,
+          2107
+        ],
+        [
+          3468,
+          2107
+        ],
+        [
+          3468,
+          2108
+        ],
+        [
+          3468,
+          2109
+        ],
+        [
+          3468,
+          2110
+        ],
+        [
+          3467,
+          2110
+        ],
+        [
+          3466,
+          2110
+        ],
+        [
+          3465,
+          2110
+        ],
+        [
+          3465,
+          2111
+        ],
+        [
+          3465,
+          2112
+        ],
+        [
+          3464,
+          2112
+        ],
+        [
+          3463,
+          2112
+        ],
+        [
+          3462,
+          2112
+        ],
+        [
+          3461,
+          2112
+        ],
+        [
+          3461,
+          2113
+        ],
+        [
+          3460,
+          2113
+        ],
+        [
+          3460,
+          2114
+        ],
+        [
+          3459,
+          2114
+        ],
+        [
+          3458,
+          2114
+        ],
+        [
+          3457,
+          2114
+        ],
+        [
+          3456,
+          2114
+        ],
+        [
+          3456,
+          2113
+        ]
+      ],
+      "pos": [
+        3478,
+        2107,
+        6
+      ],
+      "passagem": false,
+      "ia": false,
+      "filhos": [],
+      "uid": 15
+    },
+    {
+      "tipo": "icone",
+      "icone": "",
+      "acao": "Ir até a coordenada",
+      "tecla": "",
+      "confianca": 0.85,
+      "timeout": 0.0,
+      "espera": 5.0,
+      "repetir": 0.0,
+      "batalha": 0.0,
+      "catch": 0.0,
+      "coord": null,
+      "lado": 0,
+      "regiao": null,
+      "area": null,
+      "cor": null,
+      "cor2": null,
+      "modo": "continuar",
+      "intruso": false,
+      "parar_jogador": false,
+      "parar_cor": false,
+      "tol": 40,
+      "minpx": 6,
+      "rota": [
+        [
+          3456,
+          2113
+        ],
+        [
+          3455,
+          2113
+        ],
+        [
+          3454,
+          2113
+        ],
+        [
+          3453,
+          2113
+        ],
+        [
+          3452,
+          2113
+        ],
+        [
+          3451,
+          2113
+        ],
+        [
+          3450,
+          2113
+        ],
+        [
+          3449,
+          2113
+        ],
+        [
+          3448,
+          2113
+        ],
+        [
+          3447,
+          2113
+        ],
+        [
+          3446,
+          2113
+        ],
+        [
+          3445,
+          2113
+        ],
+        [
+          3444,
+          2113
+        ],
+        [
+          3443,
+          2113
+        ],
+        [
+          3442,
+          2113
+        ],
+        [
+          3442,
+          2114
+        ],
+        [
+          3442,
+          2115
+        ],
+        [
+          3441,
+          2115
+        ],
+        [
+          3441,
+          2116
+        ],
+        [
+          3441,
+          2117
+        ],
+        [
+          3441,
+          2118
+        ],
+        [
+          3440,
+          2118
+        ],
+        [
+          3439,
+          2118
+        ],
+        [
+          3438,
+          2118
+        ],
+        [
+          3437,
+          2118
+        ],
+        [
+          3436,
+          2118
+        ],
+        [
+          3435,
+          2118
+        ],
+        [
+          3435,
+          2119
+        ],
+        [
+          3435,
+          2120
+        ],
+        [
+          3436,
+          2120
+        ],
+        [
+          3436,
+          2121
+        ],
+        [
+          3437,
+          2121
+        ],
+        [
+          3437,
+          2122
+        ],
+        [
+          3438,
+          2122
+        ],
+        [
+          3438,
+          2123
+        ],
+        [
+          3439,
+          2123
+        ],
+        [
+          3439,
+          2124
+        ],
+        [
+          3440,
+          2124
+        ],
+        [
+          3440,
+          2125
+        ],
+        [
+          3440,
+          2126
+        ]
+      ],
+      "pos": [
+        3456,
+        2113,
+        6
+      ],
+      "passagem": false,
+      "ia": false,
+      "filhos": [],
+      "uid": 16
+    },
+    {
+      "tipo": "icone",
+      "icone": "",
+      "acao": "Ir até a coordenada",
+      "tecla": "",
+      "confianca": 0.85,
+      "timeout": 0.0,
+      "espera": 5.0,
+      "repetir": 0.0,
+      "batalha": 0.0,
+      "catch": 0.0,
+      "coord": null,
+      "lado": 0,
+      "regiao": null,
+      "area": null,
+      "cor": null,
+      "cor2": null,
+      "modo": "continuar",
+      "intruso": false,
+      "parar_jogador": false,
+      "parar_cor": false,
+      "tol": 40,
+      "minpx": 6,
+      "rota": [
+        [
+          3440,
+          2126
+        ],
+        [
+          3440,
+          2127
+        ],
+        [
+          3440,
+          2128
+        ],
+        [
+          3440,
+          2129
+        ],
+        [
+          3440,
+          2130
+        ],
+        [
+          3440,
+          2131
+        ],
+        [
+          3440,
+          2132
+        ],
+        [
+          3440,
+          2133
+        ],
+        [
+          3440,
+          2134
+        ],
+        [
+          3441,
+          2134
+        ],
+        [
+          3442,
+          2134
+        ],
+        [
+          3443,
+          2134
+        ],
+        [
+          3444,
+          2134
+        ],
+        [
+          3445,
+          2134
+        ],
+        [
+          3446,
+          2134
+        ],
+        [
+          3447,
+          2134
+        ],
+        [
+          3448,
+          2134
+        ],
+        [
+          3449,
+          2134
+        ],
+        [
+          3450,
+          2134
+        ],
+        [
+          3451,
+          2134
+        ],
+        [
+          3452,
+          2134
+        ],
+        [
+          3453,
+          2134
+        ],
+        [
+          3454,
+          2134
+        ],
+        [
+          3455,
+          2134
+        ],
+        [
+          3456,
+          2134
+        ],
+        [
+          3456,
+          2133
+        ],
+        [
+          3456,
+          2132
+        ],
+        [
+          3456,
+          2131
+        ],
+        [
+          3456,
+          2130
+        ],
+        [
+          3457,
+          2130
+        ]
+      ],
+      "pos": [
+        3440,
+        2126,
+        6
+      ],
+      "passagem": false,
+      "ia": false,
+      "filhos": [],
+      "uid": 17
+    }
+  ],
+  "config": {
+    "repeticoes": "0",
+    "intervalo": "0",
+    "falha": "Pular o passo",
+    "atraso": "1",
+    "minimizar": true,
+    "tecla_inicio": "f12",
+    "hud": [
+      -2,
+      782
+    ],
+    "ciclo2": {
+      "imagens": [],
+      "tecla": "b",
+      "vezes": "1",
+      "confianca": "0.65",
+      "intervalo": "0.3"
+    },
+    "batalha": {
+      "imagens": [],
+      "n": "3",
+      "confianca": "0.85",
+      "skill_def": true
+    },
+    "shiny_vivo": {
+      "imagens": [],
+      "confianca": "0.85",
+      "margem": "0",
+      "synapse_imgs": []
+    },
+    "captura_normal": {
+      "ligada": false,
+      "tempo": 4.5,
+      "base": [],
+      "cortes": []
+    },
+    "synapse": [],
+    "calibrar_pendente": false,
+    "pc_imagens": "032b7666321736be9a86a809",
+    "bloqueios_fixos": {},
+    "emergencia": [
+      {
+        "tecla": "3",
+        "espera": 0.3
+      },
+      {
+        "tecla": "1",
+        "espera": 2.0
+      },
+      {
+        "tecla": "2",
+        "espera": 0.3
+      },
+      {
+        "tecla": "9",
+        "espera": 0.3
+      }
+    ],
+    "emergencia_revive": {
+      "tecla": "2",
+      "espera": 0.3,
+      "ligado": false
+    },
+    "finish_emergencial": true,
+    "ia_trava": false,
+    "point_click_ativo": true,
+    "smart_walking_ativo": false,
+    "start": null,
+    "zonas": [],
+    "linhas_perigo": [],
+    "alarme": null,
+    "andar_ia": false,
+    "performance": {
+      "ataque": false,
+      "min": 8,
+      "min_bat": 7,
+      "extra_s": 3.0,
+      "raio": 3,
+      "cor": true,
+      "cor_hsv": [
+        60,
+        140,
+        90,
+        82,
+        255,
+        255
+      ],
+      "caveira": "",
+      "jogador": null,
+      "aprender": true,
+      "agrupar": false,
+      "tecla_mover": "q",
+      "tecla_parar": "p",
+      "alvo": 10,
+      "base_ok": 0,
+      "nome_quadrado": 0,
+      "caveira_quadrado": 0,
+      "marca_lure_min": 3,
+      "nome_img": "",
+      "contador": null,
+      "b_antes": true,
+      "continua": true
+    },
+    "patrulha": null,
+    "mapa_instancia": null,
+    "livres": {},
+    "order": {
+      "imagens": [],
+      "confianca": "0.85",
+      "tecla": "enter"
+    }
+  }
+}

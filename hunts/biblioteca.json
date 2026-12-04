@@ -6,7 +6,7 @@
     "150-250",
     "250+"
   ],
-  "atualizado": "2026-12-03T11:57:47",
+  "atualizado": "2026-12-04T11:24:28",
   "hunts": [
     {
       "id": "i_pikachu",
@@ -26,6 +26,16 @@
       "texto": "",
       "arquivo": "hunts/raichu.json",
       "imagem": "hunts/raichu.png",
+      "video": ""
+    },
+    {
+      "id": "golem",
+      "nome": "Golem",
+      "detalhes": "5 lures",
+      "area": "100-150",
+      "texto": "",
+      "arquivo": "hunts/golem.json",
+      "imagem": "hunts/golem.png",
       "video": ""
     },
     {
