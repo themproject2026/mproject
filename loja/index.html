@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loja · MProject</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700&family=Saira+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noite:#0a1222; --painel:#111c33; --painel2:#0d1729; --linha:#22314f; --linha2:#2e4268;
+    --texto:#e6edf7; --suave:#93a3bb; --apagado:#5d6b82;
+    --azul:#3b82f6; --azul2:#2563eb; --ambar:#fbbf24; --ok:#34d399; --erro:#f87171;
+    --raio-g:18px; --raio-m:12px; --raio-p:8px;
+    --titulo:"Chakra Petch", "Segoe UI", system-ui, sans-serif;
+    --corpo:"Figtree", "Segoe UI", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{min-height:100%;}
+  html{background:var(--noite);}
+  body{margin:0; font-family:var(--corpo); font-size:15px; line-height:1.5; color:var(--texto);
+    background:radial-gradient(1100px 600px at 15% -10%, #15274b 0%, #0e1830 45%, var(--noite) 100%) fixed;
+    -webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  button{font-family:inherit;}
+  svg{flex:none;}
+  :focus-visible{outline:2px solid var(--ambar); outline-offset:2px;}
+  .pagina{max-width:1120px; margin:0 auto; padding:26px 24px 56px;}
+
+  /* barra de cima (igual à da Biblioteca) */
+  .barra{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+  .marca{display:flex; align-items:center; gap:10px; text-decoration:none;}
+  .marca-logo{width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(145deg, #60a5fa 0%, var(--azul) 45%, var(--azul2) 100%);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.35), 0 6px 16px rgba(37,99,235,.35);}
+  .marca-logo span{font-family:var(--titulo); font-weight:700; font-size:20px; color:#fff; line-height:1;}
+  .marca-nome{font-family:var(--titulo); font-weight:600; font-size:16px; letter-spacing:.3px;}
+  .voltar{display:inline-flex; align-items:center; gap:6px; padding:8px 13px 8px 10px; border-radius:var(--raio-p);
+    border:1px solid var(--linha); background:rgba(17,28,51,.6); color:var(--suave); font-size:14px; font-weight:500;
+    text-decoration:none; transition:color .15s, border-color .15s;}
+  .voltar:hover{color:var(--texto); border-color:var(--linha2);}
+  .voltar svg{width:16px; height:16px;}
+
+  /* carteira: a peça forte da página */
+  .topo{display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:stretch; margin:40px 0 44px;}
+  .topo h1{margin:0; line-height:1;}
+  /* título em arte, da mesma família da Biblioteca: emblema + "MPROJECT / LOJA" */
+  .titulo-arte{display:block; width:min(400px, 100%); height:auto; margin-left:-6px;}
+  .topo .lead{margin:12px 0 0; max-width:46ch; color:var(--suave); font-size:16.5px;}
+  .carteira{position:relative; overflow:hidden; padding:24px 26px; border-radius:22px;
+    background:linear-gradient(160deg, #1b2c50 0%, #111c33 55%, #0d1729 100%); border:1px solid var(--linha2);
+    box-shadow:0 24px 60px rgba(0,0,0,.35);}
+  .carteira::after{content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%;
+    background:radial-gradient(circle, rgba(251,191,36,.18), rgba(251,191,36,0) 70%);}
+  .carteira .rot{display:flex; align-items:center; gap:12px;}
+  .carteira .rot svg{width:58px; height:46px; filter:drop-shadow(0 5px 10px rgba(0,0,0,.45));}
+  .carteira .rot span{font:600 21px/1 "Saira Condensed", var(--titulo); letter-spacing:2.5px; color:#c7d3e6;}
+  .saldo{display:flex; align-items:baseline; gap:10px; margin:6px 0 2px;}
+  .saldo b{font:700 84px/0.95 var(--titulo); color:var(--ambar); font-variant-numeric:tabular-nums;}
+  .saldo span{font-size:18px; font-weight:600;}
+  .conversao{font-size:13.5px; color:var(--apagado);}
+  .meu-vip{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:18px; padding-top:16px;
+    border-top:1px solid var(--linha);}
+  .meu-vip .q{display:flex; align-items:center; gap:10px;}
+  .meu-vip .q svg{width:30px; height:30px; filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));}
+  .meu-vip b{font:600 17px var(--titulo); display:block; line-height:1.1;}
+  .meu-vip small{color:var(--suave); font-size:13px;}
+  .meu-vip small.venc{color:var(--erro); font-weight:600;}
+
+  h2{margin:0 0 6px; font:600 24px var(--titulo);}
+  .sub2{margin:0 0 20px; color:var(--suave); font-size:15px;}
+  section{margin-bottom:40px;}
+
+  /* abas da Loja */
+  .abas{display:flex; flex-wrap:wrap; gap:4px; padding:4px; margin:0 0 30px; border-radius:var(--raio-m); background:var(--painel2);
+    border:1px solid var(--linha); width:max-content; max-width:100%;}
+  .aba{display:flex; align-items:center; gap:8px; padding:10px 18px; border:none; border-radius:var(--raio-p); background:transparent;
+    color:var(--suave); font:600 16px var(--titulo); cursor:pointer; transition:background .15s, color .15s;}
+  .aba svg{width:18px; height:18px;}
+  .aba:hover{color:var(--texto);}
+  .aba[aria-selected="true"]{background:var(--azul2); color:#fff; box-shadow:0 4px 14px rgba(37,99,235,.35);}
+  [data-painel][hidden]{display:none !important;}
+
+  /* Biblioteca de Hunts (dentro da Loja) */
+  .faixas-linha{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:20px;}
+  .faixas{display:inline-flex; padding:4px; gap:4px; border-radius:var(--raio-m); background:var(--painel2); border:1px solid var(--linha);}
+  .faixa{display:flex; align-items:baseline; gap:8px; padding:8px 16px; border:none; border-radius:var(--raio-p);
+    background:transparent; color:var(--suave); font:600 15px var(--titulo); cursor:pointer; transition:background .15s, color .15s;}
+  .faixa:hover{color:var(--texto);}
+  .faixa .qtd{font-family:var(--corpo); font-size:12.5px; font-weight:600; color:var(--apagado);}
+  .faixa[aria-selected="true"]{background:#1d3a72; color:#fff;}
+  .faixa[aria-selected="true"] .qtd{color:#cfe0ff;}
+  .faixas-nota{color:var(--apagado); font-size:13.5px;}
+  .grade{display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:18px;}
+  .hunt{display:flex; flex-direction:column; border-radius:var(--raio-g); background:var(--painel); border:1px solid var(--linha);
+    overflow:hidden; transition:border-color .15s;}
+  .hunt:hover{border-color:var(--linha2);}
+  .hunt-mapa{position:relative; aspect-ratio:4/3; background:#000; border-bottom:1px solid var(--linha);}
+  .hunt-mapa img{display:block; width:100%; height:100%; object-fit:cover;}
+  .hunt-mapa .sem{position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:center; color:var(--suave);
+    font-size:13.5px; padding-bottom:5.5%; background:#060b18 url("../biblioteca/sem_mapa.png") center/cover no-repeat;}
+  .hunt-corpo{padding:14px 16px 16px; display:flex; flex-direction:column; gap:14px; flex:1;}
+  .hunt-nome{margin:0; font:600 20px/1.15 var(--titulo);}
+  .hunt-det{margin:4px 0 0; color:var(--suave); font-size:14px;}
+  .hunt-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .tag{display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px; font-size:12.5px; font-weight:700;}
+  .tag svg{width:13px; height:13px;}
+  .tag-preco{background:rgba(245,165,36,.12); color:#fcd34d; border:1px solid rgba(245,165,36,.3);}
+  .tag-ok{background:rgba(52,211,153,.12); color:#6ee7b7; border:1px solid rgba(52,211,153,.3);}
+  .tag-ouro{background:rgba(252,211,77,.12); color:#fde68a; border:1px solid rgba(252,211,77,.35);}
+  .hunt-acoes{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:auto;}
+  .hunt-acoes .bt{height:42px; font-size:14px;}
+  .bib-vazio{padding:56px 20px; text-align:center; border:1px dashed var(--linha2); border-radius:var(--raio-g); color:var(--suave);}
+  .bib-vazio strong{display:block; font:600 18px var(--titulo); color:var(--texto); margin-bottom:4px;}
+  .como{display:flex; gap:14px; align-items:flex-start; margin-top:26px; padding:16px 18px; border-radius:var(--raio-m);
+    background:rgba(17,28,51,.55); border:1px solid var(--linha); color:var(--suave); font-size:14px; max-width:720px;}
+  .como svg{width:20px; height:20px; flex:none; color:var(--ambar); margin-top:1px;}
+  .como b{color:var(--texto); font-weight:600;}
+  /* informações da Hunt */
+  .info{position:fixed; inset:0; background:rgba(4,8,18,.75); display:none; align-items:center; justify-content:center;
+    padding:20px; z-index:50;}
+  .info.show{display:flex;}
+  .info-caixa{width:100%; max-width:760px; max-height:92vh; overflow:auto; border-radius:var(--raio-g); background:var(--painel);
+    border:1px solid var(--linha2); box-shadow:0 30px 80px rgba(0,0,0,.55);}
+  .info-midia{background:#000; border-bottom:1px solid var(--linha);}
+  .info-midia video, .info-midia img{display:block; width:100%; max-height:58vh; object-fit:contain; background:#000;}
+  .info-corpo{padding:18px 22px 22px;}
+  .info-topo{display:flex; align-items:flex-start; justify-content:space-between; gap:12px;}
+  .info-topo h2{margin:0; font-size:24px; line-height:1.15;}
+  .info-sub{display:flex; align-items:center; gap:10px; margin-top:6px; color:var(--suave); font-size:14px;}
+  .faixa-chip{padding:2px 8px; border-radius:6px; background:#1a2a4a; color:var(--texto); font:600 12.5px var(--titulo);}
+  .fechar{flex:none; width:36px; height:36px; border-radius:var(--raio-p); border:1px solid var(--linha2); background:transparent;
+    color:var(--suave); cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .fechar:hover{color:var(--texto); background:#162540;}
+  .fechar svg{width:18px; height:18px;}
+  .info-texto{margin-top:16px; white-space:pre-wrap; line-height:1.65; font-size:15px; max-width:68ch;}
+  .info-texto.vazio-t{color:var(--apagado);}
+  .info-acoes{display:flex; justify-content:flex-end; margin-top:20px;}
+  .info-acoes .bt{width:auto; min-width:190px;}
+
+  .upgrade-info{display:flex; gap:14px; align-items:flex-start; margin:0 0 20px; padding:14px 18px; border-radius:var(--raio-m);
+    background:linear-gradient(90deg, rgba(52,211,153,.12), rgba(52,211,153,.03)); border:1px solid rgba(52,211,153,.35);}
+  .upgrade-info svg{width:22px; height:22px; flex:none; margin-top:1px; padding:5px; box-sizing:content-box; border-radius:50%;
+    background:rgba(52,211,153,.18); color:var(--ok);}
+  .upgrade-info b{display:block; font:600 17px var(--titulo); color:#d1fae5;}
+  .upgrade-info span{display:block; margin-top:3px; color:var(--suave); font-size:14px; line-height:1.5; max-width:86ch;}
+
+  /* planos */
+  .planos{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px;}
+  .plano{display:flex; flex-direction:column; padding:22px; border-radius:var(--raio-g); background:var(--painel);
+    border:1px solid var(--linha); transition:border-color .15s;}
+  .plano:hover{border-color:var(--linha2);}
+  .plano.atual{border-color:var(--cor); box-shadow:0 0 0 1px var(--cor) inset;}
+  .plano-topo{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  .plano-nome{display:flex; align-items:center; gap:10px; font:600 21px var(--titulo); color:var(--cor);}
+  .plano-nome svg{width:30px; height:30px;}
+  .selo{padding:3px 9px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(255,255,255,.08); color:var(--texto);}
+  .preco{display:flex; align-items:baseline; gap:8px; margin:18px 0 2px;}
+  .preco b{font:700 44px/1 var(--titulo); font-variant-numeric:tabular-nums;}
+  .preco span{color:var(--suave); font-size:14px;}
+  .itens{list-style:none; margin:16px 0 22px; padding:0; display:flex; flex-direction:column; gap:9px; font-size:14.5px;}
+  .itens li{display:flex; gap:9px; align-items:flex-start; color:#cdd7e6;}
+  .itens svg{width:17px; height:17px; margin-top:2px; color:var(--cor);}
+  .itens li.extra{color:var(--texto); font-weight:600;}
+  .itens li.extra svg{color:var(--cor); stroke-width:3;}
+  .itens li.extra:first-of-type, .itens li:not(.extra) + li.extra{margin-top:6px; padding-top:12px; border-top:1px solid var(--linha);}
+  .plano .acao{margin-top:auto;}
+  .plano .obs{margin-top:8px; min-height:18px; font-size:12.5px; color:var(--suave); text-align:center;}
+  .bronze{--cor:#e8b089;} .prata{--cor:#e2e8f0;} .ouro{--cor:#fcd34d;}
+
+  .bt{display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; height:46px; padding:0 16px;
+    border-radius:var(--raio-m); font-size:15px; font-weight:700; border:1px solid transparent; cursor:pointer;
+    transition:background .15s, border-color .15s, filter .15s; text-decoration:none;}
+  .bt svg{width:18px; height:18px;}
+  .bt-pri{background:var(--azul2); color:#fff; box-shadow:0 10px 26px rgba(37,99,235,.32), inset 0 1px 0 rgba(255,255,255,.2);}
+  .bt-pri:hover{background:#2f6ff0;}
+  .bt-sec{background:transparent; border-color:var(--linha2); color:var(--texto);}
+  .bt-sec:hover{background:#162540;}
+  .bt:disabled{cursor:default; filter:none; background:#14213b; color:var(--apagado); border-color:var(--linha); box-shadow:none;}
+
+  /* PIX */
+  .pix{display:grid; grid-template-columns:1fr 300px; gap:26px; padding:24px; border-radius:var(--raio-g);
+    background:var(--painel); border:1px solid var(--linha);}
+  .valores{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 14px;}
+  .valor{min-width:74px; padding:10px 14px; border-radius:var(--raio-p); border:1px solid var(--linha2); background:transparent;
+    color:var(--texto); font:600 16px var(--titulo); cursor:pointer; transition:background .15s, border-color .15s;}
+  .valor:hover{background:#162540;}
+  .valor[aria-pressed="true"]{background:var(--azul2); border-color:var(--azul2); color:#fff;}
+  .campo{display:flex; align-items:center; gap:10px; max-width:320px;}
+  .campo label{font-size:14px; color:var(--suave);}
+  .campo .moeda{display:flex; align-items:center; flex:1; border-radius:11px; background:#0a1428; border:1px solid #243454;
+    padding:0 12px;}
+  .campo .moeda span{color:var(--suave); font-weight:600;}
+  .campo input{width:100%; padding:11px 8px; border:none; background:transparent; color:var(--texto); font:600 17px var(--titulo);
+    outline:none;}
+  .campo .moeda:focus-within{border-color:var(--azul); box-shadow:0 0 0 3px rgba(59,130,246,.18);}
+  .recebe{margin:12px 0 0; font-size:14.5px; color:var(--suave);}
+  .recebe b{color:var(--ambar); font-family:var(--titulo); font-size:17px;}
+  .passos{margin:20px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; font-size:14px;
+    color:var(--suave);}
+  .passos li{display:flex; gap:10px;}
+  .passos i{flex:none; width:22px; height:22px; border-radius:50%; background:#1a2a4a; color:var(--texto); font:700 12px var(--titulo);
+    font-style:normal; display:flex; align-items:center; justify-content:center;}
+  .qr{display:flex; flex-direction:column; align-items:center; gap:12px;}
+  .qr-caixa{width:236px; height:236px; padding:14px; border-radius:16px; background:#fff; display:flex; align-items:center;
+    justify-content:center;}
+  .qr-caixa svg{width:100%; height:100%;}
+  .qr-caixa .sem{color:#475569; font-size:13.5px; text-align:center; line-height:1.4;}
+  .qr .bt{width:236px; height:42px; font-size:14px;}
+  .ok-copiado{font-size:13px; color:var(--ok); min-height:18px;}
+  .qr [hidden]{display:none !important;}
+  .qr-caixa img{width:100%; height:100%; image-rendering:pixelated;}
+  .qr-caixa .gerar{display:flex; flex-direction:column; align-items:center; gap:12px; color:#475569; font-size:13.5px;
+    text-align:center; line-height:1.4;}
+  .qr-caixa .gerar svg{width:54px; height:54px; color:#94a3b8;}
+  .qr-caixa .feito{display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; color:#0f5132;
+    font-size:14px; line-height:1.4;}
+  .qr-caixa .feito svg{width:78px; height:78px; color:#16a34a;}
+  .qr-caixa .feito b{font:700 26px var(--titulo); color:#15803d;}
+  .pix-estado{width:236px; display:flex; align-items:center; justify-content:center; gap:8px; min-height:20px; font-size:13.5px;
+    color:var(--suave); text-align:center;}
+  .pix-estado.ok{color:var(--ok); font-weight:600;}
+  .pix-estado.erro{color:#f87171;}
+  .pix-estado .gira{flex:none; width:14px; height:14px; border-radius:50%; border:2px solid #3b4d6e; border-top-color:var(--azul);
+    animation:gira 0.9s linear infinite;}
+  @keyframes gira{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion:reduce){ .pix-estado .gira{animation:none;} }
+
+  /* extrato */
+  .extrato{border-radius:var(--raio-g); background:var(--painel); border:1px solid var(--linha); overflow:hidden;}
+  .mov{display:grid; grid-template-columns:110px 1fr auto; gap:14px; align-items:center; padding:13px 18px;
+    border-top:1px solid var(--linha); font-size:14.5px;}
+  .mov:first-child{border-top:none;}
+  .mov .data{color:var(--apagado); font-size:13px;}
+  .mov .val{font:700 16px var(--titulo); font-variant-numeric:tabular-nums;}
+  .mov .val.mais{color:var(--ok);} .mov .val.menos{color:#fca5a5;}
+  .vazio{padding:26px 18px; color:var(--suave); text-align:center;}
+
+  /* confirmação */
+  .modal{position:fixed; inset:0; background:rgba(4,8,18,.75); display:none; align-items:center; justify-content:center;
+    padding:20px; z-index:50;}
+  .modal.show{display:flex;}
+  .modal-caixa{width:100%; max-width:420px; padding:24px; border-radius:var(--raio-g); background:var(--painel);
+    border:1px solid var(--linha2); box-shadow:0 30px 80px rgba(0,0,0,.55);}
+  .modal-caixa h3{margin:0 0 4px; font:600 22px var(--titulo);}
+  .modal-caixa .msg{margin:0 0 16px; color:var(--suave); font-size:14.5px;}
+  .resumo{display:flex; flex-direction:column; gap:8px; padding:14px 16px; border-radius:var(--raio-m); background:var(--painel2);
+    border:1px solid var(--linha); font-size:14.5px;}
+  .resumo div{display:flex; justify-content:space-between; gap:10px;}
+  .resumo span{color:var(--suave);}
+  .resumo b{font-family:var(--titulo); font-weight:600;}
+  .resumo .falta{color:var(--erro);}
+  .modal-acoes{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px;}
+  .aviso{margin-top:12px; font-size:13.5px; color:var(--erro); min-height:0;}
+  .toast{position:fixed; left:50%; bottom:28px; transform:translateX(-50%); padding:12px 18px; border-radius:var(--raio-m);
+    background:#0f2a1e; border:1px solid #1f6b48; color:#bbf7d0; font-weight:600; font-size:14.5px; display:none; z-index:60;
+    box-shadow:0 14px 40px rgba(0,0,0,.4);}
+  .toast.show{display:block;}
+  .carregando{padding:80px 20px; text-align:center; color:var(--suave);}
+
+  @media (max-width:900px){
+    .topo{grid-template-columns:1fr;}
+    .planos{grid-template-columns:1fr;}
+    .pix{grid-template-columns:1fr;}
+    .qr{align-items:flex-start;}
+  }
+  @media (max-width:640px){
+    .abas, .faixas{display:flex; width:100%;}
+    .aba, .faixa{flex:1; justify-content:center; padding:10px 6px; font-size:14px;}
+    .aba svg{display:none;}
+    .faixas-nota{display:none;}
+  }
+  @media (max-width:560px){
+    .pagina{padding:20px 16px 40px;}
+    .mov{grid-template-columns:1fr auto;}
+    .mov .data{grid-column:1 / -1;}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important;} }
+</style>
+</head>
+<body>
+  <div class="pagina">
+    <div class="barra">
+      <a class="marca" href="../" aria-label="MProject, voltar ao portal">
+        <span class="marca-logo"><span>M</span></span><span class="marca-nome">MProject</span>
+      </a>
+      <a class="voltar" href="../">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        Voltar ao portal
+      </a>
+    </div>
+
+    <div id="carregando" class="carregando">Carregando a Loja...</div>
+
+    <div id="conteudo" hidden>
+      <div class="topo">
+        <div>
+          <h1 aria-label="Loja">
+            <svg class="titulo-arte" viewBox="0 0 400 160" aria-hidden="true">
+              <defs>
+                <linearGradient id="lBadge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a72"/><stop offset="1" stop-color="#0d1a36"/></linearGradient>
+                <linearGradient id="lOuro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e08a0b"/></linearGradient>
+                <linearGradient id="lSacola" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4c8c"/><stop offset="1" stop-color="#13254a"/></linearGradient>
+                <filter id="lSh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".5"/></filter>
+              </defs>
+              <g transform="translate(78 80)" filter="url(#lSh)">
+                <path d="M0 -70 L61 -35 L61 35 L0 70 L-61 35 L-61 -35 Z" fill="url(#lBadge)" stroke="url(#lOuro)" stroke-width="4"/>
+                <path d="M0 -58 L50 -29 L50 29 L0 58 L-50 29 L-50 -29 Z" fill="none" stroke="#3b5584" stroke-width="1.5"/>
+                <!-- sacola de compras -->
+                <path d="M-14 -12 V-19 a14 14 0 0 1 28 0 V-12" fill="none" stroke="url(#lOuro)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M-27 -12 H27 L23 32 Q22.5 36 18.5 36 H-18.5 Q-22.5 36 -23 32 Z" fill="url(#lSacola)" stroke="#5d7bb0" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="-14" cy="-4" r="2.6" fill="#ffd27a"/><circle cx="14" cy="-4" r="2.6" fill="#ffd27a"/>
+                <!-- moeda com o M -->
+                <circle cx="0" cy="14" r="13" fill="url(#lOuro)" stroke="#fff3cf" stroke-width="1.5"/>
+                <circle cx="0" cy="14" r="9.5" fill="none" stroke="#b86e06" stroke-width="1.2" opacity=".7"/>
+                <path d="M-5.5 19.5 V8.5 L0 14.5 L5.5 8.5 V19.5" fill="none" stroke="#5a3203" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+              </g>
+              <text x="166" y="62" font-family="Saira Condensed" font-weight="600" font-size="30" fill="#93a3bb" letter-spacing="3">MPROJECT</text>
+              <text x="162" y="138" font-family="Saira Condensed" font-weight="800" font-size="92" fill="#f2f6fc" letter-spacing="2">LOJA</text>
+            </svg>
+          </h1>
+          <p class="lead">Apoie o projeto com um PIX e use os créditos para assinar ou mudar de VIP e comprar as Hunts da Biblioteca.</p>
+        </div>
+        <aside class="carteira" aria-label="Seus créditos">
+          <div class="rot">
+            <svg viewBox="0 0 58 46" aria-hidden="true">
+              <defs>
+                <linearGradient id="cMoeda" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#e08a0b"/></linearGradient>
+                <linearGradient id="cBorda" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c77a08"/><stop offset="1" stop-color="#7a4504"/></linearGradient>
+              </defs>
+              <!-- pilha de moedas atrás -->
+              <g transform="translate(16 21)">
+                <rect x="-14" y="4" width="28" height="14" fill="url(#cBorda)"/><ellipse cx="0" cy="18" rx="14" ry="5" fill="url(#cBorda)"/>
+                <ellipse cx="0" cy="11" rx="14" ry="5" fill="none" stroke="#5a3203" stroke-width="1" opacity=".5"/>
+                <ellipse cx="0" cy="4" rx="14" ry="5" fill="url(#cMoeda)" stroke="#fff3cf" stroke-width="1"/>
+              </g>
+              <!-- moeda da frente, com o M -->
+              <g transform="translate(37 23)">
+                <circle r="17" fill="url(#cBorda)"/>
+                <circle cy="-2" r="17" fill="url(#cMoeda)" stroke="#fff3cf" stroke-width="1.2"/>
+                <circle cy="-2" r="12.5" fill="none" stroke="#b86e06" stroke-width="1.2" opacity=".75"/>
+                <path d="M-6.5 4.5 V-8.5 L0 -1.5 L6.5 -8.5 V4.5" fill="none" stroke="#5a3203" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <span>SEUS CRÉDITOS</span>
+          </div>
+          <div class="saldo"><b id="saldo">0</b><span id="saldoUn">créditos</span></div>
+          <div class="conversao">1 crédito = R$ 1,00</div>
+          <div class="meu-vip">
+            <div class="q"><span id="vipTr"></span><div><b id="vipNome">VIP</b><small id="vipVal"></small></div></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="abas" role="tablist" aria-label="Loja">
+        <button class="aba" type="button" role="tab" data-aba="vip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 12v4M8 20h8M9 16h6"/></svg>Planos VIP</button>
+        <button class="aba" type="button" role="tab" data-aba="biblioteca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Biblioteca de Hunts</button>
+        <button class="aba" type="button" role="tab" data-aba="creditos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h3.75a1.75 1.75 0 0 1 0 3.5h-2.5a1.75 1.75 0 0 0 0 3.5H14.5"/></svg>Adicionar créditos</button>
+        <button class="aba" type="button" role="tab" data-aba="extrato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Extrato</button>
+      </div>
+
+      <section data-painel="vip" aria-labelledby="tPlanos">
+        <h2 id="tPlanos">Planos VIP</h2>
+        <p class="sub2">Cada plano vale 30 dias a partir da compra.</p>
+        <div class="upgrade-info">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          <div>
+            <b>Upgrade de VIP: você paga apenas a diferença!</b>
+            <span>Quem já tem um plano ativo e muda para um maior paga só a diferença de preço dos dias que ainda faltam, e a data de vencimento continua a mesma. Exemplo: Bronze com 20 dias que vira Prata paga 10 créditos em vez de 30.</span>
+          </div>
+        </div>
+        <div class="planos" id="planos"></div>
+      </section>
+
+      <section data-painel="biblioteca" aria-labelledby="tBib">
+        <h2 id="tBib">Biblioteca de Hunts</h2>
+        <p class="sub2">Rotas prontas para importar no MProject. VIP Prata compra cada Hunt (fica sua para sempre) e o VIP Ouro tem todas liberadas.</p>
+        <div class="faixas-linha">
+          <div class="faixas" id="faixas" role="tablist" aria-label="Faixas"></div>
+          <div class="faixas-nota" id="nota"></div>
+        </div>
+        <div id="lista"><div class="bib-vazio">Carregando a Biblioteca...</div></div>
+        <div class="como">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <div>No MProject, clique em <b>Importar Hunt</b> e escolha o arquivo baixado. Depois rode as <b>Configurações Iniciais</b> para calibrar no seu PC.</div>
+        </div>
+      </section>
+
+      <section data-painel="creditos" id="apoiar" aria-labelledby="tPix">
+        <h2 id="tPix">Adicionar créditos</h2>
+        <p class="sub2">Cada R$ 1 vira 1 crédito. Escolha o valor e pague pelo Pix: os créditos entram na hora.</p>
+        <div class="pix">
+          <div>
+            <div class="valores" id="valores" role="group" aria-label="Valor do PIX"></div>
+            <div class="campo">
+              <label for="valorLivre">Outro valor</label>
+              <div class="moeda"><span>R$</span><input id="valorLivre" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="recebe"></div>
+            </div>
+            <p class="recebe" id="recebe"></p>
+            <ol class="passos" id="passos">
+              <li><i>1</i><span>Escolha o valor e clique em <b>Gerar Pix</b>.</span></li>
+              <li><i>2</i><span>Pague no app do seu banco pelo QR Code ou pelo código copia e cola.</span></li>
+              <li><i>3</i><span>Pronto: os créditos entram sozinhos em poucos segundos. Não precisa mandar comprovante.</span></li>
+            </ol>
+          </div>
+          <div class="qr">
+            <div class="qr-caixa" id="qr"></div>
+            <button class="bt bt-pri" id="gerar" type="button">Gerar Pix</button>
+            <div class="pix-estado" id="pixEstado" aria-live="polite"></div>
+            <button class="bt bt-sec" id="copiar" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              Copiar código PIX
+            </button>
+            <div class="ok-copiado" id="copiado" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-painel="extrato" aria-labelledby="tExtrato">
+        <h2 id="tExtrato">Extrato</h2>
+        <p class="sub2">As últimas 20 movimentações dos seus créditos.</p>
+        <div class="extrato" id="extrato"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="mTitulo">
+      <h3 id="mTitulo"></h3>
+      <p class="msg" id="mMsg"></p>
+      <div class="resumo" id="mResumo"></div>
+      <div class="aviso" id="mAviso" aria-live="polite"></div>
+      <div class="modal-acoes">
+        <button class="bt bt-sec" id="mCancelar" type="button">Cancelar</button>
+        <button class="bt bt-pri" id="mOk" type="button">Confirmar</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="info" id="info">
+    <div class="info-caixa" role="dialog" aria-modal="true" aria-labelledby="infoNome">
+      <div class="info-midia" id="infoMidia"></div>
+      <div class="info-corpo">
+        <div class="info-topo">
+          <div>
+            <h2 id="infoNome"></h2>
+            <div class="info-sub" id="infoSub"></div>
+          </div>
+          <button class="fechar" id="infoFechar" type="button" aria-label="Fechar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="info-texto" id="infoTexto"></div>
+        <div class="info-acoes" id="infoAcoes"></div>
+      </div>
+    </div>
+  </div>
+
+<script src="qrcode.js"></script>
+<script>
+  const SUPABASE_URL = "https://tmqmjegcqhnpyfbdeydo.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_W8gHxT9mbiniQkoB6hlYuw_2nn8sgn5";
+  const $ = (id) => document.getElementById(id);
+  const VALORES = [15, 30, 50, 100];
+  // itens de cada plano: os do Bronze valem para todos; "extra" = o que o plano acrescenta (fica em destaque)
+  const ITENS_BRONZE = ["MProject completo, com todas as funções", "Crie e use as suas próprias Hunts",
+                        "Suporte IA e acesso ao Fórum"];
+  const PLANOS = [
+    {id:"bronze", nome:"Bronze", itens:ITENS_BRONZE, extras:[]},
+    {id:"prata", nome:"Prata", itens:ITENS_BRONZE, extras:["Use Hunts criadas por outros usuários",
+                                                           "Compre Hunts da Biblioteca (2 a 15 créditos cada, suas para sempre)"]},
+    {id:"ouro", nome:"Ouro", itens:ITENS_BRONZE, extras:["Use Hunts criadas por outros usuários",
+                                                         "Acesso livre a todas as Hunts da Biblioteca"]}
+  ];
+  const VIPS = {bronze:["#e3a06a", "#a8622e", "VIP Bronze", "#e8b089"], prata:["#eef2f7", "#9aa6b6", "VIP Prata", "#e2e8f0"],
+                ouro:["#fde68a", "#e0a106", "VIP Ouro", "#fcd34d"], diamante:["#cffafe", "#22b8cf", "Administrador", "#a5f3fc"]};
+  const ICONE_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  let sessao = null, info = null, valor = 30, pixCodigo = "";
+  const PIX_FN = SUPABASE_URL + "/functions/v1/pix";
+  const VALOR_MAX = 1000;
+  let pedido = null, pixManual = false, pixTimer = null, pixGerando = false;
+  const ABAS = ["vip", "biblioteca", "creditos", "extrato"];
+  const FAIXAS = ["0-100", "100-150", "150-250", "250+"];
+  const ROTULO = {"0-100":"0–100", "100-150":"100–150", "150-250":"150–250", "250+":"250+"};
+  const PRECOS_HUNT = {"0-100":2, "100-150":5, "150-250":10, "250+":15};
+  const MSG_UPGRADE = "Faça um Upgrade para versão prata para ter acesso a Biblioteca de Hunts";
+  const ICONE_BAIXAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+  const ICONE_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>';
+  const ICONE_CARRINHO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
+  let hunts = [], faixa = FAIXAS[0], aba = "vip";
+  const url = (c) => c ? "../" + c : "";   // os caminhos da Biblioteca são a partir da raiz do site
+  function el(tag, cls, txt){
+    const e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(txt !== undefined) e.textContent = txt;
+    return e;
+  }
+
+  function trofeuSvg(vip, id){
+    const v = VIPS[vip] || VIPS.bronze;
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="' + v[0] + '"/><stop offset="1" stop-color="' + v[1] + '"/></linearGradient></defs>' +
+      '<path fill="url(#' + id + ')" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v2H8v-2h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3Zm0 4H6v1a2 2 0 0 0 1 1.7V7Zm10 0v2.7A2 2 0 0 0 18 8V7h-1ZM7 20h10v2H7v-2Z"/></svg>';
+  }
+  const dataBr = (d) => d ? String(d).slice(0, 10).split("-").reverse().join("/") : "";
+  const cred = (n) => n + (Math.abs(n) === 1 ? " crédito" : " créditos");
+
+  async function rpc(fn, corpo){
+    const r = await fetch(SUPABASE_URL + "/rest/v1/rpc/" + fn, {method:"POST",
+      headers:{"apikey":SUPABASE_KEY, "Authorization":"Bearer " + SUPABASE_KEY, "Content-Type":"application/json"},
+      body:JSON.stringify(corpo)});
+    if(!r.ok) throw new Error("http " + r.status);
+    let d = await r.json();
+    if(Array.isArray(d)) d = d[0];
+    return d;
+  }
+
+  function sair(){
+    try{ sessionStorage.removeItem("mp_portal"); }catch(e){}
+    location.href = "../";
+  }
+
+  async function carregar(){
+    try{ sessao = JSON.parse(sessionStorage.getItem("mp_portal") || "null"); }catch(e){ sessao = null; }
+    if(!sessao || !sessao.token || !(sessao.ate > Date.now())){ sair(); return; }
+    try{
+      const [d, man] = await Promise.all([rpc("loja_info", {p_token:sessao.token}),
+        fetch("../hunts/biblioteca.json?t=" + Date.now(), {cache:"no-store"}).then(r => r.ok ? r.json() : {}).catch(() => ({}))]);
+      if(!d || !d.ok){ sair(); return; }
+      info = d;
+      hunts = Array.isArray(man.hunts) ? man.hunts : [];
+    }catch(e){
+      $("carregando").textContent = "Não consegui abrir a Loja. Verifique sua internet e recarregue a página.";
+      return;
+    }
+    const primeira = lerHash();  // antes de desenhar: o link pode trazer a faixa (#biblioteca/100-150)
+    desenhar();
+    abrirAba(primeira);
+    $("carregando").hidden = true;
+    $("conteudo").hidden = false;
+  }
+
+  // ---------- abas (#vip, #biblioteca, #biblioteca/100-150, #creditos, #extrato)
+  function lerHash(){
+    const h = decodeURIComponent(location.hash.slice(1));
+    if(h === "apoiar") return "creditos";
+    const [a, f] = h.split("/");
+    if(FAIXAS.includes(f)) faixa = f;
+    return ABAS.includes(a) ? a : "vip";
+  }
+  function abrirAba(a){
+    aba = a;
+    document.querySelectorAll(".aba").forEach(b => b.setAttribute("aria-selected", b.dataset.aba === a ? "true" : "false"));
+    document.querySelectorAll("[data-painel]").forEach(p => p.hidden = p.dataset.painel !== a);
+    history.replaceState(null, "", "#" + a + (a === "biblioteca" ? "/" + faixa : ""));
+  }
+  document.querySelectorAll(".aba").forEach(b => b.addEventListener("click", () => abrirAba(b.dataset.aba)));
+  window.addEventListener("hashchange", () => { const f0 = faixa, a = lerHash(); if(faixa !== f0) desenharBiblioteca(); abrirAba(a); });
+
+  function desenhar(){
+    const s = info.saldo || 0;
+    $("saldo").textContent = s;
+    $("saldoUn").textContent = s === 1 ? "crédito" : "créditos";
+    const vip = (info.vip || "").toLowerCase();
+    const v = VIPS[vip];
+    $("vipTr").innerHTML = v ? trofeuSvg(vip, "tgTopo") : "";
+    $("vipNome").textContent = v ? v[2] : "Sem VIP";
+    $("vipNome").style.color = v ? v[3] : "";
+    const val = $("vipVal");
+    val.className = info.expirado ? "venc" : "";
+    val.textContent = !info.validade ? "Sem prazo" : (info.expirado ? "Venceu em " : "Vale até ") + dataBr(info.validade);
+    desenharPlanos(vip);
+    desenharValores();
+    desenharExtrato();
+    desenharBiblioteca();
+  }
+
+  // ---------- Biblioteca de Hunts
+  const precoDe = (h) => h.preco || PRECOS_HUNT[h.area] || null;
+  // situação da Hunt para este login: livre | incluida | comprada | comprar | upgrade | embreve (o autor da Hunt
+  // original não é exceção: virou Biblioteca, é Biblioteca)
+  function situacao(h){
+    const vip = String(info.vip || "").toLowerCase(), ativo = !info.expirado;
+    if((sessao && sessao.vip === "diamante") || info.usuario === "mproject") return "livre";
+    if(vip === "ouro" && ativo) return "incluida";
+    if(h.hunt_id && (info.hunts || []).includes(h.hunt_id)) return "comprada";
+    if(!h.hunt_id) return "embreve";
+    if(vip === "prata" && ativo) return "comprar";
+    return "upgrade";
+  }
+  const PODE_BAIXAR = {livre:1, incluida:1, comprada:1};
+  function linkBaixar(a, h){
+    a.href = url(h.arquivo);
+    a.setAttribute("download", (h.nome || "hunt") + ".json");
+  }
+
+  function desenharBiblioteca(){
+    const fx = $("faixas");
+    fx.innerHTML = "";
+    FAIXAS.forEach(f => {
+      const b = el("button", "faixa");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", f === faixa ? "true" : "false");
+      b.appendChild(document.createTextNode(ROTULO[f]));
+      b.appendChild(el("span", "qtd", String(hunts.filter(h => h.area === f).length)));
+      b.addEventListener("click", () => { faixa = f; desenharBiblioteca(); if(aba === "biblioteca") abrirAba("biblioteca"); });
+      fx.appendChild(b);
+    });
+    $("nota").textContent = hunts.length ? hunts.length + (hunts.length === 1 ? " Hunt na Biblioteca" : " Hunts na Biblioteca") : "";
+    const lista = $("lista");
+    lista.innerHTML = "";
+    const daFaixa = hunts.filter(h => h.area === faixa);
+    if(!daFaixa.length){
+      const v = el("div", "bib-vazio");
+      v.appendChild(el("strong", "", "Nenhuma Hunt na faixa " + ROTULO[faixa] + " ainda"));
+      v.appendChild(document.createTextNode("Veja as outras faixas ou volte mais tarde."));
+      lista.appendChild(v);
+      return;
+    }
+    const grade = el("div", "grade");
+    daFaixa.forEach(h => {
+      const c = el("article", "hunt");
+      const mapa = el("div", "hunt-mapa");
+      if(h.imagem){
+        const img = el("img");
+        img.src = url(h.imagem); img.alt = "Mapa da Hunt " + (h.nome || ""); img.loading = "lazy";
+        mapa.appendChild(img);
+      }else{
+        mapa.appendChild(el("div", "sem", "Mapa ainda não disponível"));
+      }
+      c.appendChild(mapa);
+      const corpo = el("div", "hunt-corpo");
+      const t = el("div");
+      t.appendChild(el("h3", "hunt-nome", h.nome || ""));
+      if(h.detalhes) t.appendChild(el("p", "hunt-det", h.detalhes));
+      const sit = situacao(h), preco = precoDe(h);
+      const tags = el("div", "hunt-tags");
+      if(sit === "comprada") tags.insertAdjacentHTML("beforeend", '<span class="tag tag-ok">' + ICONE_OK + "Comprada</span>");
+      else if(sit === "incluida") tags.insertAdjacentHTML("beforeend", '<span class="tag tag-ouro">' + ICONE_OK + "Incluída no VIP Ouro</span>");
+      else if(preco && sit !== "livre") tags.appendChild(el("span", "tag tag-preco", cred(preco)));
+      if(tags.childNodes.length) t.appendChild(tags);
+      corpo.appendChild(t);
+      const acoes = el("div", "hunt-acoes");
+      const bi = el("button", "bt bt-sec");
+      bi.type = "button";
+      bi.innerHTML = ICONE_INFO + "<span>Informações</span>";
+      bi.addEventListener("click", () => abrirInfo(h));
+      acoes.appendChild(bi);
+      acoes.appendChild(botaoHunt(h, sit, preco));
+      corpo.appendChild(acoes);
+      c.appendChild(corpo);
+      grade.appendChild(c);
+    });
+    lista.appendChild(grade);
+  }
+
+  function botaoHunt(h, sit, preco){
+    if(PODE_BAIXAR[sit]){
+      const a = el("a", "bt bt-pri");
+      a.innerHTML = ICONE_BAIXAR + "<span>Baixar</span>";
+      linkBaixar(a, h);
+      return a;
+    }
+    const b = el("button", "bt bt-pri");
+    b.type = "button";
+    if(sit === "embreve"){ b.className = "bt"; b.disabled = true; b.textContent = "Em breve"; return b; }
+    b.innerHTML = ICONE_CARRINHO + "<span>Comprar</span>";
+    b.addEventListener("click", () => { fecharInfo(); sit === "upgrade" ? avisoUpgrade() : confirmarHunt(h, preco); });
+    return b;
+  }
+
+  function avisoUpgrade(){
+    abrirModal("VIP Prata", MSG_UPGRADE, [], "Ver os planos VIP", () => { fecharModal(); abrirAba("vip"); window.scrollTo({top:0, behavior:"smooth"}); });
+  }
+
+  function confirmarHunt(h, preco){
+    const saldo = info.saldo || 0;
+    if(saldo < preco){
+      abrirModal("Comprar " + (h.nome || "Hunt"), "Seu saldo não é suficiente para esta Hunt.",
+        [["Preço", cred(preco)], ["Seu saldo", cred(saldo)], ["Faltam", cred(preco - saldo), "falta"]],
+        "Adicionar créditos", () => irParaPix(preco - saldo));
+      return;
+    }
+    abrirModal("Comprar " + (h.nome || "Hunt"), "A Hunt fica sua para sempre: baixe e abra no MProject quando quiser.",
+      [["Preço", cred(preco)], ["Seu saldo", cred(saldo)], ["Saldo depois", cred(saldo - preco)]], "Confirmar", async () => {
+        $("mOk").disabled = true; $("mOk").textContent = "Comprando...";
+        try{
+          const r = await rpc("loja_comprar_hunt", {p_token:sessao.token, p_hunt_id:h.hunt_id});
+          if(r && r.ok){
+            fecharModal();
+            info = await rpc("loja_info", {p_token:sessao.token});
+            desenhar();
+            toast("Hunt comprada! Já pode baixar e abrir no MProject.");
+          }else{
+            if(r && r.motivo === "upgrade"){ avisoUpgrade(); return; }
+            $("mAviso").textContent = {saldo:"Saldo insuficiente.", incluida:"Esta Hunt já está incluída no seu VIP Ouro.",
+              sessao:"Sua sessão expirou. Entre de novo no portal.", hunt:"Esta Hunt não está disponível para compra.",
+              sem_preco:"Esta Hunt ainda não tem preço."}[r && r.motivo] || "Não foi possível comprar.";
+            $("mOk").disabled = false; $("mOk").textContent = "Confirmar";
+            if(r && r.motivo === "sessao") setTimeout(sair, 1500);
+          }
+        }catch(e){
+          $("mAviso").textContent = "Falha de conexão. Tente de novo.";
+          $("mOk").disabled = false; $("mOk").textContent = "Confirmar";
+        }
+      });
+  }
+
+  let focoInfo = null;
+  function abrirInfo(h){
+    focoInfo = document.activeElement;
+    $("infoNome").textContent = h.nome || "";
+    const sub = $("infoSub");
+    sub.innerHTML = "";
+    sub.appendChild(el("span", "faixa-chip", ROTULO[h.area] || h.area || ""));
+    if(h.detalhes) sub.appendChild(el("span", "", h.detalhes));
+    const midia = $("infoMidia");
+    midia.innerHTML = "";
+    if(h.video){
+      const v = el("video");
+      v.src = url(h.video); v.controls = true; v.preload = "metadata"; v.playsInline = true;
+      if(h.imagem) v.poster = url(h.imagem);
+      midia.appendChild(v);
+    }else if(h.imagem){
+      const img = el("img");
+      img.src = url(h.imagem); img.alt = "Mapa da Hunt " + (h.nome || "");
+      midia.appendChild(img);
+    }
+    midia.style.display = midia.childNodes.length ? "" : "none";
+    const tx = $("infoTexto");
+    tx.textContent = h.texto || "Esta Hunt ainda não tem informações.";
+    tx.className = "info-texto" + (h.texto ? "" : " vazio-t");
+    const acoes = $("infoAcoes");
+    acoes.innerHTML = "";
+    acoes.appendChild(botaoHunt(h, situacao(h), precoDe(h)));
+    $("info").classList.add("show");
+    $("infoFechar").focus();
+  }
+  function fecharInfo(){
+    if(!$("info").classList.contains("show")) return;
+    const v = $("infoMidia").querySelector("video");
+    if(v) v.pause();
+    $("infoMidia").innerHTML = "";
+    $("info").classList.remove("show");
+    if(focoInfo) focoInfo.focus();
+  }
+  $("infoFechar").addEventListener("click", fecharInfo);
+  $("info").addEventListener("click", (ev) => { if(ev.target === $("info")) fecharInfo(); });
+
+  function irParaPix(falta){
+    fecharModal();
+    valor = Math.max(falta, 1);
+    $("valorLivre").value = VALORES.includes(valor) ? "" : String(valor);
+    desenharValores();
+    abrirAba("creditos");
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function desenharPlanos(vip){
+    const box = $("planos");
+    box.innerHTML = "";
+    PLANOS.forEach(p => {
+      const c = (info.cotacoes || {})[p.id] || {};
+      const atual = vip === p.id && !info.expirado;
+      const card = document.createElement("article");
+      card.className = "plano " + p.id + (atual ? " atual" : "");
+      const topo = document.createElement("div");
+      topo.className = "plano-topo";
+      topo.innerHTML = '<div class="plano-nome">' + trofeuSvg(p.id, "tg_" + p.id) + "VIP " + p.nome + "</div>" +
+        (atual ? '<span class="selo">Seu plano</span>' : "");
+      card.appendChild(topo);
+      const preco = document.createElement("div");
+      preco.className = "preco";
+      preco.innerHTML = "<b>" + (info.precos || {})[p.id] + "</b><span>créditos / 30 dias</span>";
+      card.appendChild(preco);
+      const ul = document.createElement("ul");
+      ul.className = "itens";
+      p.itens.concat(p.extras).forEach((t, k) => {
+        const li = document.createElement("li");
+        if(k >= p.itens.length) li.className = "extra";
+        li.innerHTML = ICONE_OK;
+        li.appendChild(document.createTextNode(t));
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+      const acao = document.createElement("div");
+      acao.className = "acao";
+      const b = document.createElement("button");
+      b.type = "button";
+      const obs = document.createElement("div");
+      obs.className = "obs";
+      if(c.ok){
+        if(c.tipo === "upgrade"){
+          b.className = "bt bt-pri"; b.textContent = "Mudar para " + p.nome + " · " + cred(c.custo);
+          obs.textContent = "Paga só os " + c.dias + (c.dias === 1 ? " dia" : " dias") + " que faltam do seu plano";
+        }else if(c.tipo === "renovar"){
+          b.className = "bt bt-pri"; b.textContent = "Renovar +30 dias · " + cred(c.custo);
+          obs.textContent = "Passa a valer até " + dataBr(c.validade);
+        }else{
+          b.className = "bt bt-pri"; b.textContent = "Assinar · " + cred(c.custo);
+          obs.textContent = "Vale até " + dataBr(c.validade);
+        }
+        b.addEventListener("click", () => confirmarVip(p, c));
+      }else{
+        b.className = "bt"; b.disabled = true;
+        if(c.motivo === "rebaixar"){ b.textContent = "Indisponível agora"; obs.textContent = "Seu plano atual vale até " + dataBr(c.validade); }
+        else if(c.motivo === "sem_prazo"){ b.textContent = "Conta sem prazo"; obs.textContent = "Fale com o suporte para mudar o plano"; }
+        else { b.textContent = "Indisponível"; }
+      }
+      acao.appendChild(b); acao.appendChild(obs);
+      card.appendChild(acao);
+      box.appendChild(card);
+    });
+  }
+
+  // ---------- PIX (BR Code estático: chave, valor, nome, cidade e o login como identificador)
+  function campo(id, v){ v = String(v); return id + String(v.length).padStart(2, "0") + v; }
+  function semAcento(t, max){
+    return String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9 .\-]/g, "").trim().slice(0, max);
+  }
+  function crc16(t){
+    let c = 0xFFFF;
+    for(let i = 0; i < t.length; i++){
+      c ^= t.charCodeAt(i) << 8;
+      for(let k = 0; k < 8; k++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF;
+    }
+    return c.toString(16).toUpperCase().padStart(4, "0");
+  }
+  function brCode(chave, nome, cidade, valorR, usuario){
+    const txid = (String(usuario || "").replace(/[^A-Za-z0-9]/g, "") || "MPROJECT").slice(0, 25);
+    const conta = campo("00", "br.gov.bcb.pix") + campo("01", chave) + campo("02", semAcento("MProject " + usuario, 40));
+    let p = campo("00", "01") + campo("26", conta) + campo("52", "0000") + campo("53", "986");
+    if(valorR > 0) p += campo("54", valorR.toFixed(2));
+    p += campo("58", "BR") + campo("59", semAcento(nome, 25) || "MPROJECT") + campo("60", semAcento(cidade, 15) || "BRASIL") +
+         campo("62", campo("05", txid)) + "6304";
+    return p + crc16(p);
+  }
+
+  function desenharValores(){
+    const box = $("valores");
+    box.innerHTML = "";
+    VALORES.forEach(n => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "valor"; b.textContent = "R$ " + n;
+      b.setAttribute("aria-pressed", n === valor && !$("valorLivre").value ? "true" : "false");
+      b.addEventListener("click", () => { valor = n; $("valorLivre").value = ""; desenharValores(); });
+      box.appendChild(b);
+    });
+    desenharPix();
+  }
+
+  // ---------- Pix automático (Mercado Pago, pela Edge Function "pix"). Sem ela configurada, volta ao Pix manual.
+  async function pixFn(corpo){
+    const r = await fetch(PIX_FN, {method:"POST", headers:{"apikey":SUPABASE_KEY, "Content-Type":"application/json"},
+      body:JSON.stringify(Object.assign({token:sessao.token}, corpo))});
+    if(r.status === 404) return {ok:false, motivo:"nao_configurado"};
+    let d = null;
+    try{ d = await r.json(); }catch(e){}
+    if(!d) throw new Error("http " + r.status);
+    return d;
+  }
+  const ICONE_PIX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h3v-3"/></svg>';
+  const ICONE_FEITO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
+
+  function estadoPix(txt, tipo, girando){
+    const e = $("pixEstado");
+    e.className = "pix-estado" + (tipo ? " " + tipo : "");
+    e.innerHTML = (girando ? '<span class="gira" aria-hidden="true"></span>' : "");
+    e.appendChild(document.createTextNode(txt || ""));
+  }
+  function desenharQr(codigo){
+    try{
+      const q = qrcode(0, "M");
+      q.addData(codigo);
+      q.make();
+      $("qr").innerHTML = q.createSvgTag({cellSize:4, margin:0, scalable:true});
+    }catch(e){
+      $("qr").innerHTML = '<div class="sem">Não consegui desenhar o QR Code. Use o código copia e cola.</div>';
+    }
+  }
+  function falta(expira){
+    const s = Math.max(0, Math.round((new Date(expira).getTime() - Date.now()) / 1000));
+    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  }
+
+  function desenharPix(){
+    $("recebe").innerHTML = valor > VALOR_MAX ? "O valor máximo por Pix é R$ " + VALOR_MAX + "."
+      : (valor > 0 ? "Você recebe <b>" + cred(valor) + "</b>" : "Digite um valor de pelo menos R$ 1.");
+    $("copiado").textContent = "";
+    const valido = valor > 0 && valor <= VALOR_MAX;
+    if(pixManual){ desenharPixManual(valido); return; }
+    const g = $("gerar"), c = $("copiar");
+    if(pedido && pedido.valor === valor && pedido.status === "aprovado"){
+      $("qr").innerHTML = '<div class="feito">' + ICONE_FEITO + "<b>+" + cred(pedido.valor) + "</b><span>Pagamento confirmado</span></div>";
+      estadoPix("Créditos adicionados ao seu saldo.", "ok");
+      g.hidden = false; g.disabled = false; g.textContent = "Gerar outro Pix";
+      c.hidden = true; pixCodigo = "";
+      return;
+    }
+    if(pedido && pedido.valor === valor && pedido.status === "pendente" && new Date(pedido.expira) > new Date()){
+      pixCodigo = pedido.qr_code;
+      desenharQr(pixCodigo);
+      estadoPix("Aguardando o pagamento · expira em " + falta(pedido.expira), "", true);
+      g.hidden = true; c.hidden = false; c.disabled = false;
+      return;
+    }
+    pixCodigo = "";
+    $("qr").innerHTML = '<div class="gerar">' + ICONE_PIX + "<span>" + (valido ? "Clique em <b>Gerar Pix</b> para criar o QR Code de R$ " + valor + "." : "Escolha um valor") + "</span></div>";
+    estadoPix(pedido && pedido.valor === valor && pedido.status === "expirado" ? "Este Pix expirou. Gere outro." : "");
+    g.hidden = false; g.disabled = !valido || pixGerando; g.textContent = pixGerando ? "Gerando..." : "Gerar Pix de R$ " + (valido ? valor : "");
+    c.hidden = true;
+  }
+
+  async function gerarPix(){
+    if(pixGerando || !(valor > 0 && valor <= VALOR_MAX)) return;
+    if(pedido && pedido.status === "aprovado" && pedido.valor === valor) pedido = null;
+    pixGerando = true; desenharPix();
+    estadoPix("Criando o Pix...", "", true);
+    let d = null;
+    try{ d = await pixFn({acao:"criar", valor:valor}); }catch(e){ d = {ok:false, motivo:"rede"}; }
+    pixGerando = false;
+    if(d.ok){
+      pedido = {id:d.id, valor:d.valor, qr_code:d.qr_code, expira:d.expira, status:"pendente"};
+      desenharPix();
+      acompanharPix();
+      return;
+    }
+    if(d.motivo === "sessao"){ sair(); return; }
+    if(d.motivo === "nao_configurado" && info.pix && info.pix.chave){ pixManual = true; desenharPix(); return; }
+    desenharPix();
+    estadoPix({limite:"Muitos Pix gerados na última hora. Tente mais tarde.", valor:"Valor inválido.",
+               rede:"Sem conexão. Verifique sua internet e tente de novo.",
+               nao_configurado:"O Pix ainda não foi configurado. Volte mais tarde."}[d.motivo] ||
+             "Não consegui criar o Pix agora. Tente de novo em instantes.", "erro");
+  }
+
+  function acompanharPix(){
+    clearTimeout(pixTimer);
+    if(!pedido || pedido.status !== "pendente") return;
+    const limite = new Date(pedido.expira).getTime() + 10 * 60e3;
+    const passo = async () => {
+      if(!pedido || pedido.status !== "pendente") return;
+      if(Date.now() > limite){ pedido.status = "expirado"; if(pedido.valor === valor) desenharPix(); return; }
+      if(!document.hidden){
+        try{
+          const d = await pixFn({acao:"status", id:pedido.id});
+          if(d.ok && pedido && d.id === pedido.id){
+            pedido.status = d.status;
+            if(d.status === "aprovado"){
+              try{ info = await rpc("loja_info", {p_token:sessao.token}); }catch(e){ info.saldo = d.saldo; }
+              valor = pedido.valor;
+              desenhar();
+              return;
+            }
+          }
+        }catch(e){}
+        if(pedido && pedido.valor === valor && pedido.status === "pendente"){
+          if(new Date(pedido.expira) > new Date()) estadoPix("Aguardando o pagamento · expira em " + falta(pedido.expira), "", true);
+          else { pedido.status = "expirado"; desenharPix(); }
+        }
+      }
+      pixTimer = setTimeout(passo, 4000);
+    };
+    pixTimer = setTimeout(passo, 4000);
+  }
+  $("gerar").addEventListener("click", gerarPix);
+  document.addEventListener("visibilitychange", () => { if(!document.hidden && pedido && pedido.status === "pendente") acompanharPix(); });
+
+  // Pix manual (chave do Painel): só quando o automático ainda não foi configurado.
+  function desenharPixManual(valido){
+    const pix = info.pix || {};
+    $("gerar").hidden = true;
+    $("copiar").hidden = false;
+    estadoPix("Os créditos entram depois que o pagamento for conferido.");
+    $("passos").innerHTML = "<li><i>1</i><span>Abra o app do seu banco e pague pelo QR Code ou pelo código copia e cola.</span></li>" +
+      "<li><i>2</i><span>Seu login já vai junto no PIX: não precisa mandar comprovante.</span></li>" +
+      "<li><i>3</i><span>Os créditos entram aqui assim que o pagamento for conferido.</span></li>";
+    if(!pix.chave){
+      pixCodigo = "";
+      $("qr").innerHTML = '<div class="sem">O PIX ainda não foi configurado.<br>Volte mais tarde.</div>';
+      $("copiar").disabled = true;
+      return;
+    }
+    $("copiar").disabled = !valido;
+    if(!valido){ $("qr").innerHTML = '<div class="sem">Escolha um valor</div>'; pixCodigo = ""; return; }
+    pixCodigo = brCode(pix.chave, pix.nome, pix.cidade, valor, info.usuario);
+    desenharQr(pixCodigo);
+  }
+
+  $("valorLivre").addEventListener("input", (ev) => {
+    const t = ev.target.value.replace(/\D/g, "").slice(0, 4);
+    ev.target.value = t;
+    valor = t ? parseInt(t, 10) : 0;
+    desenharValores();
+  });
+  $("copiar").addEventListener("click", async () => {
+    if(!pixCodigo) return;
+    try{ await navigator.clipboard.writeText(pixCodigo); $("copiado").textContent = "Código copiado. Cole no app do seu banco."; }
+    catch(e){ window.prompt("Copie o código PIX:", pixCodigo); }
+  });
+
+  function desenharExtrato(){
+    const box = $("extrato");
+    box.innerHTML = "";
+    const lista = info.extrato || [];
+    if(!lista.length){
+      box.innerHTML = '<div class="vazio">Nenhuma movimentação ainda. Os créditos do seu Pix aparecem aqui.</div>';
+      return;
+    }
+    lista.forEach(m => {
+      const l = document.createElement("div");
+      l.className = "mov";
+      const dt = new Date(m.criado);
+      const d = document.createElement("span"); d.className = "data";
+      d.textContent = dt.toLocaleDateString("pt-BR") + " " + dt.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+      const t = document.createElement("span");
+      t.textContent = m.descricao || ({doacao:"Apoio por PIX", ajuste:"Ajuste", vip:"VIP", hunt:"Hunt"}[m.tipo] || m.tipo);
+      const v = document.createElement("span"); v.className = "val " + (m.valor >= 0 ? "mais" : "menos");
+      v.textContent = (m.valor > 0 ? "+" : "") + m.valor;
+      l.appendChild(d); l.appendChild(t); l.appendChild(v);
+      box.appendChild(l);
+    });
+  }
+
+  // ---------- compra de VIP
+  let acaoModal = null;
+  function abrirModal(titulo, msg, linhas, okTxt, ok){
+    $("mTitulo").textContent = titulo;
+    $("mMsg").textContent = msg;
+    $("mResumo").innerHTML = linhas.map(l => '<div><span>' + l[0] + '</span><b class="' + (l[2] || "") + '">' + l[1] + "</b></div>").join("");
+    $("mResumo").style.display = linhas.length ? "" : "none";
+    $("mAviso").textContent = "";
+    $("mOk").textContent = okTxt;
+    $("mOk").disabled = false;
+    acaoModal = ok;
+    $("modal").classList.add("show");
+    $("mOk").focus();
+  }
+  function fecharModal(){ $("modal").classList.remove("show"); acaoModal = null; }
+  $("mCancelar").addEventListener("click", fecharModal);
+  $("modal").addEventListener("click", (ev) => { if(ev.target === $("modal")) fecharModal(); });
+  document.addEventListener("keydown", (ev) => {
+    if(ev.key !== "Escape") return;
+    if($("modal").classList.contains("show")) fecharModal();
+    else fecharInfo();
+  });
+  $("mOk").addEventListener("click", () => { if(acaoModal) acaoModal(); });
+
+  function toast(t){
+    const e = $("toast");
+    e.textContent = t; e.classList.add("show");
+    setTimeout(() => e.classList.remove("show"), 4200);
+  }
+
+  function confirmarVip(p, c){
+    const saldo = info.saldo || 0, falta = c.custo - saldo;
+    const tipoTxt = {novo:"Assinar o VIP " + p.nome, renovar:"Renovar o VIP " + p.nome, upgrade:"Mudar para o VIP " + p.nome}[c.tipo];
+    const msg = c.tipo === "upgrade" ? "Você paga só a diferença dos " + c.dias + " dias que faltam. A data de vencimento continua a mesma."
+              : "São mais 30 dias de VIP " + p.nome + ".";
+    const linhas = [["Custo", cred(c.custo)], ["Seu saldo", cred(saldo)]];
+    if(falta > 0){
+      linhas.push(["Faltam", cred(falta), "falta"]);
+      abrirModal(tipoTxt, "Seu saldo não é suficiente para esta compra.", linhas, "Adicionar créditos", () => irParaPix(falta));
+      return;
+    }
+    linhas.push(["Saldo depois", cred(saldo - c.custo)], ["VIP " + p.nome + " até", dataBr(c.validade)]);
+    abrirModal(tipoTxt, msg, linhas, "Confirmar", async () => {
+      $("mOk").disabled = true; $("mOk").textContent = "Comprando...";
+      try{
+        const r = await rpc("loja_comprar_vip", {p_token:sessao.token, p_plano:p.id, p_custo:c.custo});
+        if(r && r.ok){
+          fecharModal();
+          try{ sessao.vip = p.id; sessao.validade = r.validade; sessionStorage.setItem("mp_portal", JSON.stringify(sessao)); }catch(e){}
+          info = await rpc("loja_info", {p_token:sessao.token});
+          desenhar();
+          toast("Pronto! VIP " + p.nome + " até " + dataBr(r.validade) + ". Entre de novo no MProject para valer.");
+        }else{
+          const m = {saldo:"Saldo insuficiente.", preco_mudou:"O valor mudou. Confira de novo.", sessao:"Sua sessão expirou. Entre de novo.",
+                     rebaixar:"Seu plano atual é maior.", sem_prazo:"Conta sem prazo: fale com o suporte."}[r && r.motivo] || "Não foi possível comprar.";
+          $("mAviso").textContent = m;
+          $("mOk").disabled = false; $("mOk").textContent = "Confirmar";
+          if(r && (r.motivo === "preco_mudou" || r.motivo === "saldo")){ info = await rpc("loja_info", {p_token:sessao.token}); desenhar(); }
+          if(r && r.motivo === "sessao") setTimeout(sair, 1500);
+        }
+      }catch(e){
+        $("mAviso").textContent = "Falha de conexão. Tente de novo.";
+        $("mOk").disabled = false; $("mOk").textContent = "Confirmar";
+      }
+    });
+  }
+
+  carregar();
+</script>
+</body>
+</html>
