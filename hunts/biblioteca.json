@@ -6,7 +6,13 @@
     "150-250",
     "250+"
   ],
-  "atualizado": "2026-12-04T11:24:28",
+  "precos": {
+    "0-100": 2,
+    "100-150": 5,
+    "150-250": 10,
+    "250+": 15
+  },
+  "atualizado": "2026-12-08T18:37:43",
   "hunts": [
     {
       "id": "i_pikachu",
@@ -16,7 +22,11 @@
       "texto": "",
       "arquivo": "hunts/i_pikachu.json",
       "imagem": "hunts/i_pikachu.png",
-      "video": ""
+      "video": "",
+      "hunt_id": "52c6dad0-bc63-440a-b4da-6f0e41f17dcf",
+      "autor": "",
+      "img_na_hunt": true,
+      "preco": 2
     },
     {
       "id": "raichu",
@@ -26,7 +36,11 @@
       "texto": "",
       "arquivo": "hunts/raichu.json",
       "imagem": "hunts/raichu.png",
-      "video": ""
+      "video": "",
+      "hunt_id": "75ab73aa-01f2-433c-99df-26dc5782cc60",
+      "autor": "",
+      "img_na_hunt": true,
+      "preco": 5
     },
     {
       "id": "golem",
@@ -36,7 +50,11 @@
       "texto": "",
       "arquivo": "hunts/golem.json",
       "imagem": "hunts/golem.png",
-      "video": ""
+      "video": "",
+      "hunt_id": "a54e2683-065b-4f8c-807e-0810d8fd48d7",
+      "autor": "",
+      "img_na_hunt": true,
+      "preco": 5
     },
     {
       "id": "i_grass",
@@ -46,7 +64,11 @@
       "texto": "",
       "arquivo": "hunts/i_grass.json",
       "imagem": "hunts/i_grass.png",
-      "video": ""
+      "video": "",
+      "hunt_id": "01154c4f-9603-4bbc-8e34-95f0431e3c94",
+      "autor": "",
+      "img_na_hunt": true,
+      "preco": 10
     },
     {
       "id": "i_eletrica",
@@ -56,7 +78,11 @@
       "texto": "",
       "arquivo": "hunts/i_eletrica.json",
       "imagem": "hunts/i_eletrica.png",
-      "video": ""
+      "video": "",
+      "hunt_id": "dc55b772-2708-4b32-bda4-f52e20304576",
+      "autor": "",
+      "img_na_hunt": true,
+      "preco": 15
     }
   ]
 }
