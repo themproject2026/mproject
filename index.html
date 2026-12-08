@@ -60,10 +60,18 @@
   .entrar h1{margin:0; font:700 28px var(--titulo);}
   .entrar .sub{margin:6px 0 18px; color:var(--suave); font-size:14.5px;}
   label{display:block; font-size:13.5px; color:var(--suave); margin:14px 0 6px;}
-  input[type=text], input[type=password]{width:100%; padding:12px 14px; border-radius:11px; background:#0a1428;
+  input[type=text], input[type=password], input[type=email]{width:100%; padding:12px 14px; border-radius:11px; background:#0a1428;
     border:1px solid #243454; color:var(--texto); font-size:15px; outline:none; font-family:inherit;
     transition:border-color .15s, box-shadow .15s;}
-  input[type=text]:focus, input[type=password]:focus{border-color:var(--azul); box-shadow:0 0 0 3px rgba(59,130,246,.18);}
+  input[type=text]:focus, input[type=password]:focus, input[type=email]:focus{border-color:var(--azul); box-shadow:0 0 0 3px rgba(59,130,246,.18);}
+  /* (08/12) cadastro: troca entre Entrar e Criar conta */
+  .troca{margin-top:18px; text-align:center; font-size:14px; color:var(--suave);}
+  .troca a{color:#fff; font-weight:700; cursor:pointer; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.35);}
+  .troca a:hover{border-color:#fff;}
+  .dica-campo{margin-top:5px; font-size:12px; color:var(--suave);}
+  #cadastro{display:none;}
+  body.cadastrando #cadastro{display:block;}
+  body.cadastrando #entrarBox{display:none;}
   .remember{display:flex; align-items:center; gap:8px; margin-top:14px; font-size:13.5px; color:var(--suave); cursor:pointer;
     user-select:none;}
   .remember input{width:16px; height:16px; accent-color:var(--azul);}
@@ -179,7 +187,7 @@
   <main class="hero">
     <!-- TELA DE LOGIN -->
     <section id="login">
-      <div class="entrar">
+      <div class="entrar" id="entrarBox">
         <h1>Entrar</h1>
         <div class="sub">Use o mesmo usuário e senha do MProject.</div>
         <form id="form" autocomplete="on">
@@ -191,6 +199,29 @@
           <button class="bt bt-pri bt-largo" id="entrar" type="submit">Entrar</button>
         </form>
         <div class="erro" id="erro"></div>
+        <div class="troca">Não tem conta? <a id="irCadastro">Criar conta</a></div>
+      </div>
+      <!-- (08/12) cadastro com código de indicação -->
+      <div class="entrar" id="cadastro">
+        <h1>Criar conta</h1>
+        <div class="sub">O usuário e a senha valem para o site e para o MProject.</div>
+        <form id="formCad" autocomplete="on">
+          <label for="cUsuario">Usuário</label>
+          <input type="text" id="cUsuario" autocomplete="username" maxlength="20" required>
+          <div class="dica-campo">3 a 20 letras ou números, sem espaço.</div>
+          <label for="cEmail">E-mail</label>
+          <input type="email" id="cEmail" autocomplete="email" required>
+          <label for="cSenha">Senha</label>
+          <input type="password" id="cSenha" autocomplete="new-password" required>
+          <div class="dica-campo">Pelo menos 6 caracteres.</div>
+          <label for="cSenha2">Repita a senha</label>
+          <input type="password" id="cSenha2" autocomplete="new-password" required>
+          <label for="cCodigo">Código de indicação</label>
+          <input type="text" id="cCodigo" autocomplete="off" required>
+          <button class="bt bt-pri bt-largo" id="criar" type="submit" style="margin-top:20px">Criar conta</button>
+        </form>
+        <div class="erro" id="erroCad"></div>
+        <div class="troca">Já tem conta? <a id="irEntrar">Entrar</a></div>
       </div>
     </section>
 
@@ -327,7 +358,7 @@
       '</g></g></svg>';
   }
 
-  function abrirPainel(usuario, validade, vip, expirado){
+  function abrirPainel(usuario, validade, vip, expirado, semVip){
     $("nome").textContent = usuario;
     $("nick").textContent = usuario;
     $("saudacao").setAttribute("aria-label", "Olá, " + usuario);
@@ -349,6 +380,13 @@
     $("baixar").setAttribute("href", DOWNLOAD_URL);
     $("situacao").textContent = expirado ? "Vencida" : "Ativa";
     $("situacao").className = expirado ? "venc" : "";
+    // (08/12) conta criada pelo site que ainda não comprou VIP
+    $("vencido").innerHTML = semVip ? 'Conta criada! Para usar o MProject, escolha um VIP na <a href="loja/">Loja</a>.'
+                                    : 'Seu VIP venceu. Renove na <a href="loja/">Loja</a> com os seus créditos para voltar a usar o MProject.';
+    if(semVip){
+      $("vipNome").textContent = "Sem VIP"; $("vipNome").style.color = "#cbd5e1";
+      $("situacao").textContent = "Sem VIP"; $("diasNum").textContent = "0"; $("diasUn").textContent = "dias";
+    }
     document.body.classList.toggle("expirado", !!expirado);
     document.body.classList.add("logado");
     window.scrollTo(0, 0);
@@ -388,15 +426,7 @@
       if(data && typeof data === "string"){ try{ data = JSON.parse(data); }catch(e){} }
 
       if(data && data.ok){
-        credU = u; credS = s;
-        abrirPainel(data.usuario || u, data.validade, data.vip, data.expirado);
-        // (01/12) lembra a entrada só nesta aba (sem senha), para voltar das outras páginas sem entrar de novo
-        // (08/12) + a chave da Loja (token da sessão do portal, 12 h)
-        try{ sessionStorage.setItem("mp_portal", JSON.stringify({u:data.usuario || u, validade:data.validade, vip:data.vip,
-                                                                 expirado:!!data.expirado, token:data.token,
-                                                                 ate:Date.now() + 12 * 3600 * 1000})); }catch(e){}
-        mostrarCreditos(data.token);
-        if(!data.expirado) forumChave(u, s);  // o Fórum já abre sem pedir a senha de novo (chave de 12 h, só nesta aba)
+        entrou(data, u, s);
       }else{
         const m = data && data.motivo ? (MOTIVOS[data.motivo] || "Não foi possível entrar.") : "Não foi possível entrar.";
         mostrarErro(m);
@@ -407,6 +437,51 @@
       btn.disabled = false;
       btn.textContent = txtOrig;
     }
+  });
+
+  function entrou(data, u, s){
+    credU = u; credS = s;
+    document.body.classList.remove("cadastrando");
+    abrirPainel(data.usuario || u, data.validade, data.vip, data.expirado, data.sem_vip);
+    // (01/12) lembra a entrada só nesta aba (sem senha), para voltar das outras páginas sem entrar de novo
+    // (08/12) + a chave da Loja (token da sessão do portal, 12 h)
+    try{ sessionStorage.setItem("mp_portal", JSON.stringify({u:data.usuario || u, validade:data.validade, vip:data.vip,
+                                                             expirado:!!data.expirado, sem_vip:!!data.sem_vip, token:data.token,
+                                                             ate:Date.now() + 12 * 3600 * 1000})); }catch(e){}
+    mostrarCreditos(data.token);
+    if(!data.expirado) forumChave(u, s);  // o Fórum já abre sem pedir a senha de novo (chave de 12 h, só nesta aba)
+  }
+
+  // ===================== CADASTRO (08/12) =====================
+  const MOTIVOS_CAD = {usuario_invalido:"Usuário inválido: use de 3 a 20 letras, números, ponto, traço ou _ (sem espaço).",
+    senha_curta:"A senha precisa ter pelo menos 6 caracteres.", email_invalido:"Confira o e-mail.",
+    codigo:"Código de indicação inválido.", ip_usado:"Já existe uma conta criada nesta conexão. Só é permitida uma conta por pessoa.",
+    ip:"Não foi possível confirmar a sua conexão. Tente de novo.", usuario_existe:"Esse usuário já existe. Escolha outro."};
+  function erroCad(t){ const e = $("erroCad"); e.textContent = t; e.style.display = "block"; }
+  $("irCadastro").addEventListener("click", () => { document.body.classList.add("cadastrando"); $("erroCad").style.display = "none"; $("cUsuario").focus(); });
+  $("irEntrar").addEventListener("click", () => { document.body.classList.remove("cadastrando"); $("usuario").focus(); });
+  $("formCad").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    $("erroCad").style.display = "none";
+    const u = $("cUsuario").value.trim().toLowerCase(), em = $("cEmail").value.trim(), s1 = $("cSenha").value,
+          s2 = $("cSenha2").value, cod = $("cCodigo").value.trim();
+    if(!/^[a-z0-9_.-]{3,20}$/.test(u)){ erroCad(MOTIVOS_CAD.usuario_invalido); return; }
+    if(s1.length < 6){ erroCad(MOTIVOS_CAD.senha_curta); return; }
+    if(s1 !== s2){ erroCad("As duas senhas não são iguais."); return; }
+    if(!cod){ erroCad("Informe o código de indicação."); return; }
+    const b = $("criar"), txt = b.textContent;
+    b.disabled = true; b.innerHTML = '<span class="spin"></span>Criando...';
+    try{
+      const resp = await fetch(SUPABASE_URL + "/rest/v1/rpc/portal_cadastrar", {method:"POST",
+        headers:{"apikey":SUPABASE_KEY, "Authorization":"Bearer " + SUPABASE_KEY, "Content-Type":"application/json"},
+        body:JSON.stringify({p_usuario:u, p_senha:s1, p_email:em, p_codigo:cod})});
+      if(!resp.ok){ erroCad("Falha de conexão. Tente novamente."); return; }
+      let data = await resp.json();
+      if(Array.isArray(data)) data = data[0];
+      if(data && data.ok){ entrou(data, u, s1); }
+      else erroCad((data && MOTIVOS_CAD[data.motivo]) || "Não foi possível criar a conta.");
+    }catch(e){ erroCad("Falha de conexão. Verifique sua internet."); }
+    finally{ b.disabled = false; b.textContent = txt; }
   });
 
   // ===================== FÓRUM =====================
@@ -431,7 +506,7 @@
   // (01/12) voltou de outra página (Biblioteca, Tutoriais, Fórum) na mesma aba: abre o painel direto
   try{
     const ps = JSON.parse(sessionStorage.getItem("mp_portal") || "null");
-    if(ps && ps.u && ps.ate > Date.now()){ abrirPainel(ps.u, ps.validade, ps.vip, ps.expirado); mostrarCreditos(ps.token); }
+    if(ps && ps.u && ps.ate > Date.now()){ abrirPainel(ps.u, ps.validade, ps.vip, ps.expirado, ps.sem_vip); mostrarCreditos(ps.token); }
     else sessionStorage.removeItem("mp_portal");
   }catch(e){}
 </script>
