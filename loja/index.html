@@ -369,7 +369,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
           <div>
             <b>Upgrade de VIP: o que sobrou do seu plano vira desconto!</b>
-            <span>Quem já tem um plano ativo e muda para um maior paga o plano novo de 30 dias com desconto do valor dos dias que ainda faltam no plano atual. O plano novo vale 30 dias a partir do dia do upgrade. Exemplo: Bronze (30 créditos) com 20 dias sobrando tem 20 de desconto e vira Prata (50) por 30 créditos.</span>
+            <span>Quem já tem um plano ativo e muda para um maior paga o plano novo de 30 dias com desconto do valor dos dias que ainda faltam no plano atual. O plano novo vale 30 dias a partir do dia do upgrade, e se o que sobrou valer mais que o plano novo, a diferença volta para o seu saldo em créditos. Exemplo: Bronze (30 créditos) com 20 dias sobrando tem 20 de desconto e vira Prata (50) por 30 créditos.</span>
           </div>
         </div>
         <div class="planos" id="planos"></div>
@@ -797,6 +797,7 @@
         if(c.tipo === "upgrade"){
           b.className = "bt bt-pri"; b.textContent = "Mudar para " + p.nome + " · " + cred(c.custo);
           obs.textContent = (c.desconto ? "Desconto de " + cred(c.desconto) + " do seu plano atual · " : "") +
+                            (c.devolve ? cred(c.devolve) + " voltam para o seu saldo · " : "") +
                             "vale 30 dias, até " + dataBr(c.validade);
         }else if(c.tipo === "renovar"){
           b.className = "bt bt-pri"; b.textContent = "Renovar +30 dias · " + cred(c.custo);
@@ -1065,14 +1066,15 @@
               : "São mais 30 dias de VIP " + p.nome + ".";
     const linhas = c.tipo === "upgrade" && c.preco
       ? [["VIP " + p.nome + " (30 dias)", cred(c.preco)], ["Desconto do plano atual", "− " + cred(c.desconto || 0)],
-         ["Custo", cred(c.custo)], ["Seu saldo", cred(saldo)]]
+         ["Custo", cred(c.custo)]].concat(c.devolve ? [["Sobra que volta para o saldo", "+ " + cred(c.devolve)]] : [])
+          .concat([["Seu saldo", cred(saldo)]])
       : [["Custo", cred(c.custo)], ["Seu saldo", cred(saldo)]];
     if(falta > 0){
       linhas.push(["Faltam", cred(falta), "falta"]);
       abrirModal(tipoTxt, "Seu saldo não é suficiente para esta compra.", linhas, "Adicionar créditos", () => irParaPix(falta));
       return;
     }
-    linhas.push(["Saldo depois", cred(saldo - c.custo)], ["VIP " + p.nome + " até", dataBr(c.validade)]);
+    linhas.push(["Saldo depois", cred(saldo - c.custo + (c.devolve || 0))], ["VIP " + p.nome + " até", dataBr(c.validade)]);
     abrirModal(tipoTxt, msg, linhas, "Confirmar", async () => {
       $("mOk").disabled = true; $("mOk").textContent = "Comprando...";
       try{
