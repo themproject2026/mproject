@@ -159,6 +159,11 @@
   .preco{display:flex; align-items:baseline; gap:8px; margin:18px 0 2px;}
   .preco b{font:700 44px/1 var(--titulo); font-variant-numeric:tabular-nums;}
   .preco span{color:var(--suave); font-size:14px;}
+  /* (08/12) dispositivos abertos ao mesmo tempo, em destaque logo abaixo do preço */
+  .dispos{display:inline-flex; align-items:center; gap:8px; align-self:flex-start; margin-top:12px; padding:6px 12px;
+    border-radius:999px; border:1px solid color-mix(in srgb, var(--cor) 45%, transparent);
+    background:color-mix(in srgb, var(--cor) 12%, transparent); color:var(--texto); font-size:13.5px; font-weight:600;}
+  .dispos svg{width:17px; height:17px; color:var(--cor);}
   .itens{list-style:none; margin:16px 0 22px; padding:0; display:flex; flex-direction:column; gap:9px; font-size:14.5px;}
   .itens li{display:flex; gap:9px; align-items:flex-start; color:#cdd7e6;}
   .itens svg{width:17px; height:17px; margin-top:2px; color:var(--cor);}
@@ -465,16 +470,16 @@
   const SUPABASE_KEY = "sb_publishable_W8gHxT9mbiniQkoB6hlYuw_2nn8sgn5";
   const $ = (id) => document.getElementById(id);
   const VALORES = [15, 30, 50, 100];
+  const PRECO_VIP = {bronze:30, prata:50, ouro:80};   // (08/12) reserva: o valor vem do servidor (loja_info)
+  const DISPOSITIVOS = {bronze:1, prata:2, ouro:4};
   // itens de cada plano: os do Bronze valem para todos; "extra" = o que o plano acrescenta (fica em destaque)
   const ITENS_BRONZE = ["MProject completo, com todas as funções", "Crie e use as suas próprias Hunts",
                         "Suporte IA e acesso ao Fórum"];
   const PLANOS = [
-    {id:"bronze", nome:"Bronze", itens:["Use em 1 dispositivo por vez"].concat(ITENS_BRONZE), extras:[]},
-    {id:"prata", nome:"Prata", itens:ITENS_BRONZE, extras:["Use em até 2 dispositivos ao mesmo tempo",
-                                                           "Use Hunts criadas por outros usuários",
+    {id:"bronze", nome:"Bronze", itens:ITENS_BRONZE, extras:[]},
+    {id:"prata", nome:"Prata", itens:ITENS_BRONZE, extras:["Use Hunts criadas por outros usuários",
                                                            "Compre Hunts da Biblioteca (2 a 15 créditos cada, suas para sempre)"]},
-    {id:"ouro", nome:"Ouro", itens:ITENS_BRONZE, extras:["Use em até 4 dispositivos ao mesmo tempo",
-                                                         "Use Hunts criadas por outros usuários",
+    {id:"ouro", nome:"Ouro", itens:ITENS_BRONZE, extras:["Use Hunts criadas por outros usuários",
                                                          "Acesso livre a todas as Hunts da Biblioteca"]}
   ];
   const VIPS = {bronze:["#e3a06a", "#a8622e", "VIP Bronze", "#e8b089"], prata:["#eef2f7", "#9aa6b6", "VIP Prata", "#e2e8f0"],
@@ -774,8 +779,14 @@
       card.appendChild(topo);
       const preco = document.createElement("div");
       preco.className = "preco";
-      preco.innerHTML = "<b>" + (info.precos || {})[p.id] + "</b><span>créditos / 30 dias</span>";
+      preco.innerHTML = "<b>" + ((info.precos || {})[p.id] ?? PRECO_VIP[p.id]) + "</b><span>créditos / 30 dias</span>";
       card.appendChild(preco);
+      const nd = (info.dispositivos || {})[p.id] || DISPOSITIVOS[p.id];  // (08/12) dispositivos ao mesmo tempo
+      const dv = document.createElement("div");
+      dv.className = "dispos";
+      dv.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
+      dv.appendChild(document.createTextNode(nd === 1 ? "1 dispositivo por vez" : "Até " + nd + " dispositivos ao mesmo tempo"));
+      card.appendChild(dv);
       const ul = document.createElement("ul");
       ul.className = "itens";
       p.itens.concat(p.extras).forEach((t, k) => {
