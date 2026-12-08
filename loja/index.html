@@ -368,8 +368,8 @@
         <div class="upgrade-info">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
           <div>
-            <b>Upgrade de VIP: você paga apenas a diferença!</b>
-            <span>Quem já tem um plano ativo e muda para um maior paga só a diferença de preço dos dias que ainda faltam, e a data de vencimento continua a mesma. Exemplo: Bronze com 20 dias que vira Prata paga 14 créditos em vez de 50.</span>
+            <b>Upgrade de VIP: o que sobrou do seu plano vira desconto!</b>
+            <span>Quem já tem um plano ativo e muda para um maior paga o plano novo de 30 dias com desconto do valor dos dias que ainda faltam no plano atual. O plano novo vale 30 dias a partir do dia do upgrade. Exemplo: Bronze (30 créditos) com 20 dias sobrando tem 20 de desconto e vira Prata (50) por 30 créditos.</span>
           </div>
         </div>
         <div class="planos" id="planos"></div>
@@ -796,7 +796,8 @@
       if(c.ok){
         if(c.tipo === "upgrade"){
           b.className = "bt bt-pri"; b.textContent = "Mudar para " + p.nome + " · " + cred(c.custo);
-          obs.textContent = "Paga só os " + c.dias + (c.dias === 1 ? " dia" : " dias") + " que faltam do seu plano";
+          obs.textContent = (c.desconto ? "Desconto de " + cred(c.desconto) + " do seu plano atual · " : "") +
+                            "vale 30 dias, até " + dataBr(c.validade);
         }else if(c.tipo === "renovar"){
           b.className = "bt bt-pri"; b.textContent = "Renovar +30 dias · " + cred(c.custo);
           obs.textContent = "Passa a valer até " + dataBr(c.validade);
@@ -1059,9 +1060,13 @@
   function confirmarVip(p, c){
     const saldo = info.saldo || 0, falta = c.custo - saldo;
     const tipoTxt = {novo:"Assinar o VIP " + p.nome, renovar:"Renovar o VIP " + p.nome, upgrade:"Mudar para o VIP " + p.nome}[c.tipo];
-    const msg = c.tipo === "upgrade" ? "Você paga só a diferença dos " + c.dias + " dias que faltam. A data de vencimento continua a mesma."
+    const msg = c.tipo === "upgrade" ? "Você paga o VIP " + p.nome + " de 30 dias com desconto do que sobrou do seu plano atual (" +
+                c.dias + (c.dias === 1 ? " dia" : " dias") + "). O VIP " + p.nome + " vale 30 dias a partir de hoje."
               : "São mais 30 dias de VIP " + p.nome + ".";
-    const linhas = [["Custo", cred(c.custo)], ["Seu saldo", cred(saldo)]];
+    const linhas = c.tipo === "upgrade" && c.preco
+      ? [["VIP " + p.nome + " (30 dias)", cred(c.preco)], ["Desconto do plano atual", "− " + cred(c.desconto || 0)],
+         ["Custo", cred(c.custo)], ["Seu saldo", cred(saldo)]]
+      : [["Custo", cred(c.custo)], ["Seu saldo", cred(saldo)]];
     if(falta > 0){
       linhas.push(["Faltam", cred(falta), "falta"]);
       abrirModal(tipoTxt, "Seu saldo não é suficiente para esta compra.", linhas, "Adicionar créditos", () => irParaPix(falta));
