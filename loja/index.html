@@ -369,7 +369,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
           <div>
             <b>Upgrade de VIP: você paga apenas a diferença!</b>
-            <span>Quem já tem um plano ativo e muda para um maior paga só a diferença de preço dos dias que ainda faltam, e a data de vencimento continua a mesma. Exemplo: Bronze com 20 dias que vira Prata paga 10 créditos em vez de 30.</span>
+            <span>Quem já tem um plano ativo e muda para um maior paga só a diferença de preço dos dias que ainda faltam, e a data de vencimento continua a mesma. Exemplo: Bronze com 20 dias que vira Prata paga 14 créditos em vez de 50.</span>
           </div>
         </div>
         <div class="planos" id="planos"></div>
@@ -470,10 +470,12 @@
   const ITENS_BRONZE = ["MProject completo, com todas as funções", "Crie e use as suas próprias Hunts",
                         "Suporte IA e acesso ao Fórum"];
   const PLANOS = [
-    {id:"bronze", nome:"Bronze", itens:ITENS_BRONZE, extras:[]},
-    {id:"prata", nome:"Prata", itens:ITENS_BRONZE, extras:["Use Hunts criadas por outros usuários",
+    {id:"bronze", nome:"Bronze", itens:["Use em 1 dispositivo por vez"].concat(ITENS_BRONZE), extras:[]},
+    {id:"prata", nome:"Prata", itens:ITENS_BRONZE, extras:["Use em até 2 dispositivos ao mesmo tempo",
+                                                           "Use Hunts criadas por outros usuários",
                                                            "Compre Hunts da Biblioteca (2 a 15 créditos cada, suas para sempre)"]},
-    {id:"ouro", nome:"Ouro", itens:ITENS_BRONZE, extras:["Use Hunts criadas por outros usuários",
+    {id:"ouro", nome:"Ouro", itens:ITENS_BRONZE, extras:["Use em até 4 dispositivos ao mesmo tempo",
+                                                         "Use Hunts criadas por outros usuários",
                                                          "Acesso livre a todas as Hunts da Biblioteca"]}
   ];
   const VIPS = {bronze:["#e3a06a", "#a8622e", "VIP Bronze", "#e8b089"], prata:["#eef2f7", "#9aa6b6", "VIP Prata", "#e2e8f0"],
