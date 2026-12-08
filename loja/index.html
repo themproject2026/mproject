@@ -177,6 +177,8 @@
   .bt-pri:hover{background:#2f6ff0;}
   .bt-sec{background:transparent; border-color:var(--linha2); color:var(--texto);}
   .bt-sec:hover{background:#162540;}
+  .bt-ok{background:rgba(52,211,153,.12); border-color:rgba(52,211,153,.45); color:var(--ok);}
+  .bt-ok:hover{background:rgba(52,211,153,.2);}
   .bt:disabled{cursor:default; filter:none; background:#14213b; color:var(--apagado); border-color:var(--linha); box-shadow:none;}
 
   /* PIX */
@@ -383,7 +385,7 @@
         <div id="lista"><div class="bib-vazio">Carregando a Biblioteca...</div></div>
         <div class="como">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-          <div>No MProject, clique em <b>Importar Hunt</b> e escolha o arquivo baixado. Depois rode as <b>Configurações Iniciais</b> para calibrar no seu PC.</div>
+          <div>Compre aqui e use no MProject: clique em <b>Biblioteca de Hunts</b> (no fim da linha, depois do Importar Hunt), escolha a Hunt e clique em <b>Usar esta Hunt</b>. Depois rode as <b>Configurações Iniciais</b> para calibrar no seu PC.</div>
         </div>
       </section>
 
@@ -486,7 +488,6 @@
   const ROTULO = {"0-100":"0–100", "100-150":"100–150", "150-250":"150–250", "250+":"250+"};
   const PRECOS_HUNT = {"0-100":2, "100-150":5, "150-250":10, "250+":15};
   const MSG_UPGRADE = "Faça um Upgrade para versão prata para ter acesso a Biblioteca de Hunts";
-  const ICONE_BAIXAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
   const ICONE_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>';
   const ICONE_CARRINHO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
   let hunts = [], faixa = FAIXAS[0], aba = "vip";
@@ -590,11 +591,7 @@
     if(vip === "prata" && ativo) return "comprar";
     return "upgrade";
   }
-  const PODE_BAIXAR = {livre:1, incluida:1, comprada:1};
-  function linkBaixar(a, h){
-    a.href = url(h.arquivo);
-    a.setAttribute("download", (h.nome || "hunt") + ".json");
-  }
+  const NO_APP = {livre:1, incluida:1, comprada:1};  // já pode usar: abre pelo botão Biblioteca de Hunts do MProject
 
   function desenharBiblioteca(){
     const fx = $("faixas");
@@ -658,11 +655,13 @@
   }
 
   function botaoHunt(h, sit, preco){
-    if(PODE_BAIXAR[sit]){
-      const a = el("a", "bt bt-pri");
-      a.innerHTML = ICONE_BAIXAR + "<span>Baixar</span>";
-      linkBaixar(a, h);
-      return a;
+    if(NO_APP[sit]){
+      const b = el("button", "bt bt-ok");
+      b.type = "button";
+      b.innerHTML = ICONE_OK + "<span>No MProject</span>";
+      b.title = "Abra no MProject: botão Biblioteca de Hunts, depois do Importar Hunt";
+      b.addEventListener("click", () => toast("Abra no MProject: Biblioteca de Hunts (depois do Importar Hunt) e Usar esta Hunt."));
+      return b;
     }
     const b = el("button", "bt bt-pri");
     b.type = "button";
@@ -684,7 +683,7 @@
         "Adicionar créditos", () => irParaPix(preco - saldo));
       return;
     }
-    abrirModal("Comprar " + (h.nome || "Hunt"), "A Hunt fica sua para sempre: baixe e abra no MProject quando quiser.",
+    abrirModal("Comprar " + (h.nome || "Hunt"), "A Hunt fica sua para sempre e aparece no MProject, no botão Biblioteca de Hunts.",
       [["Preço", cred(preco)], ["Seu saldo", cred(saldo)], ["Saldo depois", cred(saldo - preco)]], "Confirmar", async () => {
         $("mOk").disabled = true; $("mOk").textContent = "Comprando...";
         try{
@@ -693,7 +692,7 @@
             fecharModal();
             info = await rpc("loja_info", {p_token:sessao.token});
             desenhar();
-            toast("Hunt comprada! Já pode baixar e abrir no MProject.");
+            toast("Hunt comprada! Ela já aparece no MProject, em Biblioteca de Hunts.");
           }else{
             if(r && r.motivo === "upgrade"){ avisoUpgrade(); return; }
             $("mAviso").textContent = {saldo:"Saldo insuficiente.", incluida:"Esta Hunt já está incluída no seu VIP Ouro.",
