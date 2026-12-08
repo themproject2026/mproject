@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700&family=Saira+Condensed:wght@600;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --noite:#0a1222; --painel:#111c33; --painel2:#0d1729; --linha:#22314f; --linha2:#2e4268;
-    --texto:#e6edf7; --suave:#93a3bb; --apagado:#5d6b82;
-    --azul:#3b82f6; --azul2:#2563eb; --ambar:#fbbf24; --ok:#34d399; --erro:#f87171;
+    --noite:#12060a; --painel:#1e0b10; --painel2:#170609; --linha:#3a1a20; --linha2:#4d222a;
+    --texto:#f5eaeb; --suave:#bfa3a8; --apagado:#80646a;
+    --azul:#ef4444; --azul2:#dc2626; --ambar:#fbbf24; --ok:#34d399; --erro:#f87171;
     --raio-g:18px; --raio-m:12px; --raio-p:8px;
     --titulo:"Chakra Petch", "Segoe UI", system-ui, sans-serif;
     --corpo:"Figtree", "Segoe UI", system-ui, sans-serif;
@@ -20,7 +20,7 @@
   html,body{min-height:100%;}
   html{background:var(--noite);}
   body{margin:0; font-family:var(--corpo); font-size:15px; line-height:1.5; color:var(--texto);
-    background:radial-gradient(1100px 600px at 15% -10%, #15274b 0%, #0e1830 45%, var(--noite) 100%) fixed;
+    background:radial-gradient(1100px 600px at 15% -10%, #2d1016 0%, #19080c 45%, var(--noite) 100%) fixed;
     -webkit-font-smoothing:antialiased;}
   a{color:inherit;}
   button{font-family:inherit;}
@@ -32,12 +32,12 @@
   .barra{display:flex; align-items:center; justify-content:space-between; gap:12px;}
   .marca{display:flex; align-items:center; gap:10px; text-decoration:none;}
   .marca-logo{width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(145deg, #60a5fa 0%, var(--azul) 45%, var(--azul2) 100%);
-    box-shadow:inset 0 1px 1px rgba(255,255,255,.35), 0 6px 16px rgba(37,99,235,.35);}
+    background:linear-gradient(145deg, #f87171 0%, var(--azul) 45%, var(--azul2) 100%);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.35), 0 6px 16px rgba(220,38,38,.35);}
   .marca-logo span{font-family:var(--titulo); font-weight:700; font-size:20px; color:#fff; line-height:1;}
   .marca-nome{font-family:var(--titulo); font-weight:600; font-size:16px; letter-spacing:.3px;}
   .voltar{display:inline-flex; align-items:center; gap:6px; padding:8px 13px 8px 10px; border-radius:var(--raio-p);
-    border:1px solid var(--linha); background:rgba(17,28,51,.6); color:var(--suave); font-size:14px; font-weight:500;
+    border:1px solid var(--linha); background:rgba(30,11,16,.6); color:var(--suave); font-size:14px; font-weight:500;
     text-decoration:none; transition:color .15s, border-color .15s;}
   .voltar:hover{color:var(--texto); border-color:var(--linha2);}
   .voltar svg{width:16px; height:16px;}
@@ -49,7 +49,7 @@
   .titulo-arte{display:block; width:min(400px, 100%); height:auto; margin-left:-6px;}
   .topo .lead{margin:12px 0 0; max-width:46ch; color:var(--suave); font-size:16.5px;}
   .carteira{position:relative; overflow:hidden; padding:24px 26px; border-radius:22px;
-    background:linear-gradient(160deg, #1b2c50 0%, #111c33 55%, #0d1729 100%); border:1px solid var(--linha2);
+    background:linear-gradient(160deg, #32121a 0%, #1e0b10 55%, #170609 100%); border:1px solid var(--linha2);
     box-shadow:0 24px 60px rgba(0,0,0,.35);}
   .carteira::after{content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%;
     background:radial-gradient(circle, rgba(251,191,36,.18), rgba(251,191,36,0) 70%);}
@@ -79,7 +79,7 @@
     color:var(--suave); font:600 16px var(--titulo); cursor:pointer; transition:background .15s, color .15s;}
   .aba svg{width:18px; height:18px;}
   .aba:hover{color:var(--texto);}
-  .aba[aria-selected="true"]{background:var(--azul2); color:#fff; box-shadow:0 4px 14px rgba(37,99,235,.35);}
+  .aba[aria-selected="true"]{background:var(--azul2); color:#fff; box-shadow:0 4px 14px rgba(220,38,38,.35);}
   [data-painel][hidden]{display:none !important;}
 
   /* Biblioteca de Hunts (dentro da Loja) */
@@ -89,8 +89,8 @@
     background:transparent; color:var(--suave); font:600 15px var(--titulo); cursor:pointer; transition:background .15s, color .15s;}
   .faixa:hover{color:var(--texto);}
   .faixa .qtd{font-family:var(--corpo); font-size:12.5px; font-weight:600; color:var(--apagado);}
-  .faixa[aria-selected="true"]{background:#1d3a72; color:#fff;}
-  .faixa[aria-selected="true"] .qtd{color:#cfe0ff;}
+  .faixa[aria-selected="true"]{background:#5c1a24; color:#fff;}
+  .faixa[aria-selected="true"] .qtd{color:#ffd9dd;}
   .faixas-nota{color:var(--apagado); font-size:13.5px;}
   .grade{display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:18px;}
   .hunt{display:flex; flex-direction:column; border-radius:var(--raio-g); background:var(--painel); border:1px solid var(--linha);
@@ -114,11 +114,11 @@
   .bib-vazio{padding:56px 20px; text-align:center; border:1px dashed var(--linha2); border-radius:var(--raio-g); color:var(--suave);}
   .bib-vazio strong{display:block; font:600 18px var(--titulo); color:var(--texto); margin-bottom:4px;}
   .como{display:flex; gap:14px; align-items:flex-start; margin-top:26px; padding:16px 18px; border-radius:var(--raio-m);
-    background:rgba(17,28,51,.55); border:1px solid var(--linha); color:var(--suave); font-size:14px; max-width:720px;}
+    background:rgba(30,11,16,.55); border:1px solid var(--linha); color:var(--suave); font-size:14px; max-width:720px;}
   .como svg{width:20px; height:20px; flex:none; color:var(--ambar); margin-top:1px;}
   .como b{color:var(--texto); font-weight:600;}
   /* informações da Hunt */
-  .info{position:fixed; inset:0; background:rgba(4,8,18,.75); display:none; align-items:center; justify-content:center;
+  .info{position:fixed; inset:0; background:rgba(10,3,6,.75); display:none; align-items:center; justify-content:center;
     padding:20px; z-index:50;}
   .info.show{display:flex;}
   .info-caixa{width:100%; max-width:760px; max-height:92vh; overflow:auto; border-radius:var(--raio-g); background:var(--painel);
@@ -129,10 +129,10 @@
   .info-topo{display:flex; align-items:flex-start; justify-content:space-between; gap:12px;}
   .info-topo h2{margin:0; font-size:24px; line-height:1.15;}
   .info-sub{display:flex; align-items:center; gap:10px; margin-top:6px; color:var(--suave); font-size:14px;}
-  .faixa-chip{padding:2px 8px; border-radius:6px; background:#1a2a4a; color:var(--texto); font:600 12.5px var(--titulo);}
+  .faixa-chip{padding:2px 8px; border-radius:6px; background:#2f1218; color:var(--texto); font:600 12.5px var(--titulo);}
   .fechar{flex:none; width:36px; height:36px; border-radius:var(--raio-p); border:1px solid var(--linha2); background:transparent;
     color:var(--suave); cursor:pointer; display:flex; align-items:center; justify-content:center;}
-  .fechar:hover{color:var(--texto); background:#162540;}
+  .fechar:hover{color:var(--texto); background:#2a1016;}
   .fechar svg{width:18px; height:18px;}
   .info-texto{margin-top:16px; white-space:pre-wrap; line-height:1.65; font-size:15px; max-width:68ch;}
   .info-texto.vazio-t{color:var(--apagado);}
@@ -178,13 +178,13 @@
     border-radius:var(--raio-m); font-size:15px; font-weight:700; border:1px solid transparent; cursor:pointer;
     transition:background .15s, border-color .15s, filter .15s; text-decoration:none;}
   .bt svg{width:18px; height:18px;}
-  .bt-pri{background:var(--azul2); color:#fff; box-shadow:0 10px 26px rgba(37,99,235,.32), inset 0 1px 0 rgba(255,255,255,.2);}
-  .bt-pri:hover{background:#2f6ff0;}
+  .bt-pri{background:var(--azul2); color:#fff; box-shadow:0 10px 26px rgba(220,38,38,.32), inset 0 1px 0 rgba(255,255,255,.2);}
+  .bt-pri:hover{background:#e23a3a;}
   .bt-sec{background:transparent; border-color:var(--linha2); color:var(--texto);}
-  .bt-sec:hover{background:#162540;}
+  .bt-sec:hover{background:#2a1016;}
   .bt-ok{background:rgba(52,211,153,.12); border-color:rgba(52,211,153,.45); color:var(--ok);}
   .bt-ok:hover{background:rgba(52,211,153,.2);}
-  .bt:disabled{cursor:default; filter:none; background:#14213b; color:var(--apagado); border-color:var(--linha); box-shadow:none;}
+  .bt:disabled{cursor:default; filter:none; background:#260c11; color:var(--apagado); border-color:var(--linha); box-shadow:none;}
 
   /* PIX */
   .pix{display:grid; grid-template-columns:1fr 300px; gap:26px; padding:24px; border-radius:var(--raio-g);
@@ -192,22 +192,22 @@
   .valores{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 14px;}
   .valor{min-width:74px; padding:10px 14px; border-radius:var(--raio-p); border:1px solid var(--linha2); background:transparent;
     color:var(--texto); font:600 16px var(--titulo); cursor:pointer; transition:background .15s, border-color .15s;}
-  .valor:hover{background:#162540;}
+  .valor:hover{background:#2a1016;}
   .valor[aria-pressed="true"]{background:var(--azul2); border-color:var(--azul2); color:#fff;}
   .campo{display:flex; align-items:center; gap:10px; max-width:320px;}
   .campo label{font-size:14px; color:var(--suave);}
-  .campo .moeda{display:flex; align-items:center; flex:1; border-radius:11px; background:#0a1428; border:1px solid #243454;
+  .campo .moeda{display:flex; align-items:center; flex:1; border-radius:11px; background:#12050a; border:1px solid #47202a;
     padding:0 12px;}
   .campo .moeda span{color:var(--suave); font-weight:600;}
   .campo input{width:100%; padding:11px 8px; border:none; background:transparent; color:var(--texto); font:600 17px var(--titulo);
     outline:none;}
-  .campo .moeda:focus-within{border-color:var(--azul); box-shadow:0 0 0 3px rgba(59,130,246,.18);}
+  .campo .moeda:focus-within{border-color:var(--azul); box-shadow:0 0 0 3px rgba(239,68,68,.18);}
   .recebe{margin:12px 0 0; font-size:14.5px; color:var(--suave);}
   .recebe b{color:var(--ambar); font-family:var(--titulo); font-size:17px;}
   .passos{margin:20px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; font-size:14px;
     color:var(--suave);}
   .passos li{display:flex; gap:10px;}
-  .passos i{flex:none; width:22px; height:22px; border-radius:50%; background:#1a2a4a; color:var(--texto); font:700 12px var(--titulo);
+  .passos i{flex:none; width:22px; height:22px; border-radius:50%; background:#2f1218; color:var(--texto); font:700 12px var(--titulo);
     font-style:normal; display:flex; align-items:center; justify-content:center;}
   .qr{display:flex; flex-direction:column; align-items:center; gap:12px;}
   .qr-caixa{width:236px; height:236px; padding:14px; border-radius:16px; background:#fff; display:flex; align-items:center;
@@ -220,7 +220,7 @@
   .qr-caixa img{width:100%; height:100%; image-rendering:pixelated;}
   .qr-caixa .gerar{display:flex; flex-direction:column; align-items:center; gap:12px; color:#475569; font-size:13.5px;
     text-align:center; line-height:1.4;}
-  .qr-caixa .gerar svg{width:54px; height:54px; color:#94a3b8;}
+  .qr-caixa .gerar svg{width:54px; height:54px; color:#bfa3a8;}
   .qr-caixa .feito{display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; color:#0f5132;
     font-size:14px; line-height:1.4;}
   .qr-caixa .feito svg{width:78px; height:78px; color:#16a34a;}
@@ -229,7 +229,7 @@
     color:var(--suave); text-align:center;}
   .pix-estado.ok{color:var(--ok); font-weight:600;}
   .pix-estado.erro{color:#f87171;}
-  .pix-estado .gira{flex:none; width:14px; height:14px; border-radius:50%; border:2px solid #3b4d6e; border-top-color:var(--azul);
+  .pix-estado .gira{flex:none; width:14px; height:14px; border-radius:50%; border:2px solid #6b3a42; border-top-color:var(--azul);
     animation:gira 0.9s linear infinite;}
   @keyframes gira{to{transform:rotate(360deg);}}
   @media (prefers-reduced-motion:reduce){ .pix-estado .gira{animation:none;} }
@@ -245,7 +245,7 @@
   .vazio{padding:26px 18px; color:var(--suave); text-align:center;}
 
   /* confirmação */
-  .modal{position:fixed; inset:0; background:rgba(4,8,18,.75); display:none; align-items:center; justify-content:center;
+  .modal{position:fixed; inset:0; background:rgba(10,3,6,.75); display:none; align-items:center; justify-content:center;
     padding:20px; z-index:50;}
   .modal.show{display:flex;}
   .modal-caixa{width:100%; max-width:420px; padding:24px; border-radius:var(--raio-g); background:var(--painel);
@@ -284,6 +284,27 @@
     .mov .data{grid-column:1 / -1;}
   }
   @media (prefers-reduced-motion:reduce){ *{transition:none !important;} }
+
+  /* (08/12) TEMA VINHO (igual ao app/launcher): fundo vinho com luz vermelha e neve, logo no hexágono dourado */
+  body{background:radial-gradient(1100px 520px at 12% -8%, rgba(153,27,27,.55) 0%, rgba(18,6,10,0) 70%),
+    radial-gradient(900px 500px at 100% 0%, rgba(76,15,23,.55) 0%, rgba(18,6,10,0) 70%), #12060a; background-attachment:fixed;}
+  body::before{content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.55;
+    background-image:radial-gradient(1.4px 1.4px at 20% 30%, rgba(255,255,255,.55) 50%, transparent 51%),
+      radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,.45) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 40% 70%, rgba(255,255,255,.4) 50%, transparent 51%),
+      radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,.45) 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 10% 85%, rgba(255,255,255,.4) 50%, transparent 51%),
+      radial-gradient(1px 1px at 55% 45%, rgba(255,255,255,.35) 50%, transparent 51%);
+    background-size:220px 190px;}
+  body > *{position:relative; z-index:1;}
+  .nav{background:linear-gradient(90deg, rgba(42,11,16,.92), rgba(23,6,9,.9)) !important; border-bottom:1px solid rgba(253,224,138,.22) !important;}
+  .marca .m, .marca-logo{position:relative; isolation:isolate; width:34px !important; height:38px !important; border-radius:0 !important;
+    clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background:linear-gradient(180deg, #fde68a, #d97706) !important; box-shadow:none !important; color:#fcd34d !important;}
+  .marca .m::before, .marca-logo::before{content:""; position:absolute; inset:3px; z-index:-1;
+    clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background:linear-gradient(180deg, #2a0b10, #170609);}
+  .marca-logo span{color:#fcd34d !important; font-size:17px !important;}
+  .marca .m{font-size:17px !important;}
 </style>
 </head>
 <body>
@@ -306,25 +327,25 @@
           <h1 aria-label="Loja">
             <svg class="titulo-arte" viewBox="0 0 400 160" aria-hidden="true">
               <defs>
-                <linearGradient id="lBadge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a72"/><stop offset="1" stop-color="#0d1a36"/></linearGradient>
+                <linearGradient id="lBadge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5c1a24"/><stop offset="1" stop-color="#1c070b"/></linearGradient>
                 <linearGradient id="lOuro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e08a0b"/></linearGradient>
-                <linearGradient id="lSacola" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4c8c"/><stop offset="1" stop-color="#13254a"/></linearGradient>
+                <linearGradient id="lSacola" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2430"/><stop offset="1" stop-color="#2d0f15"/></linearGradient>
                 <filter id="lSh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".5"/></filter>
               </defs>
               <g transform="translate(78 80)" filter="url(#lSh)">
                 <path d="M0 -70 L61 -35 L61 35 L0 70 L-61 35 L-61 -35 Z" fill="url(#lBadge)" stroke="url(#lOuro)" stroke-width="4"/>
-                <path d="M0 -58 L50 -29 L50 29 L0 58 L-50 29 L-50 -29 Z" fill="none" stroke="#3b5584" stroke-width="1.5"/>
+                <path d="M0 -58 L50 -29 L50 29 L0 58 L-50 29 L-50 -29 Z" fill="none" stroke="#7a3440" stroke-width="1.5"/>
                 <!-- sacola de compras -->
                 <path d="M-14 -12 V-19 a14 14 0 0 1 28 0 V-12" fill="none" stroke="url(#lOuro)" stroke-width="4" stroke-linecap="round"/>
-                <path d="M-27 -12 H27 L23 32 Q22.5 36 18.5 36 H-18.5 Q-22.5 36 -23 32 Z" fill="url(#lSacola)" stroke="#5d7bb0" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M-27 -12 H27 L23 32 Q22.5 36 18.5 36 H-18.5 Q-22.5 36 -23 32 Z" fill="url(#lSacola)" stroke="#a34a57" stroke-width="2" stroke-linejoin="round"/>
                 <circle cx="-14" cy="-4" r="2.6" fill="#ffd27a"/><circle cx="14" cy="-4" r="2.6" fill="#ffd27a"/>
                 <!-- moeda com o M -->
                 <circle cx="0" cy="14" r="13" fill="url(#lOuro)" stroke="#fff3cf" stroke-width="1.5"/>
                 <circle cx="0" cy="14" r="9.5" fill="none" stroke="#b86e06" stroke-width="1.2" opacity=".7"/>
                 <path d="M-5.5 19.5 V8.5 L0 14.5 L5.5 8.5 V19.5" fill="none" stroke="#5a3203" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
               </g>
-              <text x="166" y="62" font-family="Saira Condensed" font-weight="600" font-size="30" fill="#93a3bb" letter-spacing="3">MPROJECT</text>
-              <text x="162" y="138" font-family="Saira Condensed" font-weight="800" font-size="92" fill="#f2f6fc" letter-spacing="2">LOJA</text>
+              <text x="166" y="62" font-family="Saira Condensed" font-weight="600" font-size="30" fill="#bfa3a8" letter-spacing="3">MPROJECT</text>
+              <text x="162" y="138" font-family="Saira Condensed" font-weight="800" font-size="92" fill="#fbf3f3" letter-spacing="2">LOJA</text>
             </svg>
           </h1>
           <p class="lead">Apoie o projeto com um PIX e use os créditos para assinar ou mudar de VIP e comprar as Hunts da Biblioteca.</p>

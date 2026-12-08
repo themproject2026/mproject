@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --noite:#0a1222; --painel:#111c33; --painel2:#0f1a31; --linha:#22314f; --linha2:#2e4268;
-    --texto:#e6edf7; --suave:#93a3bb; --apagado:#5d6b82;
-    --azul:#3b82f6; --azul2:#2563eb; --ambar:#fbbf24;
+    --noite:#12060a; --painel:#1e0b10; --painel2:#1a080c; --linha:#3a1a20; --linha2:#4d222a;
+    --texto:#f5eaeb; --suave:#bfa3a8; --apagado:#80646a;
+    --azul:#ef4444; --azul2:#dc2626; --ambar:#fbbf24;
     --erro:#f87171; --erro-bg:#3b1d22; --erro-brd:#7f2a33;
     --titulo:"Chakra Petch", "Segoe UI", system-ui, sans-serif;
     --corpo:"Figtree", "Segoe UI", system-ui, sans-serif;
@@ -24,25 +24,25 @@
   :focus-visible{outline:2px solid var(--ambar); outline-offset:2px;}
   [hidden]{display:none !important;}
 
-  .nav{position:sticky; top:0; z-index:5; background:rgba(10,18,34,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--linha);}
+  .nav{position:sticky; top:0; z-index:5; background:rgba(18,6,10,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--linha);}
   .nav-in{max-width:1120px; margin:0 auto; padding:0 24px; height:64px; display:flex; align-items:center; gap:28px;}
   .marca{display:flex; align-items:center; gap:10px;}
   .marca .m{width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(145deg, #60a5fa 0%, var(--azul) 45%, var(--azul2) 100%); font:700 20px var(--titulo); color:#fff;
+    background:linear-gradient(145deg, #f87171 0%, var(--azul) 45%, var(--azul2) 100%); font:700 20px var(--titulo); color:#fff;
     box-shadow:inset 0 1px 1px rgba(255,255,255,.35);}
   .marca b{font:600 17px var(--titulo); letter-spacing:.3px;}
   .links{display:flex; gap:4px;}
   .links a{padding:8px 12px; border-radius:8px; font-size:14.5px; font-weight:500; color:var(--suave);}
-  .links a:hover{color:var(--texto); background:#13213c;}
-  .links a.on{color:#fff; background:#13213c;}
+  .links a:hover{color:var(--texto); background:#240d12;}
+  .links a.on{color:#fff; background:#240d12;}
   .user{margin-left:auto; display:flex; align-items:center; gap:10px;}
   .chip{display:flex; align-items:center; gap:8px; padding:5px 12px 5px 5px; border-radius:999px; background:var(--painel);
     border:1px solid var(--linha); font-size:14px; font-weight:600;}
-  .chip i{width:26px; height:26px; border-radius:50%; background:#1d3a72; display:flex; align-items:center; justify-content:center;
-    font:700 13px var(--titulo); font-style:normal; color:#cfe0ff;}
+  .chip i{width:26px; height:26px; border-radius:50%; background:#5c1a24; display:flex; align-items:center; justify-content:center;
+    font:700 13px var(--titulo); font-style:normal; color:#ffd9dd;}
   .sair{font-size:14px; color:var(--suave); padding:8px 10px; border-radius:8px; background:none; border:none; cursor:pointer;
     font-family:inherit;}
-  .sair:hover{color:#fff; background:#13213c;}
+  .sair:hover{color:#fff; background:#240d12;}
 
   main{flex:1;}
   .wrap{max-width:1120px; margin:0 auto; padding:34px 24px 60px;}
@@ -53,11 +53,11 @@
   .bt{display:inline-flex; align-items:center; justify-content:center; gap:8px; height:44px; padding:0 18px; border-radius:11px;
     font-weight:700; font-size:14.5px; border:1px solid transparent; cursor:pointer; font-family:inherit;
     transition:background .15s, border-color .15s, filter .15s;}
-  .bt-pri{background:var(--azul2); color:#fff; box-shadow:0 8px 20px rgba(37,99,235,.35);}
-  .bt-pri:hover{background:#2f6ff0;}
+  .bt-pri{background:var(--azul2); color:#fff; box-shadow:0 8px 20px rgba(220,38,38,.35);}
+  .bt-pri:hover{background:#e23a3a;}
   .bt-pri:disabled{filter:grayscale(.4) brightness(.85); cursor:default;}
   .bt-sec{background:var(--painel); border-color:var(--linha2); color:var(--texto);}
-  .bt-sec:hover{border-color:#4a6aa3;}
+  .bt-sec:hover{border-color:#8a3c48;}
   .spin{width:15px; height:15px; border:2px solid rgba(255,255,255,.4); border-top-color:#fff; border-radius:50%;
     display:inline-block; animation:gira .7s linear infinite;}
   @keyframes gira{to{transform:rotate(360deg);}}
@@ -70,7 +70,7 @@
   .cat{display:grid; grid-template-columns:52px 1fr 110px 270px; align-items:center; gap:14px; padding:16px 20px;
     border-top:1px solid var(--linha); transition:background .15s;}
   .grupo-cab + .cat{border-top:none;}
-  .cat:hover{background:#13213c;}
+  .cat:hover{background:#240d12;}
   .ic{width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center;}
   .ic svg{width:22px; height:22px;}
   .cat b{font-size:16px;}
@@ -80,8 +80,8 @@
   .ult{display:flex; gap:10px; align-items:center; font-size:13px; color:var(--suave); min-width:0;}
   .ult div{min-width:0;}
   .ult b{display:block; color:var(--texto); font-size:13.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .av{width:34px; height:34px; border-radius:50%; background:#1d3a72; display:flex; align-items:center; justify-content:center;
-    font:700 14px var(--titulo); color:#cfe0ff; flex:none;}
+  .av{width:34px; height:34px; border-radius:50%; background:#5c1a24; display:flex; align-items:center; justify-content:center;
+    font:700 14px var(--titulo); color:#ffd9dd; flex:none;}
 
   /* categoria / tópico: barra lateral + conteúdo */
   .lay{display:grid; grid-template-columns:240px 1fr; gap:24px; align-items:start;}
@@ -91,8 +91,8 @@
   .side .gr small{display:block; font-weight:500;}
   .side .ln{display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:9px; color:var(--suave); font-size:14.5px;
     font-weight:500;}
-  .side .ln:hover{color:var(--texto); background:#111c33;}
-  .side .ln.on{background:#13213c; color:#fff;}
+  .side .ln:hover{color:var(--texto); background:#1e0b10;}
+  .side .ln.on{background:#240d12; color:#fff;}
   .side .ln i{width:9px; height:9px; border-radius:3px;}
   .side .ln span{margin-left:auto; font-size:12.5px; color:var(--apagado);}
   .side .voltar{display:flex; align-items:center; gap:6px; margin-top:16px; padding:9px 10px; color:var(--suave); font-size:14px;}
@@ -103,7 +103,7 @@
   .lt{display:grid; grid-template-columns:40px 1fr 90px 110px; gap:14px; align-items:center; padding:14px 18px;
     border-top:1px solid var(--linha); transition:background .15s;}
   .lt:first-child{border-top:none;}
-  .lt:hover{background:#13213c;}
+  .lt:hover{background:#240d12;}
   .lt b{font-size:15.5px; font-weight:600;}
   .lt small{display:flex; align-items:center; gap:8px; color:var(--suave); font-size:13px; margin-top:4px;}
   .lt .r{text-align:center; color:var(--suave); font-size:13px;}
@@ -136,30 +136,30 @@
   .form{border:1px solid var(--linha2); border-radius:16px; background:var(--painel); padding:20px 22px;}
   .form h3{margin:0 0 12px; font:600 18px var(--titulo);}
   label{display:block; font-size:13.5px; color:var(--suave); margin:12px 0 6px;}
-  input[type=text], input[type=password], select, textarea{width:100%; padding:11px 13px; border-radius:11px; background:#0a1428;
-    border:1px solid #243454; color:var(--texto); font-size:15px; outline:none; font-family:inherit;
+  input[type=text], input[type=password], select, textarea{width:100%; padding:11px 13px; border-radius:11px; background:#12050a;
+    border:1px solid #47202a; color:var(--texto); font-size:15px; outline:none; font-family:inherit;
     transition:border-color .15s, box-shadow .15s;}
   textarea{min-height:140px; resize:vertical; line-height:1.5;}
-  input:focus, select:focus, textarea:focus{border-color:var(--azul); box-shadow:0 0 0 3px rgba(59,130,246,.18);}
+  input:focus, select:focus, textarea:focus{border-color:var(--azul); box-shadow:0 0 0 3px rgba(239,68,68,.18);}
   .form-rod{display:flex; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap;}
   .form-rod .cont{margin-left:auto; font-size:12.5px; color:var(--apagado);}
   .anexos{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
   .anexo{position:relative; width:84px; height:64px; border-radius:9px; overflow:hidden; border:1px solid var(--linha);}
   .anexo img{width:100%; height:100%; object-fit:cover; display:block;}
   .anexo button{position:absolute; top:3px; right:3px; width:22px; height:22px; border-radius:6px; border:none;
-    background:rgba(10,18,34,.85); color:#fff; cursor:pointer; font-size:14px; line-height:1;}
+    background:rgba(18,6,10,.85); color:#fff; cursor:pointer; font-size:14px; line-height:1;}
   .erro{margin-top:12px; padding:10px 12px; border-radius:10px; background:var(--erro-bg); border:1px solid var(--erro-brd);
     color:var(--erro); font-size:13.5px;}
 
   /* login */
   #entrar{display:flex; align-items:center; justify-content:center; padding:64px 20px;}
-  .entrar{width:100%; max-width:400px; padding:30px; border-radius:20px; background:linear-gradient(180deg, #13213c, #0f1a31);
+  .entrar{width:100%; max-width:400px; padding:30px; border-radius:20px; background:linear-gradient(180deg, #240d12, #1a080c);
     border:1px solid var(--linha2); box-shadow:0 24px 60px rgba(0,0,0,.35);}
   .entrar h1{margin:0; font:700 28px var(--titulo);}
   .entrar .bt{width:100%; margin-top:20px; height:50px;}
 
   /* foto ampliada */
-  .zoom{position:fixed; inset:0; background:rgba(4,8,18,.9); display:none; align-items:center; justify-content:center; z-index:50;
+  .zoom{position:fixed; inset:0; background:rgba(10,3,6,.9); display:none; align-items:center; justify-content:center; z-index:50;
     padding:20px; cursor:zoom-out;}
   .zoom.show{display:flex;}
   .zoom img{max-width:100%; max-height:100%; border-radius:10px;}
@@ -180,6 +180,27 @@
     .cab{flex-direction:column; align-items:flex-start;}
   }
   @media (prefers-reduced-motion:reduce){ *{transition:none !important; animation:none !important;} }
+
+  /* (08/12) TEMA VINHO (igual ao app/launcher): fundo vinho com luz vermelha e neve, logo no hexágono dourado */
+  body{background:radial-gradient(1100px 520px at 12% -8%, rgba(153,27,27,.55) 0%, rgba(18,6,10,0) 70%),
+    radial-gradient(900px 500px at 100% 0%, rgba(76,15,23,.55) 0%, rgba(18,6,10,0) 70%), #12060a; background-attachment:fixed;}
+  body::before{content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.55;
+    background-image:radial-gradient(1.4px 1.4px at 20% 30%, rgba(255,255,255,.55) 50%, transparent 51%),
+      radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,.45) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 40% 70%, rgba(255,255,255,.4) 50%, transparent 51%),
+      radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,.45) 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 10% 85%, rgba(255,255,255,.4) 50%, transparent 51%),
+      radial-gradient(1px 1px at 55% 45%, rgba(255,255,255,.35) 50%, transparent 51%);
+    background-size:220px 190px;}
+  body > *{position:relative; z-index:1;}
+  .nav{background:linear-gradient(90deg, rgba(42,11,16,.92), rgba(23,6,9,.9)) !important; border-bottom:1px solid rgba(253,224,138,.22) !important;}
+  .marca .m, .marca-logo{position:relative; isolation:isolate; width:34px !important; height:38px !important; border-radius:0 !important;
+    clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background:linear-gradient(180deg, #fde68a, #d97706) !important; box-shadow:none !important; color:#fcd34d !important;}
+  .marca .m::before, .marca-logo::before{content:""; position:absolute; inset:3px; z-index:-1;
+    clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background:linear-gradient(180deg, #2a0b10, #170609);}
+  .marca-logo span{color:#fcd34d !important; font-size:17px !important;}
+  .marca .m{font-size:17px !important;}
 </style>
 </head>
 <body>
@@ -196,7 +217,7 @@
     <section id="entrar" hidden>
       <div class="entrar">
         <h1>Fórum</h1>
-        <p style="margin:6px 0 4px;color:var(--suave)">Entre com o mesmo usuário e senha do Meira.</p>
+        <p style="margin:6px 0 4px;color:var(--suave)">Entre com o mesmo usuário e senha do MProject.</p>
         <form id="formEntrar">
           <label for="u">Usuário</label><input type="text" id="u" autocomplete="username" required>
           <label for="s">Senha</label><input type="password" id="s" autocomplete="current-password" required>
@@ -227,15 +248,15 @@
   };
   const AREAS = [
     {nome:"Desenvolvimento", sub:"patch notes detalhado", cats:[
-      {nome:"Novidades Bot", ic:"bot", cor:"#93c5fd", fundo:"rgba(59,130,246,.16)", marca:"#60a5fa", admin:true,
-       desc:"O que mudou em cada versão do Meira."},
+      {nome:"Novidades Bot", ic:"bot", cor:"#fca5a5", fundo:"rgba(239,68,68,.16)", marca:"#f87171", admin:true,
+       desc:"O que mudou em cada versão do MProject."},
       {nome:"Novidades Hunts", ic:"hunt", cor:"#5eead4", fundo:"rgba(45,212,191,.14)", marca:"#2dd4bf", admin:true,
        desc:"Hunts novas e atualizadas na Biblioteca."}]},
     {nome:"Suporte", sub:"", cats:[
       {nome:"Bugs", ic:"bug", cor:"#fca5a5", fundo:"rgba(248,113,113,.15)", marca:"#f87171",
        desc:"Algo não funcionou? Conte o que aconteceu e mande prints."},
       {nome:"Dúvidas e Sugestões", ic:"duv", cor:"#fcd34d", fundo:"rgba(251,191,36,.14)", marca:"#fbbf24",
-       desc:"Perguntas e ideias para o Meira."},
+       desc:"Perguntas e ideias para o MProject."},
       {nome:"Pedidos", ic:"ped", cor:"#c4b5fd", fundo:"rgba(167,139,250,.16)", marca:"#a78bfa",
        desc:"Pedidos de Hunts e de funções novas."}]}
   ];
@@ -282,7 +303,7 @@
   function tag(cat){
     const c = CATS[cat] || {};
     const t = el("span", "tag", cat);
-    t.style.background = c.fundo || "#1a2a4a"; t.style.color = c.cor || "#e6edf7";
+    t.style.background = c.fundo || "#2f1218"; t.style.color = c.cor || "#f5eaeb";
     return t;
   }
 
@@ -359,7 +380,7 @@
   function telaInicio(){
     const app = $("app"); app.innerHTML = "";
     const cab = el("div", "cab");
-    const t = el("div"); t.appendChild(el("h1", "", "Fórum")); t.appendChild(el("p", "", "Novidades do Meira, bugs, dúvidas e pedidos."));
+    const t = el("div"); t.appendChild(el("h1", "", "Fórum")); t.appendChild(el("p", "", "Novidades do MProject, bugs, dúvidas e pedidos."));
     cab.appendChild(t);
     const novo = el("a", "bt bt-pri", "+ Novo tópico"); novo.href = "#novo";
     cab.appendChild(novo);
