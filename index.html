@@ -217,6 +217,8 @@
   .mm-arte-caixa{position:relative;}
   .mm-arte.clica{cursor:pointer;}
   .mm-arte .mm-play{transition:transform .25s ease; transform-origin:213px 156px;}
+  .mm-arte .mm-pulso{transform-origin:213px 156px; opacity:0; animation:mmPulso 2.4s ease-out infinite;}
+  @keyframes mmPulso{0%{transform:scale(1); opacity:.7;} 70%{transform:scale(1.45); opacity:0;} 100%{opacity:0;}}
   .mm-arte.clica:hover .mm-play, .mm-arte.clica:focus-visible .mm-play{transform:scale(1.12);}
   .mm-arte:focus{outline:none;}
   .mm-arte.clica:focus-visible{filter:drop-shadow(0 18px 40px rgba(0,0,0,.45)) drop-shadow(0 0 18px rgba(253,224,138,.45));}
@@ -378,6 +380,13 @@
             <g opacity=".55" fill="#f5eaeb"><rect x="42" y="64" width="342" height="8"/><rect x="42" y="240" width="342" height="8"/></g>
             <g fill="#14060a"><rect x="52" y="66" width="14" height="4" rx="1"/><rect x="80" y="66" width="14" height="4" rx="1"/><rect x="108" y="66" width="14" height="4" rx="1"/><rect x="136" y="66" width="14" height="4" rx="1"/><rect x="164" y="66" width="14" height="4" rx="1"/><rect x="192" y="66" width="14" height="4" rx="1"/><rect x="220" y="66" width="14" height="4" rx="1"/><rect x="248" y="66" width="14" height="4" rx="1"/><rect x="276" y="66" width="14" height="4" rx="1"/><rect x="304" y="66" width="14" height="4" rx="1"/><rect x="332" y="66" width="14" height="4" rx="1"/><rect x="360" y="66" width="14" height="4" rx="1"/>
               <rect x="52" y="242" width="14" height="4" rx="1"/><rect x="80" y="242" width="14" height="4" rx="1"/><rect x="108" y="242" width="14" height="4" rx="1"/><rect x="136" y="242" width="14" height="4" rx="1"/><rect x="164" y="242" width="14" height="4" rx="1"/><rect x="192" y="242" width="14" height="4" rx="1"/><rect x="220" y="242" width="14" height="4" rx="1"/><rect x="248" y="242" width="14" height="4" rx="1"/><rect x="276" y="242" width="14" height="4" rx="1"/><rect x="304" y="242" width="14" height="4" rx="1"/><rect x="332" y="242" width="14" height="4" rx="1"/><rect x="360" y="242" width="14" height="4" rx="1"/></g>
+            <!-- (09/12) chamada para o play: logo M + "Veja como funciona" -->
+            <g class="mm-chamada">
+              <path d="M152 85 l7 4 v8 l-7 4 l-7 -4 v-8 z" fill="url(#mmVerm)"/>
+              <text x="152" y="96.2" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="8.5" fill="#fff">M</text>
+              <text x="166" y="97.5" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="13" fill="#fde68a">Veja como funciona</text>
+            </g>
+            <circle class="mm-pulso" cx="213" cy="156" r="40" fill="none" stroke="#fde68a" stroke-width="2"/>
             <g class="mm-play"><circle cx="213" cy="156" r="40" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/>
             <path d="M201 136 L233 156 L201 176 Z" fill="#fff"/></g>
             <rect x="70" y="214" width="286" height="5" rx="2.5" fill="rgba(255,255,255,.18)"/>
