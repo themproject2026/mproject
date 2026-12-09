@@ -186,6 +186,34 @@
     clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background:linear-gradient(180deg, #2a0b10, #170609);
     font:700 28px var(--titulo); color:#fcd34d;}
   .entrar h1{margin-top:26px !important;}
+  /* (09/12) NOVIDADE: Mini Meira (todos veem; baixar só VIP Ouro e admin) */
+  .mm{position:relative; display:grid; grid-template-columns:1.05fr 1fr; gap:28px; align-items:center; overflow:hidden;
+    margin:6px 0 34px; padding:30px 34px; border-radius:22px; border:1px solid rgba(253,224,138,.35);
+    background:radial-gradient(520px 300px at 85% 30%, rgba(220,38,38,.35), transparent 70%),
+      radial-gradient(420px 260px at 0% 100%, rgba(127,29,29,.45), transparent 70%), linear-gradient(160deg, #2a0b10, #14060a);
+    box-shadow:0 26px 60px rgba(0,0,0,.45), 0 0 60px rgba(220,38,38,.10);}
+  .mm-selo{display:inline-flex; align-items:center; gap:7px; padding:6px 13px; border-radius:999px;
+    font:700 13px var(--titulo); letter-spacing:.6px; color:#3b1d04; background:linear-gradient(180deg, #fde68a, #f59e0b);
+    box-shadow:0 0 0 1px rgba(255,247,200,.6), 0 8px 22px rgba(245,158,11,.35); transform:rotate(-2deg);}
+  .mm-selo svg{width:15px; height:15px;}
+  .mm h2{display:flex; align-items:center; gap:14px; margin:16px 0 6px; font:700 clamp(30px, 3.6vw, 42px)/1 var(--titulo);}
+  .mm-hex{flex:none; width:46px; height:52px; display:grid; place-items:center; color:#fff; font:700 22px var(--titulo);
+    clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background:linear-gradient(180deg, #ef4444, #991b1b);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.2);}
+  .mm-lead{margin:0 0 10px; font:600 19px/1.35 var(--titulo); color:#fde68a;}
+  .mm p.mm-txt{margin:0 0 16px; max-width:56ch; font-size:15.5px; line-height:1.6; color:#e9d5d7;}
+  .mm ul{list-style:none; margin:0 0 22px; padding:0; display:grid; gap:9px;}
+  .mm li{display:flex; align-items:center; gap:10px; font-size:15px; color:#f5eaeb;}
+  .mm li svg{flex:none; width:20px; height:20px; color:#fbbf24;}
+  .mm-acao{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+  .mm-bt{display:inline-flex; align-items:center; gap:9px; padding:13px 22px; border-radius:13px; font:700 15px var(--titulo);
+    text-decoration:none; color:#fff; background:linear-gradient(180deg, #ef4444, #b91c1c); box-shadow:0 10px 26px rgba(220,38,38,.38);
+    border:0; cursor:pointer;}
+  .mm-bt[aria-disabled="true"]{cursor:default; opacity:.75; box-shadow:none;}
+  .mm-bt svg{width:18px; height:18px;}
+  .mm-nota{font-size:13px; color:#bfa3a8;}
+  .mm-arte{width:100%; height:auto; display:block; filter:drop-shadow(0 18px 40px rgba(0,0,0,.45));}
+  @media (max-width:860px){ .mm{grid-template-columns:1fr; padding:24px;} .mm-arte{max-width:460px; margin:0 auto;} }
   /* (08/12) TEMA VINHO (igual ao app/launcher): fundo vinho com luz vermelha e neve, logo no hexágono dourado */
   body{background:radial-gradient(1100px 520px at 12% -8%, rgba(153,27,27,.55) 0%, rgba(18,6,10,0) 70%),
     radial-gradient(900px 500px at 100% 0%, rgba(76,15,23,.55) 0%, rgba(18,6,10,0) 70%), #12060a; background-attachment:fixed;}
@@ -306,6 +334,67 @@
         </aside>
       </section>
 
+      <!-- (09/12) NOVIDADE: Mini Meira -->
+      <section class="mm" aria-labelledby="mmTitulo">
+        <div>
+          <span class="mm-selo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.6L21 9.3l-5 4.4 1.5 6.8L12 17l-5.5 3.5L8 13.7 3 9.3l6.4-.7z"/></svg>NOVIDADE!</span>
+          <h2 id="mmTitulo"><span class="mm-hex" aria-hidden="true">M</span>Mini Meira</h2>
+          <p class="mm-lead">Uma nova maneira de automatizar a sua Hunt.</p>
+          <p class="mm-txt">Com o Mini Meira, a automação roda numa janela separada. Enquanto a sua Hunt segue sozinha, o PC fica livre para você assistir filmes e séries ou jogar outros jogos.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="10" rx="2"/><rect x="10" y="10" width="11" height="9" rx="2"/></svg>Sua Hunt numa janela separada</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Filmes, séries e outros jogos ao mesmo tempo</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Exclusivo VIP Ouro</li>
+          </ul>
+          <div class="mm-acao">
+            <a class="mm-bt" id="mmBaixar" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="mmBtTxt">Em breve</span></a>
+            <span class="mm-nota" id="mmNota">O download sai em breve aqui no portal.</span>
+          </div>
+        </div>
+        <svg class="mm-arte" viewBox="0 0 520 380" role="img" aria-label="Um monitor passando um filme e, ao lado, a janela do Mini Meira com o bot rodando a Hunt">
+            <defs>
+              <linearGradient id="mmTela" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a1018"/><stop offset="1" stop-color="#14060a"/></linearGradient>
+              <linearGradient id="mmOuro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+              <linearGradient id="mmVerm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/></linearGradient>
+              <radialGradient id="mmLuz" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ef4444" stop-opacity=".45"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/></radialGradient>
+              <linearGradient id="mmMapa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3a1f"/><stop offset="1" stop-color="#122412"/></linearGradient>
+            </defs>
+            <ellipse cx="230" cy="190" rx="230" ry="160" fill="url(#mmLuz)"/>
+            <!-- monitor com o filme -->
+            <rect x="28" y="40" width="370" height="232" rx="16" fill="#0d0507" stroke="#5c2a32" stroke-width="2"/>
+            <rect x="42" y="54" width="342" height="204" rx="9" fill="url(#mmTela)"/>
+            <g opacity=".55" fill="#f5eaeb"><rect x="42" y="64" width="342" height="8"/><rect x="42" y="240" width="342" height="8"/></g>
+            <g fill="#14060a"><rect x="52" y="66" width="14" height="4" rx="1"/><rect x="80" y="66" width="14" height="4" rx="1"/><rect x="108" y="66" width="14" height="4" rx="1"/><rect x="136" y="66" width="14" height="4" rx="1"/><rect x="164" y="66" width="14" height="4" rx="1"/><rect x="192" y="66" width="14" height="4" rx="1"/><rect x="220" y="66" width="14" height="4" rx="1"/><rect x="248" y="66" width="14" height="4" rx="1"/><rect x="276" y="66" width="14" height="4" rx="1"/><rect x="304" y="66" width="14" height="4" rx="1"/><rect x="332" y="66" width="14" height="4" rx="1"/><rect x="360" y="66" width="14" height="4" rx="1"/>
+              <rect x="52" y="242" width="14" height="4" rx="1"/><rect x="80" y="242" width="14" height="4" rx="1"/><rect x="108" y="242" width="14" height="4" rx="1"/><rect x="136" y="242" width="14" height="4" rx="1"/><rect x="164" y="242" width="14" height="4" rx="1"/><rect x="192" y="242" width="14" height="4" rx="1"/><rect x="220" y="242" width="14" height="4" rx="1"/><rect x="248" y="242" width="14" height="4" rx="1"/><rect x="276" y="242" width="14" height="4" rx="1"/><rect x="304" y="242" width="14" height="4" rx="1"/><rect x="332" y="242" width="14" height="4" rx="1"/><rect x="360" y="242" width="14" height="4" rx="1"/></g>
+            <circle cx="213" cy="156" r="40" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/>
+            <path d="M201 136 L233 156 L201 176 Z" fill="#fff"/>
+            <rect x="70" y="214" width="286" height="5" rx="2.5" fill="rgba(255,255,255,.18)"/>
+            <rect x="70" y="214" width="170" height="5" rx="2.5" fill="url(#mmVerm)"/>
+            <circle cx="240" cy="216.5" r="6" fill="#fff"/>
+            <path d="M190 272 h46 l10 34 h-66 z" fill="#1a080c"/><rect x="150" y="304" width="126" height="10" rx="5" fill="#1a080c"/>
+            <!-- pipoca -->
+            <g transform="translate(60 286)"><path d="M0 8 h40 l-6 52 h-28 z" fill="#f5eaeb"/><path d="M8 8 l3 52 M20 8 v52 M32 8 l-3 52" stroke="#dc2626" stroke-width="5"/>
+              <circle cx="6" cy="6" r="8" fill="#fef3c7"/><circle cx="18" cy="0" r="9" fill="#fde68a"/><circle cx="31" cy="4" r="8" fill="#fef3c7"/><circle cx="40" cy="9" r="6" fill="#fde68a"/></g>
+            <!-- janela do Mini Meira com o bot -->
+            <g transform="translate(286 150) rotate(3)">
+              <rect x="0" y="0" width="210" height="170" rx="14" fill="#1e0b10" stroke="url(#mmOuro)" stroke-width="2.5"/>
+              <rect x="0" y="0" width="210" height="34" rx="14" fill="#2a0b10"/><rect x="0" y="20" width="210" height="14" fill="#2a0b10"/>
+              <path d="M24 9 l9 5 v10 l-9 5 l-9 -5 v-10 z" fill="url(#mmVerm)"/><text x="24" y="22" text-anchor="middle" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="10" fill="#fff">M</text>
+              <text x="40" y="22" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="12" fill="#f5eaeb">Mini Meira</text>
+              <circle cx="192" cy="17" r="4" fill="#34d399"/>
+              <rect x="12" y="44" width="186" height="96" rx="8" fill="url(#mmMapa)"/>
+              <g fill="#2f5a2f"><rect x="22" y="54" width="30" height="18" rx="3"/><rect x="138" y="58" width="44" height="22" rx="3"/><rect x="40" y="104" width="38" height="22" rx="3"/><rect x="130" y="104" width="50" height="24" rx="3"/></g>
+              <path d="M34 120 H70 V64 H122 V96 H170" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+              <g fill="#1e0b10" stroke="#fbbf24" stroke-width="2.5"><circle cx="34" cy="120" r="5"/><circle cx="70" cy="64" r="5"/><circle cx="122" cy="96" r="5"/><circle cx="170" cy="96" r="5"/></g>
+              <circle cx="122" cy="64" r="7" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+              <rect x="12" y="148" width="92" height="12" rx="6" fill="rgba(52,211,153,.15)"/><circle cx="21" cy="154" r="3" fill="#34d399"/>
+              <text x="28" y="158" font-family="Figtree, sans-serif" font-weight="700" font-size="9" fill="#86efac">Hunt rodando</text>
+            </g>
+            <!-- brilhos -->
+            <g fill="#fde68a"><path d="M470 60 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"/><path d="M430 110 l2.5 6 l6 2.5 l-6 2.5 l-2.5 6 l-2.5 -6 l-6 -2.5 l6 -2.5 z" opacity=".8"/><circle cx="500" cy="130" r="3" opacity=".7"/></g>
+          </svg>
+      </section>
+
       <section class="sec">
         <h2>Comece por aqui</h2>
         <div class="grade">
@@ -394,6 +483,8 @@
       '</g></g></svg>';
   }
 
+  const MINI_MEIRA_URL = "";
+  document.addEventListener("click", (ev) => { const b = ev.target.closest && ev.target.closest('#mmBaixar[aria-disabled="true"]'); if(b) ev.preventDefault(); });  // (09/12) link do instalador do Mini Meira (vazio = botão "Em breve")
   function abrirPainel(usuario, validade, vip, expirado, semVip){
     $("nome").textContent = usuario;
     $("nick").textContent = usuario;
@@ -414,6 +505,18 @@
     $("vipNome").style.color = v[3];
     $("vipTr").innerHTML = trofeuSvg(vip in VIPS ? vip : "bronze");
     $("baixar").setAttribute("href", DOWNLOAD_URL);
+    // (09/12) Mini Meira: baixar só VIP Ouro e admin (diamante) com VIP ativo; instalador ainda não publicado = "Em breve"
+    const mmOuro = (vip === "ouro" || vip === "diamante") && !expirado && !semVip;
+    const mmB = $("mmBaixar");
+    if(mmOuro){
+      if(MINI_MEIRA_URL){ mmB.href = MINI_MEIRA_URL; mmB.removeAttribute("aria-disabled"); $("mmBtTxt").textContent = "Baixar Mini Meira";
+                          $("mmNota").textContent = "Instalador para Windows 10 e 11."; }
+      else { mmB.href = "#"; mmB.setAttribute("aria-disabled", "true"); $("mmBtTxt").textContent = "Em breve";
+             $("mmNota").textContent = "O download sai em breve aqui no portal."; }
+    }else{
+      mmB.href = "loja/"; mmB.removeAttribute("aria-disabled"); $("mmBtTxt").textContent = "Quero o VIP Ouro";
+      $("mmNota").textContent = "O Mini Meira é exclusivo para quem tem VIP Ouro.";
+    }
     $("situacao").textContent = expirado ? "Vencida" : "Ativa";
     $("situacao").className = expirado ? "venc" : "";
     // (08/12) conta criada pelo site que ainda não comprou VIP
