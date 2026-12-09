@@ -12,7 +12,7 @@
     "150-250": 10,
     "250+": 15
   },
-  "atualizado": "2026-12-08T18:37:43",
+  "atualizado": "2026-12-09T08:54:51",
   "hunts": [
     {
       "id": "i_pikachu",
@@ -81,6 +81,20 @@
       "video": "",
       "hunt_id": "dc55b772-2708-4b32-bda4-f52e20304576",
       "autor": "",
+      "img_na_hunt": true,
+      "preco": 15
+    },
+    {
+      "id": "infer",
+      "nome": "(i)Fire",
+      "detalhes": "10 lures",
+      "area": "250+",
+      "texto": "",
+      "arquivo": "hunts/infer.json",
+      "imagem": "hunts/infer.png",
+      "video": "",
+      "hunt_id": "f41955da-12f3-4327-b566-cd8565e236cd",
+      "autor": "matapato",
       "img_na_hunt": true,
       "preco": 15
     }
