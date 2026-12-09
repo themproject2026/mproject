@@ -492,7 +492,7 @@
       '</g></g></svg>';
   }
 
-  const MINI_MEIRA_URL = "";
+  const MINI_MEIRA_URL = "downloads/MiniMeira_Instalador.exe";  // (09/12) instalador publicado (Inno Setup, 29 MB)
   document.addEventListener("click", (ev) => { const b = ev.target.closest && ev.target.closest('#mmBaixar[aria-disabled="true"]'); if(b) ev.preventDefault(); });  // (09/12) link do instalador do Mini Meira (vazio = botão "Em breve")
   function abrirPainel(usuario, validade, vip, expirado, semVip){
     $("nome").textContent = usuario;
@@ -518,12 +518,12 @@
     const mmOuro = (vip === "ouro" || vip === "diamante") && !expirado && !semVip;
     const mmB = $("mmBaixar");
     if(mmOuro){
-      if(MINI_MEIRA_URL){ mmB.href = MINI_MEIRA_URL; mmB.removeAttribute("aria-disabled"); $("mmBtTxt").textContent = "Baixar Mini Meira";
-                          $("mmNota").textContent = "Instalador para Windows 10 e 11."; }
+      if(MINI_MEIRA_URL){ mmB.href = MINI_MEIRA_URL; mmB.setAttribute("download", "Instalar Mini Meira.exe"); mmB.removeAttribute("aria-disabled"); $("mmBtTxt").textContent = "Baixar Mini Meira";
+                          $("mmNota").textContent = "Instalador para Windows 10 e 11 (29 MB)."; }
       else { mmB.href = "#"; mmB.setAttribute("aria-disabled", "true"); $("mmBtTxt").textContent = "Em breve";
              $("mmNota").textContent = "O download sai em breve aqui no portal."; }
     }else{
-      mmB.href = "loja/"; mmB.removeAttribute("aria-disabled"); $("mmBtTxt").textContent = "Quero o VIP Ouro";
+      mmB.href = "loja/"; mmB.removeAttribute("aria-disabled"); mmB.removeAttribute("download"); $("mmBtTxt").textContent = "Quero o VIP Ouro";
       $("mmNota").textContent = "O Mini Meira é exclusivo para quem tem VIP Ouro.";
     }
     $("situacao").textContent = expirado ? "Vencida" : "Ativa";
