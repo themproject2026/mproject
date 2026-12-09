@@ -12,7 +12,7 @@
     "150-250": 10,
     "250+": 15
   },
-  "atualizado": "2026-12-09T09:05:26",
+  "atualizado": "2026-12-09T09:19:10",
   "hunts": [
     {
       "id": "i_pikachu",
@@ -95,6 +95,20 @@
       "video": "",
       "hunt_id": "f41955da-12f3-4327-b566-cd8565e236cd",
       "autor": "matapato",
+      "img_na_hunt": true,
+      "preco": 10
+    },
+    {
+      "id": "raichusafe",
+      "nome": "(i)Eletrica",
+      "detalhes": "10 lures",
+      "area": "150-250",
+      "texto": "",
+      "arquivo": "hunts/raichusafe.json",
+      "imagem": "hunts/artes/eletrica.png",
+      "video": "",
+      "hunt_id": "1ac6d89a-822b-4bf8-8702-b5d980df2e2e",
+      "autor": "protyxpp",
       "img_na_hunt": true,
       "preco": 10
     }
