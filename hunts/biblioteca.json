@@ -88,7 +88,7 @@
       "id": "infer",
       "nome": "(i)Fire",
       "detalhes": "10 lures",
-      "area": "250+",
+      "area": "150-250",
       "texto": "",
       "arquivo": "hunts/infer.json",
       "imagem": "hunts/infer.png",
@@ -96,7 +96,7 @@
       "hunt_id": "f41955da-12f3-4327-b566-cd8565e236cd",
       "autor": "matapato",
       "img_na_hunt": true,
-      "preco": 15
+      "preco": 10
     }
   ]
 }
