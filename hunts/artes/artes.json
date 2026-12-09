@@ -1,0 +1,14 @@
+{
+  "versao": 1,
+  "descricao": "Artes prontas da Biblioteca (o Painel escolhe sozinho pelo nome da Hunt; nunca o mini mapa)",
+  "artes": [
+    {"id": "eletrica", "nome": "Elétrica", "arquivo": "hunts/artes/eletrica.png",
+     "palavras": ["eletric", "electric", "eletrica", "thunder", "trovao", "pikachu", "raichu", "jolteon", "magnemite", "magneton", "voltorb", "electrode", "electabuzz", "ampharos", "mareep", "zapdos"]},
+    {"id": "fogo", "nome": "Fogo", "arquivo": "hunts/artes/fogo.png",
+     "palavras": ["fire", "fogo", "infer", "inferno", "flame", "chama", "magma", "lava", "charmander", "charmeleon", "charizard", "vulpix", "ninetales", "growlithe", "arcanine", "ponyta", "rapidash", "magmar", "flareon", "moltres", "cyndaquil", "typhlosion", "slugma", "houndour", "houndoom"]},
+    {"id": "grama", "nome": "Grama", "arquivo": "hunts/artes/grama.png",
+     "palavras": ["grass", "grama", "planta", "plant", "folha", "leaf", "bulbasaur", "ivysaur", "venusaur", "oddish", "gloom", "vileplume", "bellsprout", "tangela", "chikorita", "bayleef", "meganium", "exeggcute", "exeggutor", "sunkern", "hoppip"]},
+    {"id": "pedra", "nome": "Pedra", "arquivo": "hunts/artes/pedra.png",
+     "palavras": ["golem", "rock", "pedra", "rocha", "stone", "terra", "ground", "geodude", "graveler", "onix", "steelix", "rhyhorn", "rhydon", "sandshrew", "sandslash", "diglett", "dugtrio", "cubone", "marowak", "kabuto", "omanyte", "aerodactyl", "sudowoodo", "larvitar", "tyranitar"]}
+  ]
+}
