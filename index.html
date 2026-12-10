@@ -186,6 +186,20 @@
     clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background:linear-gradient(180deg, #2a0b10, #170609);
     font:700 28px var(--titulo); color:#fcd34d;}
   .entrar h1{margin-top:26px !important;}
+  /* (10/12) Ferramentas: secao so do admin (escondida para os outros; os arquivos sao publicos) */
+  .adm-sel{display:inline-block; margin-left:10px; padding:3px 10px; border-radius:999px; vertical-align:middle;
+    font:700 11px var(--titulo); letter-spacing:.5px; color:#083344; background:linear-gradient(180deg, #cffafe, #22b8cf);}
+  .adm-lista{display:grid; grid-template-columns:repeat(2, 1fr); gap:12px;}
+  .adm-item{display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:14px; background:var(--painel);
+    border:1px solid var(--linha);}
+  .adm-item div{flex:1; min-width:0;}
+  .adm-item h3{margin:0 0 3px; font:600 15px var(--titulo);}
+  .adm-item p{margin:0; font-size:13px; color:#a8a29e; line-height:1.4;}
+  .adm-bt{flex:none; display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border-radius:10px;
+    font:600 13px var(--titulo); color:#fff; background:#7a1f2b; border:1px solid #9b2c3a; text-decoration:none;}
+  .adm-bt:hover{background:#952636;}
+  .adm-bt svg{width:15px; height:15px;}
+  @media (max-width:860px){ .adm-lista{grid-template-columns:1fr;} }
   /* (09/12) NOVIDADE: Mini Meira (todos veem; baixar só VIP Ouro e admin) */
   .mm{position:relative; display:grid; grid-template-columns:.92fr 1.18fr; gap:24px; align-items:center; overflow:hidden;
     width:min(1072px, calc(100% - 48px)); margin:6px auto 34px; padding:30px 34px; border-radius:22px; border:1px solid var(--linha2);
@@ -413,6 +427,20 @@
           <a class="bloco k3" href="forum/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><h3>Fórum</h3><p>Novidades do MProject e das Hunts, bugs, dúvidas e pedidos, com fotos.</p><span class="ir">Abrir o Fórum <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         </div>
       </section>
+      <section class="sec" id="admFerr" hidden>
+        <h2>Ferramentas<span class="adm-sel">SÓ ADMIN</span></h2>
+        <div class="adm-lista">
+          <div class="adm-item"><div><h3>Otimizar PC</h3><p>Desliga widgets, Edge em segundo plano, OneDrive, Vincular ao Celular e Discord ao iniciar. Grava um backup para desfazer.</p></div><a class="adm-bt" href="downloads/ferramentas/otimizar_pc.bat" download="Otimizar PC.bat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar</a></div>
+          <div class="adm-item"><div><h3>Desfazer otimização</h3><p>Volta o que o Otimizar PC mudou, usando o backup que ele gravou.</p></div><a class="adm-bt" href="downloads/ferramentas/desfazer_otimizacao.bat" download="Desfazer otimizacao.bat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar</a></div>
+          <div class="adm-item"><div><h3>Suspender Windows Update</h3><p>Pausa as atualizações do Windows (o antivírus continua atualizando).</p></div><a class="adm-bt" href="downloads/ferramentas/suspender_windows_update.bat" download="Suspender Windows Update.bat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar</a></div>
+          <div class="adm-item"><div><h3>Retomar Windows Update</h3><p>Libera as atualizações do Windows de novo.</p></div><a class="adm-bt" href="downloads/ferramentas/retomar_windows_update.bat" download="Retomar Windows Update.bat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar</a></div>
+          <div class="adm-item"><div><h3>Defender por tempo limitado</h3><p>Desliga a proteção em tempo real do Defender por até 1 semana e religa sozinho (para testes de desempenho).</p></div><a class="adm-bt" href="downloads/ferramentas/defender_teste.bat" download="defender_teste.bat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar</a></div>
+          <div class="adm-item"><div><h3>Sessão sempre ligada</h3><p>Rodar dentro de cada sessão já existente: sem suspender, sem desligar a tela e sem tela de bloqueio.</p></div><a class="adm-bt" href="downloads/ferramentas/sessao_sempre_ligada.bat" download="Sessao sempre ligada.bat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar</a></div>
+          <div class="adm-item"><div><h3>Nova identidade</h3><p>Nome do PC, usuário, MachineGuid e serial do disco novos numa cópia. Precisa do VolumeId (Sysinternals) na mesma pasta.</p></div><a class="adm-bt" href="downloads/ferramentas/nova_identidade.bat" download="Nova identidade.bat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar</a></div>
+          <div class="adm-item"><div><h3>Preparar para o Mini Meira</h3><p>Rodar dentro da sessão já existente: liga a Área de Trabalho Remota, libera a porta e marca a rede como Privada.</p></div><a class="adm-bt" href="downloads/ferramentas/preparar_sessao_mini_meira.bat" download="Preparar sessao para o Mini Meira.bat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar</a></div>
+          <div class="adm-item"><div><h3>VolumeId (Sysinternals)</h3><p>Ferramenta oficial da Microsoft usada pelo Nova identidade. Baixe e deixe o Volumeid64.exe na mesma pasta do BAT.</p></div><a class="adm-bt" href="https://download.sysinternals.com/files/VolumeId.zip" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar</a></div>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -526,6 +554,7 @@
       mmB.href = "loja/"; mmB.removeAttribute("aria-disabled"); mmB.removeAttribute("download"); $("mmBtTxt").textContent = "Quero o VIP Ouro";
       $("mmNota").textContent = "O Mini Meira é exclusivo para quem tem VIP Ouro.";
     }
+    $("admFerr").hidden = vip !== "diamante";   // (10/12) Ferramentas: so o admin ve a secao
     $("situacao").textContent = expirado ? "Vencida" : "Ativa";
     $("situacao").className = expirado ? "venc" : "";
     // (08/12) conta criada pelo site que ainda não comprou VIP
