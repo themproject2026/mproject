@@ -11,7 +11,7 @@ REM   - numero de serie novo do volume C: (VolumeID da Microsoft/Sysinternals,
 REM     Volumeid64.exe na mesma pasta deste BAT ou na pasta compartilhada;
 REM     se nao achar, baixa sozinho do site da Microsoft)
 REM     Download manual: https://learn.microsoft.com/sysinternals/downloads/volumeid
-REM  Nao roda fora de VM do VMware (protege o PC principal).
+REM  Nao roda no PC principal MARVEL (protecao); nos outros PCs e VMs roda.
 REM  Grava log em C:\Users\Public\nova_identidade_log.txt
 REM ============================================================
 
@@ -32,11 +32,10 @@ $ErrorActionPreference = 'Continue'
 $log = 'C:\Users\Public\nova_identidade_log.txt'
 function Log([string]$t){ Add-Content -LiteralPath $log -Value ((Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ' ' + $t); Write-Host $t }
 
-$cs = Get-CimInstance Win32_ComputerSystem
-if ($cs.Manufacturer -notmatch 'VMware') {
+if ($env:COMPUTERNAME -eq 'MARVEL') {
   Write-Host ''
-  Write-Host ('  PARADO: este PC nao e uma VM do VMware (fabricante: ' + $cs.Manufacturer + ').')
-  Write-Host '  Este BAT so deve rodar dentro de uma VM clonada. Nada foi alterado.'
+  Write-Host '  PARADO: este e o PC principal (MARVEL). Este BAT nao roda nele.'
+  Write-Host '  Nada foi alterado.'
   return
 }
 
