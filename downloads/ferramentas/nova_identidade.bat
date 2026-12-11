@@ -8,7 +8,9 @@ REM   - nome de computador novo
 REM   - ID novo do Windows Update
 REM   - (opcional) nome novo da conta de usuario atual
 REM   - numero de serie novo do volume C: (VolumeID da Microsoft/Sysinternals,
-REM     Volumeid64.exe na mesma pasta deste BAT ou na pasta compartilhada)
+REM     Volumeid64.exe na mesma pasta deste BAT ou na pasta compartilhada;
+REM     se nao achar, baixa sozinho do site da Microsoft)
+REM     Download manual: https://learn.microsoft.com/sysinternals/downloads/volumeid
 REM  Nao roda fora de VM do VMware (protege o PC principal).
 REM  Grava log em C:\Users\Public\nova_identidade_log.txt
 REM ============================================================
@@ -89,6 +91,24 @@ $vid = $null
 foreach ($c in @((Join-Path (Split-Path -Parent $env:NI_BAT) 'Volumeid64.exe'), '\\vmware-host\Shared Folders\otimizacoes\Volumeid64.exe')) {
   if (Test-Path -LiteralPath $c) { $vid = $c; break }
 }
+if (-not $vid) {
+  # nao achou: baixa o oficial da Microsoft (Sysinternals)
+  Log '[INFO] Volumeid64.exe nao encontrado: baixando do site da Microsoft (download.sysinternals.com)...'
+  try {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    $zip = Join-Path $env:TEMP 'VolumeId.zip'
+    $dirZip = Join-Path $env:TEMP 'VolumeId_mp'
+    Invoke-WebRequest -Uri 'https://download.sysinternals.com/files/VolumeId.zip' -OutFile $zip -UseBasicParsing -ErrorAction Stop
+    if (Test-Path -LiteralPath $dirZip) { Remove-Item -LiteralPath $dirZip -Recurse -Force -ErrorAction SilentlyContinue }
+    Expand-Archive -LiteralPath $zip -DestinationPath $dirZip -Force -ErrorAction Stop
+    $baixado = Join-Path $dirZip 'Volumeid64.exe'
+    if (-not (Test-Path -LiteralPath $baixado)) { throw 'Volumeid64.exe nao veio dentro do zip' }
+    Log '[OK] Volumeid64.exe baixado'
+    $vid = $baixado
+    try { Copy-Item -LiteralPath $baixado -Destination (Join-Path (Split-Path -Parent $env:NI_BAT) 'Volumeid64.exe') -Force -ErrorAction Stop; Log '[OK] copia do Volumeid64.exe guardada ao lado do BAT' } catch {}
+    Remove-Item -LiteralPath $zip -Force -ErrorAction SilentlyContinue
+  } catch { Log ('[ERRO] download do Volumeid64.exe: ' + $_.Exception.Message + ' (sem internet? baixe em https://learn.microsoft.com/sysinternals/downloads/volumeid)') }
+}
 if ($vid) {
   $tmp = Join-Path $env:TEMP 'Volumeid64.exe'
   Copy-Item -LiteralPath $vid -Destination $tmp -Force
@@ -97,7 +117,7 @@ if ($vid) {
   if ($saida -match 'updated') { Log ("[OK] Serie do volume C: $serieAntes -> $serieNova (vale depois de reiniciar)") }
   else { Log ("[ERRO] Serie do volume C: " + $saida.Trim()) }
   Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
-} else { Log '[AVISO] Volumeid64.exe nao encontrado: serie do C: nao foi trocada (copie ele junto com este BAT)' }
+} else { Log '[AVISO] Volumeid64.exe nao encontrado nem baixado: serie do C: nao foi trocada (baixe em https://learn.microsoft.com/sysinternals/downloads/volumeid e coloque junto com este BAT)' }
 
 # nome da conta de usuario (a pasta C:\Users\<antigo> continua com o nome antigo: trocar a pasta pode quebrar a conta)
 if ($usuario -and $usuario -ne $usuarioAntes) {
