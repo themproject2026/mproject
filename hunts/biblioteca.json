@@ -119,11 +119,11 @@
       "area": "150-250",
       "texto": "",
       "arquivo": "hunts/walren_novo.json",
-      "imagem": "",
+      "imagem": "hunts/artes/gelo.png",
       "video": "",
       "hunt_id": "42b34ba7-b10e-4e4a-8a4e-cbae09e9cacc",
       "autor": "matapato",
-      "img_na_hunt": false,
+      "img_na_hunt": true,
       "preco": 10
     }
   ]
