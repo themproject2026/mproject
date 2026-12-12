@@ -191,6 +191,7 @@
     font:700 11px var(--titulo); letter-spacing:.5px; color:#083344; background:linear-gradient(180deg, #cffafe, #22b8cf);}
   .adm-lista{display:grid; grid-template-columns:repeat(2, 1fr); gap:12px;}
   .adm-lista[hidden]{display:none;}
+  .adm-item[hidden],.adm-aba[hidden]{display:none;}
   .adm-abas{display:flex; gap:8px; margin:0 0 14px;}
   .adm-aba{padding:8px 16px; border-radius:999px; border:1px solid rgba(255,255,255,.12); background:transparent;
     color:#a8a29e; font:600 14px var(--titulo); cursor:pointer;}
@@ -434,7 +435,7 @@
         </div>
       </section>
       <section class="sec" id="admFerr" hidden>
-        <h2>Ferramentas<span class="adm-sel">SÓ ADMIN</span></h2>
+        <h2>Ferramentas<span class="adm-sel" id="admSel">SÓ ADMIN</span></h2>
         <div class="adm-abas" role="tablist">
           <button type="button" class="adm-aba ativa" role="tab" aria-selected="true" data-aba="admOti">Otimizações</button>
           <button type="button" class="adm-aba" role="tab" aria-selected="false" data-aba="admRev">Reversões</button>
@@ -540,6 +541,10 @@
       '</g></g></svg>';
   }
 
+  // (12/12) Ferramentas liberadas para logins que nao sao admin: login em minusculas -> arquivos (nome do arquivo do Baixar)
+  const FERR_LIBERADAS = {
+    "jvzin": ["otimizar_pc.bat", "desfazer_otimizacao.bat"]   // BAT 02 (OneDrive) + reversao
+  };
   const MINI_MEIRA_URL = "downloads/MiniMeira_Instalador.exe";  // (09/12) instalador publicado (Inno Setup, 29 MB)
   document.addEventListener("click", (ev) => { const b = ev.target.closest && ev.target.closest('#mmBaixar[aria-disabled="true"]'); if(b) ev.preventDefault(); });  // (09/12) link do instalador do Mini Meira (vazio = botão "Em breve")
   function abrirPainel(usuario, validade, vip, expirado, semVip){
@@ -574,7 +579,18 @@
       mmB.href = "loja/"; mmB.removeAttribute("aria-disabled"); mmB.removeAttribute("download"); $("mmBtTxt").textContent = "Quero o VIP Ouro";
       $("mmNota").textContent = "O Mini Meira é exclusivo para quem tem VIP Ouro.";
     }
-    $("admFerr").hidden = vip !== "diamante";   // (10/12) Ferramentas: so o admin ve a secao
+    // (12/12) Ferramentas: o admin ve tudo; outros logins so os arquivos liberados para eles em FERR_LIBERADAS
+    const ehAdm = vip === "diamante";
+    const lib = ehAdm ? null : (FERR_LIBERADAS[(usuario || "").toLowerCase()] || []);
+    $("admFerr").hidden = !ehAdm && lib.length === 0;
+    document.querySelectorAll("#admFerr .adm-item").forEach((it) => {
+      const a = it.querySelector("a.adm-bt"); const arq = a ? (a.getAttribute("href") || "").split("/").pop() : "";
+      it.hidden = !ehAdm && !lib.includes(arq);
+    });
+    document.querySelectorAll("#admFerr .adm-aba").forEach((bt) => {
+      bt.hidden = !ehAdm && !document.querySelector("#" + bt.dataset.aba + " .adm-item:not([hidden])");
+    });
+    $("admSel").textContent = ehAdm ? "SÓ ADMIN" : "LIBERADO PARA VOCÊ";
     $("situacao").textContent = expirado ? "Vencida" : "Ativa";
     $("situacao").className = expirado ? "venc" : "";
     // (08/12) conta criada pelo site que ainda não comprou VIP
