@@ -3,14 +3,12 @@
   "areas": [
     "0-100",
     "100-150",
-    "150-250",
-    "250+"
+    "150-250"
   ],
   "precos": {
     "0-100": 2,
     "100-150": 5,
-    "150-250": 10,
-    "250+": 15
+    "150-250": 10
   },
   "atualizado": "2026-12-12T16:15:38",
   "hunts": [
@@ -74,7 +72,7 @@
       "id": "i_eletrica",
       "nome": "(I)Elétrica",
       "detalhes": "6 lures",
-      "area": "250+",
+      "area": "150-250",
       "texto": "",
       "arquivo": "hunts/i_eletrica.json",
       "imagem": "hunts/i_eletrica.png",
@@ -82,7 +80,7 @@
       "hunt_id": "dc55b772-2708-4b32-bda4-f52e20304576",
       "autor": "",
       "img_na_hunt": true,
-      "preco": 15
+      "preco": 10
     },
     {
       "id": "infer",
@@ -95,20 +93,6 @@
       "video": "",
       "hunt_id": "f41955da-12f3-4327-b566-cd8565e236cd",
       "autor": "matapato",
-      "img_na_hunt": true,
-      "preco": 10
-    },
-    {
-      "id": "raichusafe",
-      "nome": "(i)Eletrica",
-      "detalhes": "10 lures",
-      "area": "150-250",
-      "texto": "",
-      "arquivo": "hunts/raichusafe.json",
-      "imagem": "hunts/artes/eletrica.png",
-      "video": "",
-      "hunt_id": "1ac6d89a-822b-4bf8-8702-b5d980df2e2e",
-      "autor": "protyxpp",
       "img_na_hunt": true,
       "preco": 10
     },

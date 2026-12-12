@@ -8,7 +8,7 @@
   // (08/12) A Biblioteca de Hunts agora fica dentro da Loja. Links antigos (#100-150) abrem a mesma faixa lá.
   (function(){
     var f = decodeURIComponent(location.hash.slice(1));
-    location.replace("../loja/#biblioteca" + (["0-100", "100-150", "150-250", "250+"].indexOf(f) >= 0 ? "/" + f : ""));
+    location.replace("../loja/#biblioteca" + (["0-100", "100-150", "150-250"].indexOf(f) >= 0 ? "/" + f : ""));
   })();
 </script>
 <noscript><meta http-equiv="refresh" content="0; url=../loja/#biblioteca"></noscript>
