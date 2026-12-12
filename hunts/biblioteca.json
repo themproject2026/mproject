@@ -12,7 +12,7 @@
     "150-250": 10,
     "250+": 15
   },
-  "atualizado": "2026-12-09T09:19:10",
+  "atualizado": "2026-12-12T16:15:38",
   "hunts": [
     {
       "id": "i_pikachu",
@@ -110,6 +110,20 @@
       "hunt_id": "1ac6d89a-822b-4bf8-8702-b5d980df2e2e",
       "autor": "protyxpp",
       "img_na_hunt": true,
+      "preco": 10
+    },
+    {
+      "id": "walren_novo",
+      "nome": "(i)Ice",
+      "detalhes": "6 lures",
+      "area": "150-250",
+      "texto": "",
+      "arquivo": "hunts/walren_novo.json",
+      "imagem": "",
+      "video": "",
+      "hunt_id": "42b34ba7-b10e-4e4a-8a4e-cbae09e9cacc",
+      "autor": "matapato",
+      "img_na_hunt": false,
       "preco": 10
     }
   ]
