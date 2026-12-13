@@ -57,8 +57,9 @@ Log '===== OTIMIZAR PC: inicio ====='
 Log ("Memoria em uso antes: {0} GB" -f (MemUsada))
 $run = 'Software\Microsoft\Windows\CurrentVersion\Run'
 
-Log '[1/5] Widgets (noticias e clima da barra de tarefas): desligado no PC inteiro'
+Log '[1/5] Widgets (Windows 11) e Noticias e interesses (Windows 10): desligados no PC inteiro'
 Pol 'HKLM:\SOFTWARE\Policies\Microsoft\Dsh' 'AllowNewsAndInterests' 0 'politica Permitir widgets = nao'
+Pol 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Feeds' 'EnableFeeds' 0 'politica Noticias e interesses (Windows 10) = desativado'
 
 Log '[2/5] Edge escondido: sem pre-carregar no login e sem ficar rodando depois de fechar'
 Pol 'HKLM:\SOFTWARE\Policies\Microsoft\Edge' 'StartupBoostEnabled'   0 'Edge: aumento de inicializacao desligado'
