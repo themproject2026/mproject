@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MProject HUD</title>
+<meta name="theme-color" content="#2a0a12">
+<meta name="description" content="Consulta dos HUDs dos seus bots do MProject.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MProject">
+<style>
+  :root{
+    --bg:#0a1020; --s1:#0f172a; --s2:#151f36; --s3:#1b2742; --bd:#26324b; --tx:#e8edf5; --mu:#94a3b8; --fr:#64748b;
+    --ouro:#f5c451; --ouro2:#b8892a; --verde:#22c55e; --ambar:#eab308; --verm:#ef4444;
+    --fonte:"Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0; background:var(--bg); color:var(--tx); font-family:var(--fonte); -webkit-tap-highlight-color:transparent}
+  body{min-height:100vh; min-height:100dvh}
+  button{font:inherit; color:inherit; cursor:pointer}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--ouro); outline-offset:2px}
+
+  /* faixa vinho com hexagonos */
+  .topo{position:sticky; top:0; z-index:5; padding:calc(env(safe-area-inset-top) + 10px) 14px 12px;
+    display:flex; align-items:center; gap:10px;
+    background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48' viewBox='0 0 28 48'%3E%3Cpath d='M14 0l14 8v16l-14 8L0 24V8z M14 32l14 8v16 M14 32L0 40v16' fill='none' stroke='%23ffffff' stroke-opacity='0.05'/%3E%3C/svg%3E"),
+      radial-gradient(130% 180% at 0% 0%, #6e1420 0%, #4a0f18 45%, #1a0a0f 100%)}
+  .topo::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px;
+    background:linear-gradient(90deg, transparent, var(--ouro2) 15%, var(--ouro) 50%, var(--ouro2) 85%, transparent)}
+  .topo svg.emb{width:34px; height:34px; flex-shrink:0; filter:drop-shadow(0 0 6px rgba(245,196,81,.45))}
+  .topo .tit{display:flex; flex-direction:column; line-height:1.15}
+  .topo .tit b{font-size:17px}
+  .topo .tit span{font-size:12px; color:#e7b9bf}
+  .topo .esp{flex:1}
+  .ib{width:38px; height:38px; border-radius:11px; border:1px solid rgba(255,255,255,.14); background:rgba(5,8,15,.35);
+    display:flex; align-items:center; justify-content:center; color:#f3d9dc}
+  .ib svg{width:18px; height:18px}
+  .ib.girando svg{animation:gira .8s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+
+  main{padding:16px 14px calc(env(safe-area-inset-bottom) + 24px); max-width:560px; margin:0 auto}
+
+  /* login */
+  .login{display:flex; flex-direction:column; gap:14px; padding-top:28px}
+  .login .cab{display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; margin-bottom:6px}
+  .login .cab svg{width:64px; height:64px; filter:drop-shadow(0 0 8px rgba(245,196,81,.4))}
+  .login h1{margin:4px 0 0; font-size:21px}
+  .login .cab p{margin:0; color:var(--mu); font-size:14px}
+  label{display:flex; flex-direction:column; gap:6px; font-size:13px; color:var(--mu)}
+  .campo{display:flex; align-items:center; gap:9px; height:48px; border-radius:11px; border:1px solid #24324a;
+    background:#162036; padding:0 13px}
+  .campo:focus-within{border-color:var(--ouro2)}
+  .campo svg{width:17px; height:17px; color:var(--mu); flex-shrink:0}
+  .campo input{flex:1; min-width:0; border:0; background:transparent; color:var(--tx); font:16px var(--fonte); outline:0}
+  .entrar{height:50px; border-radius:11px; border:1px solid #ffe08a; font-weight:700; font-size:16px; color:#231505;
+    background:linear-gradient(180deg, #ffd56b, var(--ouro) 45%, #d9a233); box-shadow:0 2px 12px rgba(245,196,81,.25)}
+  .entrar:disabled{opacity:.6}
+  .erro{min-height:20px; color:#f87171; font-size:14px; text-align:center}
+  .nota{color:var(--fr); font-size:12.5px; text-align:center; line-height:1.5}
+
+  /* resumo + instalar */
+  .resumo{display:flex; align-items:center; gap:8px; margin:2px 2px 14px; font-size:14px; color:var(--mu)}
+  .resumo b{color:var(--tx)}
+  .resumo .ok{color:var(--verde)}
+  .instalar{display:flex; gap:12px; align-items:flex-start; padding:12px 14px; margin-bottom:14px; border-radius:14px;
+    background:var(--s2); border:1px solid var(--ouro2)}
+  .instalar svg{width:22px; height:22px; color:var(--ouro); flex-shrink:0; margin-top:2px}
+  .instalar p{margin:0; font-size:13.5px; line-height:1.5; color:var(--tx)}
+  .instalar p span{color:var(--mu)}
+  .instalar button{margin-top:8px; border:1px solid #ffe08a; border-radius:999px; padding:6px 14px; font-weight:700;
+    font-size:13px; color:#231505; background:linear-gradient(180deg, #ffd56b, var(--ouro) 45%, #d9a233)}
+  .instalar .x{margin-left:auto; background:none; border:0; color:var(--mu); font-size:18px; padding:0 2px; margin-top:-2px}
+
+  /* cartoes dos bots */
+  .lista{display:flex; flex-direction:column; gap:12px}
+  .bot{position:relative; border-radius:16px; background:var(--s2); border:1px solid var(--bd); padding:14px;
+    box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .bot::before,.bot::after{content:""; position:absolute; width:14px; height:14px; border:2px solid var(--canto, var(--ouro));
+    opacity:.85}
+  .bot::before{top:5px; left:5px; border-right:0; border-bottom:0; border-top-left-radius:8px}
+  .bot::after{bottom:5px; right:5px; border-left:0; border-top:0; border-bottom-right-radius:8px}
+  .bot .l1{display:flex; align-items:center; gap:10px}
+  .av{width:36px; height:36px; flex-shrink:0}
+  .bot .nome{display:flex; flex-direction:column; min-width:0; flex:1}
+  .bot .nome b{font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .bot .nome span{font-size:12.5px; color:var(--mu); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .st{display:inline-flex; align-items:center; gap:6px; flex-shrink:0; padding:3px 10px; border-radius:999px;
+    font-size:11.5px; font-weight:800; letter-spacing:.3px; border:1px solid}
+  .st i{width:7px; height:7px; border-radius:50%; background:currentColor; box-shadow:0 0 0 3px color-mix(in srgb, currentColor 25%, transparent)}
+  .nums{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-top:12px}
+  .num{border-radius:11px; background:#0b1222; border:1px solid var(--bd); padding:9px 11px}
+  .num span{display:block; font-size:12px; color:var(--mu)}
+  .num b{display:block; margin-top:2px; font-size:20px; font-variant-numeric:tabular-nums}
+  .num.shiny b{color:var(--ouro)}
+  .visto{margin-top:10px; font-size:12px; color:var(--fr); text-align:right}
+  .vazio{padding:34px 18px; text-align:center; border-radius:16px; background:var(--s2); border:1px dashed var(--bd);
+    color:var(--mu); font-size:14.5px; line-height:1.55}
+  .vazio b{display:block; color:var(--tx); font-size:16px; margin-bottom:6px}
+  [hidden]{display:none !important}
+  @media (prefers-reduced-motion: reduce){ .ib.girando svg{animation:none} }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="hex" viewBox="0 0 32 32"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="#1a1208" stroke="#f5c451" stroke-width="2.2"/><text x="16" y="21" text-anchor="middle" font-size="13" font-weight="800" fill="#f5c451" font-family="Segoe UI, system-ui, sans-serif">M</text></symbol>
+  </defs>
+</svg>
+
+<header class="topo">
+  <svg class="emb" aria-hidden="true"><use href="#hex"/></svg>
+  <div class="tit"><b>MProject</b><span id="sub">HUD dos bots</span></div>
+  <div class="esp"></div>
+  <button class="ib" id="atualizar" aria-label="Atualizar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></button>
+  <button class="ib" id="sair" aria-label="Sair" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg></button>
+</header>
+
+<main>
+  <form class="login" id="telaLogin" hidden>
+    <div class="cab">
+      <svg aria-hidden="true"><use href="#hex"/></svg>
+      <h1>Entrar no MProject</h1>
+      <p>Use a mesma conta do bot</p>
+    </div>
+    <label>Usuário
+      <span class="campo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      <input id="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required></span>
+    </label>
+    <label>Senha
+      <span class="campo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <input id="senha" type="password" autocomplete="current-password" required></span>
+    </label>
+    <button class="entrar" id="btnEntrar" type="submit">Entrar</button>
+    <div class="erro" id="erro" role="alert"></div>
+    <p class="nota">Este aparelho fica conectado até você tocar em Sair.<br>O app só mostra os HUDs: ele não mexe nos bots.</p>
+  </form>
+
+  <section id="telaHud" hidden>
+    <div class="instalar" id="dicaInstalar" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>
+      <div>
+        <p id="dicaTexto"></p>
+        <button type="button" id="btnInstalar" hidden>Instalar app</button>
+      </div>
+      <button type="button" class="x" id="fecharDica" aria-label="Fechar dica">✕</button>
+    </div>
+    <div class="resumo" id="resumo"></div>
+    <div class="lista" id="lista"></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const SUPABASE_URL = "https://tmqmjegcqhnpyfbdeydo.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_W8gHxT9mbiniQkoB6hlYuw_2nn8sgn5";
+  const $ = (id) => document.getElementById(id);
+  const CHAVE = "mp_hud_app";      // {token, usuario} neste aparelho (sem a senha)
+  let sessao = null, timer = null, carregando = false;
+
+  const MOTIVOS = {usuario_ou_senha: "Usuário ou senha incorretos.", bloqueado: "Esta conta está bloqueada. Fale com o suporte."};
+
+  async function rpc(nome, dados){
+    const r = await fetch(SUPABASE_URL + "/rest/v1/rpc/" + nome, {method: "POST",
+      headers: {"apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json"},
+      body: JSON.stringify(dados)});
+    if(!r.ok) throw new Error("http " + r.status);
+    let d = await r.json();
+    if(Array.isArray(d)) d = d[0];
+    return d || {};
+  }
+
+  function lerSessao(){ try{ return JSON.parse(localStorage.getItem(CHAVE) || "null"); }catch(e){ return null; } }
+  function gravarSessao(s){ try{ s ? localStorage.setItem(CHAVE, JSON.stringify(s)) : localStorage.removeItem(CHAVE); }catch(e){} }
+
+  // ---------- login ----------
+  function mostrarLogin(msg){
+    sessao = null; clearInterval(timer);
+    $("telaHud").hidden = true; $("telaLogin").hidden = false;
+    $("atualizar").hidden = $("sair").hidden = true;
+    $("sub").textContent = "HUD dos bots";
+    $("erro").textContent = msg || "";
+    setTimeout(() => ($("usuario").value ? $("senha") : $("usuario")).focus(), 50);
+  }
+
+  $("telaLogin").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const u = $("usuario").value.trim().toLowerCase(), s = $("senha").value;
+    if(!u || !s){ $("erro").textContent = "Preencha usuário e senha."; return; }
+    const b = $("btnEntrar"); b.disabled = true; b.textContent = "Entrando...";
+    $("erro").textContent = "";
+    try{
+      const d = await rpc("hud_app_entrar", {p_user: u, p_senha: s});
+      if(d.ok){
+        sessao = {token: d.token, usuario: d.usuario || u};
+        gravarSessao(sessao);
+        $("senha").value = "";
+        abrirHud();
+      }else{
+        $("erro").textContent = MOTIVOS[d.motivo] || "Não foi possível entrar.";
+      }
+    }catch(e){
+      $("erro").textContent = "Sem conexão com o servidor. Tente de novo.";
+    }finally{
+      b.disabled = false; b.textContent = "Entrar";
+    }
+  });
+
+  $("sair").addEventListener("click", async () => {
+    const t = sessao && sessao.token;
+    gravarSessao(null);
+    mostrarLogin("");
+    if(t){ try{ await rpc("hud_app_sair", {p_token: t}); }catch(e){} }
+  });
+
+  // ---------- HUDs ----------
+  function abrirHud(){
+    $("telaLogin").hidden = true; $("telaHud").hidden = false;
+    $("atualizar").hidden = $("sair").hidden = false;
+    $("sub").textContent = sessao.usuario;
+    dicaInstalar();
+    carregar();
+    clearInterval(timer);
+    timer = setInterval(carregar, 30000);       // o bot manda o HUD a cada 30 s
+  }
+
+  function estadoDo(b){
+    if((b.visto_seg ?? 1e9) > 90) return {txt: "SEM SINAL", cor: "#94a3b8", ord: 3};
+    const e = (b.dados || {}).estado;
+    if(e === "rodando") return {txt: "ONLINE", cor: "#22c55e", ord: 0};
+    if(e === "pausado") return {txt: "PAUSADO", cor: "#eab308", ord: 1};
+    return {txt: "OFFLINE", cor: "#ef4444", ord: 2};
+  }
+  function tempo(seg){
+    seg = parseInt(seg, 10);
+    if(!(seg > 0)) return "—";
+    const h = Math.floor(seg / 3600), m = Math.floor(seg % 3600 / 60);
+    return h ? `${h}h${String(m).padStart(2, "0")}` : `${m} min`;
+  }
+  function porVolta(seg){
+    seg = parseInt(seg, 10);
+    if(!(seg > 0)) return "—";
+    return `${Math.floor(seg / 60)}:${String(seg % 60).padStart(2, "0")}`;
+  }
+  function visto(seg){
+    if(seg == null) return "";
+    if(seg < 60) return `atualizado há ${seg} s`;
+    if(seg < 3600) return `atualizado há ${Math.floor(seg / 60)} min`;
+    return `atualizado há ${Math.floor(seg / 3600)} h`;
+  }
+  function iniciais(n){
+    const p = String(n || "?").replace(/[-_.]/g, " ").split(/\s+/).filter(Boolean);
+    if(p.length > 1) return (p[0][0] + p[1][0]).toUpperCase();
+    const a = p[0] || "?";
+    return (a[0] + (/\d$/.test(a) ? a.slice(-1) : (a[1] || ""))).toUpperCase();
+  }
+  const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  function cartao(b){
+    const st = estadoDo(b), d = b.dados || {};
+    const sess = ("sessao_s" in d) ? d.sessao_s : d.tempo_s;
+    const onde = [b.pc, b.win_user].filter(Boolean).join(" · ");
+    const canto = st.ord === 0 ? "var(--ouro)" : st.ord === 1 ? "var(--ambar)" : "var(--bd)";
+    return `<article class="bot" style="--canto:${canto}">
+      <div class="l1">
+        <svg class="av" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="#0c1424" stroke="${st.cor}" stroke-width="1.8"/><text x="16" y="20.5" text-anchor="middle" font-size="11" font-weight="800" fill="${st.cor}" font-family="Segoe UI, system-ui, sans-serif">${esc(iniciais(b.login))}</text></svg>
+        <div class="nome"><b>${esc(b.login)}</b><span>${esc(onde || "PC sem nome")}</span></div>
+        <span class="st" style="color:${st.cor}; border-color:color-mix(in srgb, ${st.cor} 45%, transparent); background:color-mix(in srgb, ${st.cor} 12%, transparent)"><i></i>${st.txt}</span>
+      </div>
+      <div class="nums">
+        <div class="num shiny"><span>Shiny</span><b>${parseInt(d.shiny || 0, 10)}</b></div>
+        <div class="num"><span>Tempo de sessão</span><b>${tempo(sess)}</b></div>
+        <div class="num"><span>Voltas</span><b>${parseInt(d.voltas || 0, 10)}</b></div>
+        <div class="num"><span>Tempo por volta</span><b>${porVolta(d.volta_s)}</b></div>
+      </div>
+      <div class="visto">${visto(b.visto_seg)}</div>
+    </article>`;
+  }
+
+  async function carregar(){
+    if(!sessao || carregando) return;
+    carregando = true;
+    $("atualizar").classList.add("girando");
+    try{
+      const d = await rpc("hud_app_bots", {p_token: sessao.token});
+      if(!d.ok){
+        gravarSessao(null);
+        mostrarLogin("Sua entrada expirou. Entre de novo.");
+        return;
+      }
+      const bots = (d.bots || []).slice().sort((a, b) => estadoDo(a).ord - estadoDo(b).ord || String(a.login).localeCompare(String(b.login)));
+      if(!bots.length){
+        $("resumo").innerHTML = "";
+        $("lista").innerHTML = `<div class="vazio"><b>Nenhum bot enviando HUD</b>Abra o MProject e clique em Iniciar no PC: o HUD aparece aqui em até 30 segundos.</div>`;
+        return;
+      }
+      const on = bots.filter((b) => estadoDo(b).ord === 0).length;
+      const shiny = bots.reduce((s, b) => s + parseInt((b.dados || {}).shiny || 0, 10), 0);
+      $("resumo").innerHTML = `<span class="ok">●</span><b>${on} de ${bots.length}</b> online <span>·</span> <b>${shiny}</b> Shiny`;
+      $("lista").innerHTML = bots.map(cartao).join("");
+    }catch(e){
+      $("resumo").innerHTML = `<span style="color:#f87171">Sem conexão agora. Tentando de novo em 30 s.</span>`;
+    }finally{
+      carregando = false;
+      $("atualizar").classList.remove("girando");
+    }
+  }
+  $("atualizar").addEventListener("click", carregar);
+  document.addEventListener("visibilitychange", () => { if(!document.hidden) carregar(); });
+
+  // ---------- instalar na tela de inicio ----------
+  let pedido = null;
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); pedido = e; dicaInstalar(); });
+  function dicaInstalar(){
+    const instalado = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    let fechou = false; try{ fechou = localStorage.getItem("mp_hud_dica") === "1"; }catch(e){}
+    if(instalado || fechou || $("telaHud").hidden){ $("dicaInstalar").hidden = true; return; }
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if(pedido){
+      $("dicaTexto").innerHTML = "Instale o app na tela de início para abrir os HUDs com um toque.";
+      $("btnInstalar").hidden = false;
+    }else if(ios){
+      $("dicaTexto").innerHTML = "Para instalar: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.<br><span>No iPhone, use o Safari.</span>";
+      $("btnInstalar").hidden = true;
+    }else{
+      $("dicaTexto").innerHTML = "Para instalar: abra o menu do navegador e toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.";
+      $("btnInstalar").hidden = true;
+    }
+    $("dicaInstalar").hidden = false;
+  }
+  $("btnInstalar").addEventListener("click", async () => {
+    if(!pedido) return;
+    pedido.prompt();
+    try{ await pedido.userChoice; }catch(e){}
+    pedido = null; $("dicaInstalar").hidden = true;
+  });
+  $("fecharDica").addEventListener("click", () => { try{ localStorage.setItem("mp_hud_dica", "1"); }catch(e){} $("dicaInstalar").hidden = true; });
+
+  if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(() => {}); }
+
+  // ---------- comeco ----------
+  sessao = lerSessao();
+  try{ const p = JSON.parse(sessionStorage.getItem("mp_portal") || "null"); if(p && p.u) $("usuario").value = p.u; }catch(e){}
+  if(sessao && sessao.token) abrirHud(); else mostrarLogin("");
+})();
+</script>
+</body>
+</html>
