@@ -234,6 +234,10 @@
   .mm-bt[aria-disabled="true"]{cursor:default; opacity:.75; box-shadow:none;}
   .mm-bt svg{width:18px; height:18px;}
   .mm-nota{font-size:13px; color:#bfa3a8;}
+  .mm-vm{display:inline-flex; align-items:center; gap:8px; margin-top:12px; font-size:13px; color:#fcd34d; text-decoration:none;}
+  .mm-vm[hidden]{display:none;}
+  .mm-vm:hover span{text-decoration:underline;}
+  .mm-vm svg{width:16px; height:16px; flex:none;}
   .mm-arte{width:100%; height:auto; display:block; filter:drop-shadow(0 18px 40px rgba(0,0,0,.45));}
   /* (09/12) vídeo de apresentação: toca dentro da tela do monitor da arte (clique no play) */
   .mm-arte-caixa{position:relative;}
@@ -385,6 +389,7 @@
             <a class="mm-bt" id="mmBaixar" href="#" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="mmBtTxt">Em breve</span></a>
             <span class="mm-nota" id="mmNota">O download sai em breve aqui no portal.</span>
           </div>
+          <a class="mm-vm" id="mmVm" href="downloads/Otimizar_VM_Mini_Meira.bat?v=1" download="Otimizar VM para o Mini Meira.bat" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Usa máquina virtual? Baixe o <b>Otimizar VM</b> e rode uma vez dentro da VM.</span></a>
         </div>
         <div class="mm-arte-caixa" id="mmCaixa">
         <svg class="mm-arte clica" id="mmArte" viewBox="18 30 450 324" role="button" tabindex="0" aria-label="Assistir o vídeo de apresentação do Mini Meira">
@@ -577,7 +582,7 @@
     const mmB = $("mmBaixar");
     if(mmOuro){
       if(MINI_MEIRA_URL){ mmB.href = MINI_MEIRA_URL; mmB.setAttribute("download", "Instalar Mini Meira.exe"); mmB.removeAttribute("aria-disabled"); $("mmBtTxt").textContent = "Baixar Mini Meira";
-                          $("mmNota").textContent = "Instalador para Windows 10 e 11 (29 MB)."; }
+                          $("mmNota").textContent = "Instalador para Windows 10 e 11 (29 MB)."; $("mmVm").hidden = false; }
       else { mmB.href = "#"; mmB.setAttribute("aria-disabled", "true"); $("mmBtTxt").textContent = "Em breve";
              $("mmNota").textContent = "O download sai em breve aqui no portal."; }
     }else{
