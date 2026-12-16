@@ -1,5 +1,5 @@
 {
-  "versao": "0.2.0",
-  "url": "https://mproject.com.br/downloads/MiniMeira_Instalador.exe?v=0.2.0",
-  "notas": "Novidades: Mosaico (todas as sessões ao mesmo tempo), painel oculto com moldura fina, Sempre visível, aviso de reiniciar o PC e correção ao criar usuário em alguns Windows."
+  "versao": "0.3.0",
+  "url": "https://mproject.com.br/downloads/MiniMeira_Instalador.exe?v=0.3.0",
+  "notas": "Novidades: visual novo escuro, sessões em abas com FPS ao vivo e HUD do bot (status, Shiny e tempo de sessão), mosaico em 3 formatos (Mini, Mosaico e Full) com o HUD em cada sessão, login e barra da janela novos, aviso rápido de erro e imagem mais fluida nas sessões deste PC (30 FPS)."
 }
