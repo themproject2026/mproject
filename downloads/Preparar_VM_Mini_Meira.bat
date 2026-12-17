@@ -12,7 +12,10 @@ REM      video da VM (politica bEnumerateHWBeforeSW = 1; vale no
 REM      proximo login da sessao: Deslogar e Iniciar no Mini Meira)
 REM   5) desliga a telemetria de compatibilidade do Windows
 REM      (CompatTelRunner: roda sozinha e come ~1 nucleo da VM)
-REM   6) confere se a porta esta escutando e mostra o IP
+REM   6) desempenho: plano de energia Alto desempenho, tela/suspensao
+REM      nunca desligam (o bot le a tela do console) e efeitos
+REM      visuais do Windows desligados (vale no proximo login)
+REM   7) confere se a porta esta escutando e mostra o IP
 REM  O firewall/VPN do Kaspersky NAO da para mudar por aqui (ele
 REM  protege as proprias configuracoes): o passo a passo aparece no
 REM  fim, se o Kaspersky estiver instalado.
@@ -26,21 +29,21 @@ if errorlevel 1 (
 set "LOG=C:\Users\Public\preparar_vm_minimeira_log.txt"
 echo ===== %date% %time% ===== >> "%LOG%"
 
-echo [1/6] Ligando a Area de Trabalho Remota...
+echo [1/7] Ligando a Area de Trabalho Remota...
 reg add "HKLM\SYSTEM\CurrentControlSet\Control\Terminal Server" /v fDenyTSConnections /t REG_DWORD /d 0 /f >> "%LOG%" 2>&1
 sc config TermService start= demand >> "%LOG%" 2>&1
 net start TermService >> "%LOG%" 2>&1
 
-echo [2/6] Liberando a porta 3389 no firewall do Windows...
+echo [2/7] Liberando a porta 3389 no firewall do Windows...
 REM grupo "Area de Trabalho Remota" pelo codigo do Windows (vale em qualquer idioma)
 netsh advfirewall firewall set rule group="@FirewallAPI.dll,-28752" new enable=Yes >> "%LOG%" 2>&1
 netsh advfirewall firewall delete rule name="RDP Mini Meira" >> "%LOG%" 2>&1
 netsh advfirewall firewall add rule name="RDP Mini Meira" dir=in action=allow protocol=TCP localport=3389 profile=any >> "%LOG%" 2>&1
 
-echo [3/6] Marcando a rede da VM como Privada...
+echo [3/7] Marcando a rede da VM como Privada...
 powershell -NoProfile -Command "Get-NetConnectionProfile | Set-NetConnectionProfile -NetworkCategory Private" >> "%LOG%" 2>&1
 
-echo [4/6] Sessao pela placa de video da VM...
+echo [4/7] Sessao pela placa de video da VM...
 reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services" /v bEnumerateHWBeforeSW /t REG_DWORD /d 1 /f >> "%LOG%" 2>&1
 if errorlevel 1 (
   echo   [ATENCAO] Nao consegui gravar a politica da placa de video.
@@ -48,7 +51,7 @@ if errorlevel 1 (
   echo   [OK] Politica gravada; vale no proximo login da sessao ^(Deslogar e Iniciar no Mini Meira, com o bot PARADO^).
 )
 
-echo [5/6] Desligando a telemetria de compatibilidade do Windows...
+echo [5/7] Desligando a telemetria de compatibilidade do Windows...
 taskkill /f /im CompatTelRunner.exe >> "%LOG%" 2>&1
 for %%t in ("\Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser" "\Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser Exp" "\Microsoft\Windows\Application Experience\ProgramDataUpdater" "\Microsoft\Windows\Application Experience\StartupAppTask" "\Microsoft\Windows\Customer Experience Improvement Program\Consolidator" "\Microsoft\Windows\Customer Experience Improvement Program\UsbCeip") do (
   schtasks /Change /TN %%t /Disable >> "%LOG%" 2>&1
@@ -63,7 +66,32 @@ if errorlevel 1 (
   echo   [OK] Telemetria de compatibilidade desligada.
 )
 
-echo [6/6] Conferindo...
+echo [6/7] Desempenho: Alto desempenho, tela sempre ligada e sem efeitos visuais...
+powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c >> "%LOG%" 2>&1
+if errorlevel 1 (
+  powercfg /duplicatescheme 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c >> "%LOG%" 2>&1
+  powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c >> "%LOG%" 2>&1
+)
+if errorlevel 1 ( echo   [ATENCAO] Plano Alto desempenho nao disponivel - veja o log. ) else ( echo   [OK] Plano de energia: Alto desempenho. )
+REM a tela do console nunca apaga nem suspende: apagada, o bot pode ficar sem imagem para ler
+powercfg /change monitor-timeout-ac 0 >> "%LOG%" 2>&1
+powercfg /change standby-timeout-ac 0 >> "%LOG%" 2>&1
+powercfg /change hibernate-timeout-ac 0 >> "%LOG%" 2>&1
+reg add "HKCU\Control Panel\Desktop" /v ScreenSaveActive /t REG_SZ /d 0 /f >> "%LOG%" 2>&1
+echo   [OK] Tela, suspensao e protecao de tela: nunca.
+REM efeitos visuais no "melhor desempenho", mantendo as letras suavizadas (o texto continua igual)
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects" /v VisualFXSetting /t REG_DWORD /d 3 /f >> "%LOG%" 2>&1
+reg add "HKCU\Control Panel\Desktop" /v UserPreferencesMask /t REG_BINARY /d 9012038010000000 /f >> "%LOG%" 2>&1
+reg add "HKCU\Control Panel\Desktop" /v FontSmoothing /t REG_SZ /d 2 /f >> "%LOG%" 2>&1
+reg add "HKCU\Control Panel\Desktop\WindowMetrics" /v MinAnimate /t REG_SZ /d 0 /f >> "%LOG%" 2>&1
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v TaskbarAnimations /t REG_DWORD /d 0 /f >> "%LOG%" 2>&1
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v ListviewAlphaSelect /t REG_DWORD /d 0 /f >> "%LOG%" 2>&1
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v ListviewShadow /t REG_DWORD /d 0 /f >> "%LOG%" 2>&1
+reg add "HKCU\Software\Microsoft\Windows\DWM" /v EnableAeroPeek /t REG_DWORD /d 0 /f >> "%LOG%" 2>&1
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" /v EnableTransparency /t REG_DWORD /d 0 /f >> "%LOG%" 2>&1
+echo   [OK] Efeitos visuais desligados ^(vale no proximo login desta conta^).
+
+echo [7/7] Conferindo...
 timeout /t 3 /nobreak >nul
 netstat -an | findstr /r /c:":3389 .*LISTENING" /c:":3389 .*ESCUTANDO" >nul
 if errorlevel 1 (
