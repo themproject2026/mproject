@@ -1,5 +1,5 @@
 {
-  "versao": "0.7.8",
-  "url": "https://mproject.com.br/downloads/MiniMeira_Instalador.exe?v=0.7.8",
-  "notas": "Máquinas virtuais agora abrem pela tela do próprio VMware: mais leve (metade do uso de processador na VM), mais fluida e sem rastro do cursor. VM travada em 1366x768. Novos botões Novo VM e Novo RDP. Novo: Criar VM do Zero, que baixa o Windows 10 do site da Microsoft, instala sozinho, instala o VMware Tools e deixa a VM pronta, com um painel mostrando cada etapa. HUD do bot (contador de Shiny) também nas VMs. Janelas de criação no visual escuro do app."
+  "versao": "0.8.1",
+  "url": "https://mproject.com.br/downloads/MiniMeira_Instalador.exe?v=0.8.1",
+  "notas": "Imagem das máquinas virtuais mais fluida, desenhada pela placa de vídeo. O cursor do bot aparece dentro da VM (inclusive na Miniatura e no Mosaico) e o mouse não some mais em cima da janela. VM esticada no Mosaico em Tela Cheia, igual à RDP. Corrigido: dois ponteiros aparecendo na janela da VM."
 }
