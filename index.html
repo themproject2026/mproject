@@ -555,7 +555,7 @@
   const FERR_LIBERADAS = {
     "jvzin": ["otimizar_pc.bat", "desfazer_otimizacao.bat"]   // BAT 02 (OneDrive) + reversao
   };
-  const MINI_MEIRA_URL = "downloads/MiniMeira_Instalador.exe?v=0.6.4";  // (16/12) v0.6.4 (Inno Setup, 30 MB); ?v= evita o navegador entregar o instalador antigo do cache
+  const MINI_MEIRA_URL = "downloads/MiniMeira_Instalador.exe?v=0.7.8";  // (17/12) v0.7.8 (Inno Setup, 30 MB); ?v= evita o navegador entregar o instalador antigo do cache
   document.addEventListener("click", (ev) => { const b = ev.target.closest && ev.target.closest('#mmBaixar[aria-disabled="true"]'); if(b) ev.preventDefault(); });  // (09/12) link do instalador do Mini Meira (vazio = botão "Em breve")
   function abrirPainel(usuario, validade, vip, expirado, semVip){
     $("nome").textContent = usuario;
