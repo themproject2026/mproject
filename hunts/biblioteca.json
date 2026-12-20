@@ -3,14 +3,16 @@
   "areas": [
     "0-100",
     "100-150",
-    "150-250"
+    "150-250",
+    "250+"
   ],
   "precos": {
     "0-100": 2,
     "100-150": 5,
-    "150-250": 10
+    "150-250": 10,
+    "250+": 15
   },
-  "atualizado": "2026-12-12T16:15:38",
+  "atualizado": "2026-12-20T16:49:56",
   "hunts": [
     {
       "id": "i_pikachu",
@@ -107,6 +109,20 @@
       "video": "",
       "hunt_id": "42b34ba7-b10e-4e4a-8a4e-cbae09e9cacc",
       "autor": "matapato",
+      "img_na_hunt": true,
+      "preco": 10
+    },
+    {
+      "id": "venusaur",
+      "nome": "(i)Grass2.0",
+      "detalhes": "8 lures",
+      "area": "150-250",
+      "texto": "",
+      "arquivo": "hunts/venusaur.json",
+      "imagem": "hunts/artes/grama.png",
+      "video": "",
+      "hunt_id": "96170ea3-74c1-4869-820d-78547c960611",
+      "autor": "freak",
       "img_na_hunt": true,
       "preco": 10
     }
